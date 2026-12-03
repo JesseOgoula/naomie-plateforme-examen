@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plateforme d'Examen — Projet NAOMIE</title>
+  <meta name="description" content="Plateforme d'évaluation progressive par thématiques et niveaux (Débutant, Intermédiaire, Avancé) pour le Projet NAOMIE.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B2545'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia,serif' font-weight='700' font-size='18'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <span class="doc-badge">PROJET NAOMIE · ÉVALUATION PROGRESSIVE</span>
+        <h1 class="site-title">Plateforme d'Examen &amp; Validation des Acquis</h1>
+        <p class="site-subtitle">Parcours préparatoire Cybersécurité &amp; Numérique · Déblocage progressif par thématique</p>
+      </div>
+      <div class="header-actions" id="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-export-progress" title="Exporter la progression en JSON">
+          Exporter
+        </button>
+        <label class="btn btn-outline btn-sm file-upload-label" title="Importer une sauvegarde JSON">
+          Importer
+          <input type="file" id="input-import-progress" accept="application/json" hidden>
+        </label>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-progress" title="Réinitialiser la progression">
+          Réinitialiser
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" id="app-root" aria-live="polite">
+    <div class="loading-state">
+      <p>Chargement des thématiques d'examen...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Projet NAOMIE — Accompagnement Préparatoire Cybersécurité (Gabon)</span>
+      <span>Basé sur les guides de référence officiels &amp; le dossier ressources</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modal-title">Confirmation</h2>
+      <p class="modal-text" id="modal-text"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="modal-cancel">Annuler</button>
+        <button type="button" class="btn btn-primary" id="modal-confirm">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

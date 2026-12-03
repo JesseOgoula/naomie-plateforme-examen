@@ -1,0 +1,26 @@
+{
+  "platformTitle": "Plateforme d'Examen NAOMIE",
+  "version": "1.0.0",
+  "topics": [
+    {
+      "id": "web",
+      "file": "./data/topics/web.json",
+      "order": 1
+    },
+    {
+      "id": "ordinateur",
+      "file": "./data/topics/ordinateur.json",
+      "order": 2
+    },
+    {
+      "id": "diplome-cyber",
+      "file": "./data/topics/diplome-cyber.json",
+      "order": 3
+    },
+    {
+      "id": "reseaux-lexique",
+      "file": "./data/topics/reseaux-lexique.json",
+      "order": 4
+    }
+  ]
+}
