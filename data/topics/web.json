@@ -21,7 +21,8 @@
             "Internet fonctionne sans protocole, alors que le Web fonctionne uniquement en local sans connexion réseau."
           ],
           "answerIndex": 0,
-          "explanation": "Internet est l'infrastructure réseau mondiale (câbles, routeurs, IP) sur laquelle circulent plusieurs services : e-mails, messagerie, transferts de fichiers et le Web (pages consultées via HTTP/HTTPS)."
+          "explanation": "Internet est l'infrastructure réseau mondiale (câbles, routeurs, IP) sur laquelle circulent plusieurs services : e-mails, messagerie, transferts de fichiers et le Web (pages consultées via HTTP/HTTPS).",
+          "type": "single"
         },
         {
           "id": "web-d2",
@@ -33,7 +34,8 @@
             "Linus Torvalds"
           ],
           "answerIndex": 1,
-          "explanation": "Tim Berners-Lee a conçu le Web au CERN en 1989 (avec HTML, HTTP et les URL) pour permettre aux chercheurs de partager des documents reliés par des liens hypertextes."
+          "explanation": "Tim Berners-Lee a conçu le Web au CERN en 1989 (avec HTML, HTTP et les URL) pour permettre aux chercheurs de partager des documents reliés par des liens hypertextes.",
+          "type": "single"
         },
         {
           "id": "web-d3",
@@ -45,7 +47,8 @@
             "Configurer l'adresse IP du routeur domestique"
           ],
           "answerIndex": 1,
-          "explanation": "HTML (HyperText Markup Language) définit la structure et le sens du contenu d'une page web (balises de titres, textes, listes, liens et formulaires)."
+          "explanation": "HTML (HyperText Markup Language) définit la structure et le sens du contenu d'une page web (balises de titres, textes, listes, liens et formulaires).",
+          "type": "single"
         },
         {
           "id": "web-d4",
@@ -57,7 +60,8 @@
             "À compiler le noyau du système d'exploitation"
           ],
           "answerIndex": 0,
-          "explanation": "CSS (Cascading Style Sheets) gère la présentation visuelle : couleurs, typographie, marges, grilles et adaptation aux écrans mobiles."
+          "explanation": "CSS (Cascading Style Sheets) gère la présentation visuelle : couleurs, typographie, marges, grilles et adaptation aux écrans mobiles.",
+          "type": "single"
         },
         {
           "id": "web-d5",
@@ -69,7 +73,8 @@
             "Python système"
           ],
           "answerIndex": 1,
-          "explanation": "JavaScript est le langage client natif des navigateurs web : il permet de réagir aux clics, valider un formulaire ou mettre à jour l'interface sans recharger toute la page."
+          "explanation": "JavaScript est le langage client natif des navigateurs web : il permet de réagir aux clics, valider un formulaire ou mettre à jour l'interface sans recharger toute la page.",
+          "type": "single"
         },
         {
           "id": "web-d6",
@@ -81,7 +86,8 @@
             "L'administrateur système de l'entreprise"
           ],
           "answerIndex": 1,
-          "explanation": "Le client est l'appareil et le navigateur qui formulent une demande (requête) au serveur et affichent le résultat reçu."
+          "explanation": "Le client est l'appareil et le navigateur qui formulent une demande (requête) au serveur et affichent le résultat reçu.",
+          "type": "single"
         },
         {
           "id": "web-d7",
@@ -93,7 +99,8 @@
             "Unified Reading Language"
           ],
           "answerIndex": 1,
-          "explanation": "Une URL (Uniform Resource Locator) est l'adresse complète permettant de localiser une ressource précise sur le Web (protocole, domaine, chemin)."
+          "explanation": "Une URL (Uniform Resource Locator) est l'adresse complète permettant de localiser une ressource précise sur le Web (protocole, domaine, chemin).",
+          "type": "single"
         },
         {
           "id": "web-d8",
@@ -105,7 +112,8 @@
             "À remplacer le langage HTML par du texte brut"
           ],
           "answerIndex": 1,
-          "explanation": "Le DNS (Domain Name System) joue le rôle d'annuaire d'Internet : il associe des noms de domaine mémorisables par l'humain aux adresses IP utilisées par les machines."
+          "explanation": "Le DNS (Domain Name System) joue le rôle d'annuaire d'Internet : il associe des noms de domaine mémorisables par l'humain aux adresses IP utilisées par les machines.",
+          "type": "single"
         },
         {
           "id": "web-d9",
@@ -117,7 +125,8 @@
             "Que la connexion fonctionne sans adresse IP"
           ],
           "answerIndex": 1,
-          "explanation": "HTTPS ajoute une couche de chiffrement TLS (Transport Layer Security) au protocole HTTP, protégeant la confidentialité et l'intégrité des données en transit."
+          "explanation": "HTTPS ajoute une couche de chiffrement TLS (Transport Layer Security) au protocole HTTP, protégeant la confidentialité et l'intégrité des données en transit.",
+          "type": "single"
         },
         {
           "id": "web-d10",
@@ -129,9 +138,76 @@
             "Afficher les couleurs CSS dans le navigateur"
           ],
           "answerIndex": 1,
-          "explanation": "La base de données conserve de manière structurée et persistante les données métier d'un site (comptes, contenus, historiques), généralement interrogées via SQL ou des API."
+          "explanation": "La base de données conserve de manière structurée et persistante les données métier d'un site (comptes, contenus, historiques), généralement interrogées via SQL ou des API.",
+          "type": "single"
+        },
+        {
+          "id": "web-d11",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le langage CSS permet d'adapter l'affichage d'un site web aux écrans de smartphones et de tablettes (responsive design).",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. CSS (via les media queries, Flexbox et Grid) adapte la mise en page à la largeur de chaque écran."
+        },
+        {
+          "id": "web-d12",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un navigateur web (Chrome, Firefox) est un exemple de serveur web.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Le navigateur est le client qui envoie les requêtes ; le serveur web est la machine distante qui héberge et renvoie les pages."
+        },
+        {
+          "id": "web-d13",
+          "type": "multiple",
+          "prompt": "Parmi ces langages, lesquels s'exécutent directement côté client dans le navigateur web ? (Plusieurs réponses)",
+          "options": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "SQL"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "HTML (structure), CSS (style) et JavaScript (interactivité) constituent le trio exécuté par le navigateur. SQL s'exécute côté base de données/serveur."
+        },
+        {
+          "id": "web-d14",
+          "type": "single",
+          "prompt": "Quel protocole permet de transférer les pages web entre un serveur et un navigateur ?",
+          "options": [
+            "HTTP / HTTPS",
+            "HDMI",
+            "MP3",
+            "BIOS"
+          ],
+          "answerIndex": 0,
+          "explanation": "HTTP (HyperText Transfer Protocol) et sa version chiffrée HTTPS assurent le dialogue entre le navigateur et le serveur web."
+        },
+        {
+          "id": "web-d15",
+          "type": "single",
+          "prompt": "Dans une adresse web comme « https://www.exemple.ga », que représente « .ga » ?",
+          "options": [
+            "L'extension géographique (domaine de premier niveau) correspondant au Gabon",
+            "Le numéro de port TCP",
+            "Le langage de programmation utilisé",
+            "Le nom du navigateur"
+          ],
+          "answerIndex": 0,
+          "explanation": "«.ga » est le domaine de premier niveau national (ccTLD) attribué au Gabon."
         }
-      ]
+      ],
+      "drawCount": 10
     },
     "intermediaire": {
       "label": "Intermédiaire",
@@ -148,7 +224,8 @@
             "?module=2"
           ],
           "answerIndex": 2,
-          "explanation": "Dans une URL, « https » est le protocole, « ecole.ga » le nom de domaine, « 443 » le port, « /cours/intro » le chemin de la ressource et « ?module=2 » la chaîne de requête (query string)."
+          "explanation": "Dans une URL, « https » est le protocole, « ecole.ga » le nom de domaine, « 443 » le port, « /cours/intro » le chemin de la ressource et « ?module=2 » la chaîne de requête (query string).",
+          "type": "single"
         },
         {
           "id": "web-i2",
@@ -160,7 +237,8 @@
             "Un site dynamique s'exécute sans aucun serveur web."
           ],
           "answerIndex": 0,
-          "explanation": "Un site statique sert des fichiers pré-construits identiques pour chaque visiteur ; un site dynamique assemble la réponse à la demande selon l'utilisateur, ses droits ou les données en base."
+          "explanation": "Un site statique sert des fichiers pré-construits identiques pour chaque visiteur ; un site dynamique assemble la réponse à la demande selon l'utilisateur, ses droits ou les données en base.",
+          "type": "single"
         },
         {
           "id": "web-i3",
@@ -172,7 +250,8 @@
             "Redirection permanente vers une nouvelle URL"
           ],
           "answerIndex": 1,
-          "explanation": "Les codes 2xx indiquent un succès (200 OK), 3xx une redirection, 4xx une erreur côté client (404 Not Found = page introuvable, 403 Forbidden = accès interdit) et 5xx une erreur côté serveur."
+          "explanation": "Les codes 2xx indiquent un succès (200 OK), 3xx une redirection, 4xx une erreur côté client (404 Not Found = page introuvable, 403 Forbidden = accès interdit) et 5xx une erreur côté serveur.",
+          "type": "single"
         },
         {
           "id": "web-i4",
@@ -184,7 +263,8 @@
             "Il n'y a aucune différence technique entre GET et POST."
           ],
           "answerIndex": 0,
-          "explanation": "GET récupère une ressource sans modifier l'état du serveur (paramètres en URL) ; POST transmet des données dans le corps (body) pour créer ou soumettre une action."
+          "explanation": "GET récupère une ressource sans modifier l'état du serveur (paramètres en URL) ; POST transmet des données dans le corps (body) pour créer ou soumettre une action.",
+          "type": "single"
         },
         {
           "id": "web-i5",
@@ -196,7 +276,8 @@
             "ARP uniquement"
           ],
           "answerIndex": 0,
-          "explanation": "TCP découpe les messages en paquets numérotés, gère les accusés de réception et réexpédie les paquets perdus, garantissant la fiabilité au-dessus d'IP."
+          "explanation": "TCP découpe les messages en paquets numérotés, gère les accusés de réception et réexpédie les paquets perdus, garantissant la fiabilité au-dessus d'IP.",
+          "type": "single"
         },
         {
           "id": "web-i6",
@@ -208,7 +289,8 @@
             "Parce que PHP ne peut pas communiquer avec une base de données."
           ],
           "answerIndex": 0,
-          "explanation": "Tout code client (HTML, CSS, JavaScript) est téléchargé et inspectable dans les DevTools du navigateur. La logique sensible (contrôle d'accès, secrets, requêtes SQL) doit donc rester côté serveur."
+          "explanation": "Tout code client (HTML, CSS, JavaScript) est téléchargé et inspectable dans les DevTools du navigateur. La logique sensible (contrôle d'accès, secrets, requêtes SQL) doit donc rester côté serveur.",
+          "type": "single"
         },
         {
           "id": "web-i7",
@@ -220,7 +302,8 @@
             "À traduire les adresses MAC en câbles RJ45"
           ],
           "answerIndex": 1,
-          "explanation": "Une API expose des points d'accès normalisés permettant à des clients (navigateurs, applications mobiles, services tiers) d'échanger des données structurées avec un serveur."
+          "explanation": "Une API expose des points d'accès normalisés permettant à des clients (navigateurs, applications mobiles, services tiers) d'échanger des données structurées avec un serveur.",
+          "type": "single"
         },
         {
           "id": "web-i8",
@@ -232,7 +315,8 @@
             "Le front-end gère uniquement les câbles fibre optique."
           ],
           "answerIndex": 0,
-          "explanation": "Le front-end couvre tout ce qui s'exécute et s'affiche côté utilisateur ; le back-end orchestre les traitements, l'authentification, les API et la persistance côté serveur."
+          "explanation": "Le front-end couvre tout ce qui s'exécute et s'affiche côté utilisateur ; le back-end orchestre les traitements, l'authentification, les API et la persistance côté serveur.",
+          "type": "single"
         },
         {
           "id": "web-i9",
@@ -244,7 +328,8 @@
             "Il s'agit d'un autre nom pour l'hébergeur web."
           ],
           "answerIndex": 0,
-          "explanation": "L'UX (User Experience) optimise la facilité d'usage et l'architecture des parcours ; l'UI (User Interface) donne forme visuelle et graphique à ces écrans."
+          "explanation": "L'UX (User Experience) optimise la facilité d'usage et l'architecture des parcours ; l'UI (User Interface) donne forme visuelle et graphique à ces écrans.",
+          "type": "single"
         },
         {
           "id": "web-i10",
@@ -256,9 +341,80 @@
             "Un algorithme de compression vidéo"
           ],
           "answerIndex": 1,
-          "explanation": "HTTP étant sans état (stateless), les cookies permettent au navigateur de renvoyer un jeton ou une préférence à chaque requête vers un même domaine."
+          "explanation": "HTTP étant sans état (stateless), les cookies permettent au navigateur de renvoyer un jeton ou une préférence à chaque requête vers un même domaine.",
+          "type": "single"
+        },
+        {
+          "id": "web-i11",
+          "type": "multiple",
+          "prompt": "Quelles affirmations caractérisent correctement le protocole HTTPS ? (Plusieurs réponses)",
+          "options": [
+            "Il chiffre les données échangées entre navigateur et serveur via TLS",
+            "Il utilise par défaut le port 443",
+            "Il authentifie le serveur grâce à un certificat numérique",
+            "Il garantit qu'un site ne peut jamais contenir d'erreur de code"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "HTTPS utilise TLS sur le port 443 pour chiffrer les échanges et authentifier le domaine via un certificat ; il ne garantit pas l'absence de bugs applicatifs."
+        },
+        {
+          "id": "web-i12",
+          "type": "multiple",
+          "prompt": "Parmi ces codes de statut HTTP, lesquels signalent une erreur ? (Plusieurs réponses)",
+          "options": [
+            "200 OK",
+            "403 Forbidden",
+            "404 Not Found",
+            "500 Internal Server Error"
+          ],
+          "answerIndices": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Les codes 4xx (403, 404) indiquent une erreur côté client et 5xx (500) une erreur côté serveur. 200 OK indique un succès."
+        },
+        {
+          "id": "web-i13",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Une requête HTTP GET transmet ses paramètres directement dans l'URL, ce qui la rend inadaptée pour envoyer un mot de passe.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Les paramètres d'une requête GET apparaissent dans la barre d'adresse, l'historique et les journaux serveur ; on utilise POST dans le corps chiffré HTTPS."
+        },
+        {
+          "id": "web-i14",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le format JSON est aujourd'hui l'un des formats les plus utilisés par les API web pour échanger des données structurées.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. JSON (JavaScript Object Notation) est léger, lisible et universellement supporté par les navigateurs et serveurs."
+        },
+        {
+          "id": "web-i15",
+          "type": "single",
+          "prompt": "Quel est le numéro de port standard du protocole HTTP non chiffré ?",
+          "options": [
+            "80",
+            "443",
+            "22",
+            "53"
+          ],
+          "answerIndex": 0,
+          "explanation": "HTTP utilise par défaut le port 80, HTTPS le port 443, SSH le port 22 et DNS le port 53."
         }
-      ]
+      ],
+      "drawCount": 10
     },
     "avance": {
       "label": "Avancé",
@@ -275,7 +431,8 @@
             "Affichage CSS → Résolution DNS → Envoi du mot de passe en clair"
           ],
           "answerIndex": 0,
-          "explanation": "Le navigateur doit d'abord obtenir l'IP via DNS, établir la connexion TCP (port 443), négocier la session chiffrée TLS (vérification du certificat) puis échanger les requêtes et réponses HTTP."
+          "explanation": "Le navigateur doit d'abord obtenir l'IP via DNS, établir la connexion TCP (port 443), négocier la session chiffrée TLS (vérification du certificat) puis échanger les requêtes et réponses HTTP.",
+          "type": "single"
         },
         {
           "id": "web-a2",
@@ -287,7 +444,8 @@
             "Le navigateur va refuser d'afficher le cadenas HTTPS."
           ],
           "answerIndex": 1,
-          "explanation": "Tout contrôle effectué uniquement côté client peut être contourné. Le serveur doit toujours recalculer les prix, vérifier les droits et valider les entrées reçues."
+          "explanation": "Tout contrôle effectué uniquement côté client peut être contourné. Le serveur doit toujours recalculer les prix, vérifier les droits et valider les entrées reçues.",
+          "type": "single"
         },
         {
           "id": "web-a3",
@@ -299,7 +457,8 @@
             "Remplacer la feuille de style CSS par une image"
           ],
           "answerIndex": 1,
-          "explanation": "Lorsque l'application concatène directement une saisie utilisateur dans une requête SQL sans requête préparée, un attaquant peut lire, modifier ou supprimer des données en base."
+          "explanation": "Lorsque l'application concatène directement une saisie utilisateur dans une requête SQL sans requête préparée, un attaquant peut lire, modifier ou supprimer des données en base.",
+          "type": "single"
         },
         {
           "id": "web-a4",
@@ -311,7 +470,8 @@
             "Modifier l'adresse MAC d'une carte réseau"
           ],
           "answerIndex": 0,
-          "explanation": "Une vulnérabilité XSS permet d'injecter du JavaScript exécuté dans le contexte du navigateur de la victime, exposant ses cookies de session ou ses actions sur le site."
+          "explanation": "Une vulnérabilité XSS permet d'injecter du JavaScript exécuté dans le contexte du navigateur de la victime, exposant ses cookies de session ou ses actions sur le site.",
+          "type": "single"
         },
         {
           "id": "web-a5",
@@ -323,7 +483,8 @@
             "Une mise à jour normale du système DNS qui autorise tous les sites"
           ],
           "answerIndex": 1,
-          "explanation": "Le certificat TLS lie cryptographiquement une clé publique à un nom de domaine. Une incohérence signale soit une erreur de configuration grave, soit une interception/usurpation."
+          "explanation": "Le certificat TLS lie cryptographiquement une clé publique à un nom de domaine. Une incohérence signale soit une erreur de configuration grave, soit une interception/usurpation.",
+          "type": "single"
         },
         {
           "id": "web-a6",
@@ -335,7 +496,8 @@
             "Ils suppriment le besoin d'authentification sur le serveur."
           ],
           "answerIndex": 1,
-          "explanation": "HttpOnly protège le jeton de session contre la lecture via `document.cookie` (en cas de XSS), tandis que Secure empêche sa fuite en clair sur du HTTP non chiffré."
+          "explanation": "HttpOnly protège le jeton de session contre la lecture via `document.cookie` (en cas de XSS), tandis que Secure empêche sa fuite en clair sur du HTTP non chiffré.",
+          "type": "single"
         },
         {
           "id": "web-a7",
@@ -347,7 +509,8 @@
             "https"
           ],
           "answerIndex": 2,
-          "explanation": "Un nom de domaine se lit de droite à gauche avant le premier slash : « login-gov-ga » n'est ici qu'un sous-domaine créé par le propriétaire de « secure-verify-account.com »."
+          "explanation": "Un nom de domaine se lit de droite à gauche avant le premier slash : « login-gov-ga » n'est ici qu'un sous-domaine créé par le propriétaire de « secure-verify-account.com ».",
+          "type": "single"
         },
         {
           "id": "web-a8",
@@ -359,7 +522,8 @@
             "C'est un langage de programmation remplaçant HTML5."
           ],
           "answerIndex": 1,
-          "explanation": "L'OWASP (Open Worldwide Application Security Project) fournit des standards de référence (Top 10, ASVS, guides de test) utilisés par les développeurs et auditeurs de sécurité web."
+          "explanation": "L'OWASP (Open Worldwide Application Security Project) fournit des standards de référence (Top 10, ASVS, guides de test) utilisés par les développeurs et auditeurs de sécurité web.",
+          "type": "single"
         },
         {
           "id": "web-a9",
@@ -371,7 +535,8 @@
             "Ils ne peuvent jamais fonctionner sur une même architecture."
           ],
           "answerIndex": 0,
-          "explanation": "En production, un reverse proxy (Nginx, Apache, Caddy) expose le port 443, gère les certificats TLS, filtre certaines requêtes et transmet les appels dynamiques au backend applicatif."
+          "explanation": "En production, un reverse proxy (Nginx, Apache, Caddy) expose le port 443, gère les certificats TLS, filtre certaines requêtes et transmet les appels dynamiques au backend applicatif.",
+          "type": "single"
         },
         {
           "id": "web-a10",
@@ -383,9 +548,80 @@
             "Partager son cookie de session par messagerie"
           ],
           "answerIndex": 1,
-          "explanation": "Le chiffrement HTTPS reste indispensable même sur connexion lente ; sur poste partagé, la vérification de l'URL et la fermeture/effacement de session protègent contre le vol de compte."
+          "explanation": "Le chiffrement HTTPS reste indispensable même sur connexion lente ; sur poste partagé, la vérification de l'URL et la fermeture/effacement de session protègent contre le vol de compte.",
+          "type": "single"
+        },
+        {
+          "id": "web-a11",
+          "type": "multiple",
+          "prompt": "Quelles mesures protègent efficacement une application web contre l'injection SQL (SQLi) ? (Plusieurs réponses)",
+          "options": [
+            "Utiliser des requêtes préparées (paramétrées)",
+            "Valider et typer strictement les entrées côté serveur",
+            "Appliquer le principe du moindre privilège sur le compte SQL de l'application",
+            "Cacher les erreurs uniquement avec du CSS"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Les requêtes préparées séparent le code SQL des données utilisateur ; la validation serveur et le moindre privilège en base réduisent l'impact résiduel."
+        },
+        {
+          "id": "web-a12",
+          "type": "multiple",
+          "prompt": "Quels réflexes permettent de limiter le vol ou la compromission de session sur le Web ? (Plusieurs réponses)",
+          "options": [
+            "Configurer les cookies de session avec HttpOnly et Secure",
+            "Activer SameSite sur les cookies pour limiter les attaques CSRF",
+            "Utiliser HTTPS de bout en bout",
+            "Stocker le mot de passe en clair dans le localStorage"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "HttpOnly, Secure, SameSite et HTTPS protègent le jeton de session ; stocker des secrets en clair dans localStorage expose aux failles XSS."
+        },
+        {
+          "id": "web-a13",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : La validation d'un formulaire en JavaScript dans le navigateur suffit à garantir la sécurité des données reçues par le serveur.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Un attaquant peut contourner le navigateur ou modifier les requêtes HTTP ; toute validation doit impérativement être refaite côté serveur."
+        },
+        {
+          "id": "web-a14",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : L'échappement contextuel des sorties HTML et l'en-tête Content-Security-Policy (CSP) contribuent à atténuer les failles XSS.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. L'échappement empêche l'interprétation de balises injectées et la CSP restreint l'origine des scripts exécutables par le navigateur."
+        },
+        {
+          "id": "web-a15",
+          "type": "single",
+          "prompt": "Quelle attaque consiste à forcer le navigateur d'une utilisatrice authentifiée à exécuter une action non désirée sur un autre site à son insu ?",
+          "options": [
+            "CSRF (Cross-Site Request Forgery)",
+            "DNS Cache Poisoning",
+            "BadUSB",
+            "Overclocking"
+          ],
+          "answerIndex": 0,
+          "explanation": "La faille CSRF exploite l'envoi automatique des cookies par le navigateur ; on s'en protège avec des jetons anti-CSRF et l'attribut SameSite."
         }
-      ]
+      ],
+      "drawCount": 10
     }
   }
 }

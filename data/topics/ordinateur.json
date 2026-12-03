@@ -21,7 +21,8 @@
             "Clavier, Écran, Souris, Haut-parleur"
           ],
           "answerIndex": 0,
-          "explanation": "Tout ordinateur reçoit des données (Entrée), les traite selon des instructions (Traitement), les conserve temporairement ou durablement (Stockage) et produit un résultat (Sortie)."
+          "explanation": "Tout ordinateur reçoit des données (Entrée), les traite selon des instructions (Traitement), les conserve temporairement ou durablement (Stockage) et produit un résultat (Sortie).",
+          "type": "single"
         },
         {
           "id": "pc-d2",
@@ -33,7 +34,8 @@
             "Il n'y a aucune différence entre les deux termes."
           ],
           "answerIndex": 0,
-          "explanation": "Le matériel (hardware) correspond aux composants physiques (CPU, RAM, écran, disque) ; le logiciel (software) regroupe les programmes et instructions (OS, navigateur, outils)."
+          "explanation": "Le matériel (hardware) correspond aux composants physiques (CPU, RAM, écran, disque) ; le logiciel (software) regroupe les programmes et instructions (OS, navigateur, outils).",
+          "type": "single"
         },
         {
           "id": "pc-d3",
@@ -45,7 +47,8 @@
             "16 bits"
           ],
           "answerIndex": 2,
-          "explanation": "Un bit est un chiffre binaire (0 ou 1) et un octet est un groupe de 8 bits."
+          "explanation": "Un bit est un chiffre binaire (0 ou 1) et un octet est un groupe de 8 bits.",
+          "type": "single"
         },
         {
           "id": "pc-d4",
@@ -57,7 +60,8 @@
             "L'imprimante"
           ],
           "answerIndex": 1,
-          "explanation": "Le processeur (CPU — Central Processing Unit) lit et exécute les instructions des programmes à très haute vitesse."
+          "explanation": "Le processeur (CPU — Central Processing Unit) lit et exécute les instructions des programmes à très haute vitesse.",
+          "type": "single"
         },
         {
           "id": "pc-d5",
@@ -69,7 +73,8 @@
             "Parce qu'elle ne peut stocker que des fichiers audio"
           ],
           "answerIndex": 1,
-          "explanation": "La RAM est une mémoire de travail rapide mais temporaire : sans alimentation électrique, toutes les données qu'elle contient sont effacées."
+          "explanation": "La RAM est une mémoire de travail rapide mais temporaire : sans alimentation électrique, toutes les données qu'elle contient sont effacées.",
+          "type": "single"
         },
         {
           "id": "pc-d6",
@@ -81,7 +86,8 @@
             "Des haut-parleurs"
           ],
           "answerIndex": 1,
-          "explanation": "Le clavier envoie les frappes de l'utilisateur vers l'ordinateur : c'est un périphérique d'entrée. L'écran simple, l'imprimante simple et les haut-parleurs sont des sorties."
+          "explanation": "Le clavier envoie les frappes de l'utilisateur vers l'ordinateur : c'est un périphérique d'entrée. L'écran simple, l'imprimante simple et les haut-parleurs sont des sorties.",
+          "type": "single"
         },
         {
           "id": "pc-d7",
@@ -93,7 +99,8 @@
             "Parce qu'il ne fonctionne qu'avec une souris"
           ],
           "answerIndex": 0,
-          "explanation": "Un écran tactile restitue l'affichage visuel (sortie) tout en recevant les appuis et glissements de l'utilisateur (entrée)."
+          "explanation": "Un écran tactile restitue l'affichage visuel (sortie) tout en recevant les appuis et glissements de l'utilisateur (entrée).",
+          "type": "single"
         },
         {
           "id": "pc-d8",
@@ -105,7 +112,8 @@
             "Imprimer des documents sans papier"
           ],
           "answerIndex": 0,
-          "explanation": "Le système d'exploitation (OS) sert de chef d'orchestre entre le matériel, les pilotes, les fichiers, les droits utilisateurs et les applications."
+          "explanation": "Le système d'exploitation (OS) sert de chef d'orchestre entre le matériel, les pilotes, les fichiers, les droits utilisateurs et les applications.",
+          "type": "single"
         },
         {
           "id": "pc-d9",
@@ -117,7 +125,8 @@
             "Win + D"
           ],
           "answerIndex": 1,
-          "explanation": "Ctrl + Z (ou Cmd + Z sur macOS) annule la dernière action effectuée."
+          "explanation": "Ctrl + Z (ou Cmd + Z sur macOS) annule la dernière action effectuée.",
+          "type": "single"
         },
         {
           "id": "pc-d10",
@@ -129,9 +138,76 @@
             "F5"
           ],
           "answerIndex": 0,
-          "explanation": "Win + L (ou Ctrl + Cmd + Q sur macOS) verrouille instantanément la session pour empêcher un tiers d'accéder à la machine."
+          "explanation": "Win + L (ou Ctrl + Cmd + Q sur macOS) verrouille instantanément la session pour empêcher un tiers d'accéder à la machine.",
+          "type": "single"
+        },
+        {
+          "id": "pc-d11",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un fichier enregistré sur un disque SSD est conservé même lorsque l'ordinateur est complètement éteint.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le SSD est un stockage permanent (non volatil), contrairement à la RAM qui s'efface hors tension."
+        },
+        {
+          "id": "pc-d12",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le clavier et la souris sont des périphériques de sortie.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Ils envoient des commandes vers l'ordinateur : ce sont des périphériques d'entrée."
+        },
+        {
+          "id": "pc-d13",
+          "type": "multiple",
+          "prompt": "Parmi ces équipements, lesquels sont des composants internes d'une unité centrale ? (Plusieurs réponses)",
+          "options": [
+            "Processeur (CPU)",
+            "Mémoire vive (RAM)",
+            "Carte mère",
+            "Imprimante laser"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "CPU, RAM et carte mère sont à l'intérieur du boîtier ; l'imprimante est un périphérique externe de sortie (ou E/S si multifonction)."
+        },
+        {
+          "id": "pc-d14",
+          "type": "single",
+          "prompt": "Sous Windows, quel raccourci clavier permet de copier la sélection actuelle ?",
+          "options": [
+            "Ctrl + C",
+            "Ctrl + V",
+            "Ctrl + X",
+            "Alt + F4"
+          ],
+          "answerIndex": 0,
+          "explanation": "Ctrl + C copie la sélection dans le presse-papiers sans la supprimer."
+        },
+        {
+          "id": "pc-d15",
+          "type": "single",
+          "prompt": "Quelle unité de mesure exprime habituellement la fréquence d'horloge d'un processeur moderne ?",
+          "options": [
+            "GHz (Gigahertz)",
+            "Mo (Mégaoctet)",
+            "Pixel",
+            "Volt"
+          ],
+          "answerIndex": 0,
+          "explanation": "La fréquence d'un CPU moderne se mesure en gigahertz (GHz), soit des milliards de cycles par seconde."
         }
-      ]
+      ],
+      "drawCount": 10
     },
     "intermediaire": {
       "label": "Intermédiaire",
@@ -148,7 +224,8 @@
             "Le câble RJ45"
           ],
           "answerIndex": 1,
-          "explanation": "Inventé en 1947 aux laboratoires Bell, le transistor (interrupteur microscopique) a remplacé les tubes à vide fragiles et ouvert l'ère des circuits intégrés et microprocesseurs."
+          "explanation": "Inventé en 1947 aux laboratoires Bell, le transistor (interrupteur microscopique) a remplacé les tubes à vide fragiles et ouvert l'ère des circuits intégrés et microprocesseurs.",
+          "type": "single"
         },
         {
           "id": "pc-i2",
@@ -160,7 +237,8 @@
             "Ne nécessite aucun système d'exploitation"
           ],
           "answerIndex": 0,
-          "explanation": "Le SSD utilise de la mémoire flash sans plateaux rotatifs : il offre des vitesses bien supérieures, un silence total et une meilleure résistance aux chocs."
+          "explanation": "Le SSD utilise de la mémoire flash sans plateaux rotatifs : il offre des vitesses bien supérieures, un silence total et une meilleure résistance aux chocs.",
+          "type": "single"
         },
         {
           "id": "pc-i3",
@@ -172,7 +250,8 @@
             "Remplacer le processeur graphique (GPU)"
           ],
           "answerIndex": 1,
-          "explanation": "Le BIOS/UEFI est le micrologiciel de démarrage stocké sur la carte mère : il teste les composants (POST) et amorce le système d'exploitation."
+          "explanation": "Le BIOS/UEFI est le micrologiciel de démarrage stocké sur la carte mère : il teste les composants (POST) et amorce le système d'exploitation.",
+          "type": "single"
         },
         {
           "id": "pc-i4",
@@ -184,7 +263,8 @@
             "Parce que le câble SATA réduit la capacité"
           ],
           "answerIndex": 1,
-          "explanation": "1 Go commercial vaut 10^9 octets (base 1 000), tandis que Windows affiche en gibioctets (2^30 octets, base 1 024) tout en affichant l'unité « Go »."
+          "explanation": "1 Go commercial vaut 10^9 octets (base 1 000), tandis que Windows affiche en gibioctets (2^30 octets, base 1 024) tout en affichant l'unité « Go ».",
+          "type": "single"
         },
         {
           "id": "pc-i5",
@@ -196,7 +276,8 @@
             "À compresser les archives ZIP"
           ],
           "answerIndex": 0,
-          "explanation": "Le pilote fait le lien logiciel entre le système d'exploitation et un matériel spécifique. Il doit toujours être téléchargé depuis le site officiel du constructeur."
+          "explanation": "Le pilote fait le lien logiciel entre le système d'exploitation et un matériel spécifique. Il doit toujours être téléchargé depuis le site officiel du constructeur.",
+          "type": "single"
         },
         {
           "id": "pc-i6",
@@ -208,7 +289,8 @@
             "RAM → Archive Cloud → Cache CPU → SSD"
           ],
           "answerIndex": 1,
-          "explanation": "Plus une mémoire est proche du processeur, plus elle est rapide et coûteuse : Cache CPU (nanosecondes), RAM, SSD, puis disques d'archive ou cloud."
+          "explanation": "Plus une mémoire est proche du processeur, plus elle est rapide et coûteuse : Cache CPU (nanosecondes), RAM, SSD, puis disques d'archive ou cloud.",
+          "type": "single"
         },
         {
           "id": "pc-i7",
@@ -220,7 +302,8 @@
             "Gérer uniquement les raccourcis clavier"
           ],
           "answerIndex": 0,
-          "explanation": "La NPU complète le CPU et le GPU en prenant en charge les calculs matriciels liés à l'IA directement sur la machine."
+          "explanation": "La NPU complète le CPU et le GPU en prenant en charge les calculs matriciels liés à l'IA directement sur la machine.",
+          "type": "single"
         },
         {
           "id": "pc-i8",
@@ -232,7 +315,8 @@
             "Alimentation électrique secteur 220V"
           ],
           "answerIndex": 1,
-          "explanation": "Le connecteur RJ45 est la prise standard des câbles réseau Ethernet (paires torsadées)."
+          "explanation": "Le connecteur RJ45 est la prise standard des câbles réseau Ethernet (paires torsadées).",
+          "type": "single"
         },
         {
           "id": "pc-i9",
@@ -244,7 +328,8 @@
             "Ctrl + Maj + V"
           ],
           "answerIndex": 0,
-          "explanation": "Ctrl + Maj + Échap ouvre immédiatement le Gestionnaire des tâches pour observer la consommation CPU, RAM, disque et les processus actifs."
+          "explanation": "Ctrl + Maj + Échap ouvre immédiatement le Gestionnaire des tâches pour observer la consommation CPU, RAM, disque et les processus actifs.",
+          "type": "single"
         },
         {
           "id": "pc-i10",
@@ -256,9 +341,80 @@
             "3 sauvegardes par an, 2 par mois, 1 par semaine"
           ],
           "answerIndex": 1,
-          "explanation": "La règle 3-2-1 protège contre la panne matérielle, le vol, l'incendie et le rançongiciel grâce à la redondance et à l'éloignement géographique d'une copie."
+          "explanation": "La règle 3-2-1 protège contre la panne matérielle, le vol, l'incendie et le rançongiciel grâce à la redondance et à l'éloignement géographique d'une copie.",
+          "type": "single"
+        },
+        {
+          "id": "pc-i11",
+          "type": "multiple",
+          "prompt": "Parmi ces affirmations sur la mémoire et le stockage, lesquelles sont exactes ? (Plusieurs réponses)",
+          "options": [
+            "Le cache du CPU est plus rapide que la RAM",
+            "Le SSD est plus rapide et plus silencieux qu'un disque dur mécanique (HDD)",
+            "La RAM conserve les fichiers même sans électricité",
+            "La règle 3-2-1 prévoit au moins 1 copie de sauvegarde hors site"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Cache CPU > RAM > SSD > HDD en vitesse ; la RAM est volatile (elle s'efface hors tension)."
+        },
+        {
+          "id": "pc-i12",
+          "type": "multiple",
+          "prompt": "Quels ports physiques permettent de connecter un écran externe à un ordinateur ? (Plusieurs réponses)",
+          "options": [
+            "HDMI",
+            "DisplayPort",
+            "USB-C (avec DisplayPort Alt Mode)",
+            "RJ45"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "HDMI, DisplayPort et USB-C (vidéo) transmettent l'affichage ; RJ45 est dédié au réseau Ethernet."
+        },
+        {
+          "id": "pc-i13",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Il est recommandé de télécharger les pilotes (drivers) uniquement depuis le site officiel du constructeur ou via les mises à jour système.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Les sites tiers de téléchargement de pilotes distribuent souvent des logiciels indésirables ou piégés."
+        },
+        {
+          "id": "pc-i14",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le raccourci « Ctrl + L » dans un navigateur sélectionne immédiatement la barre d'adresse pour vérifier ou saisir une URL.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Ctrl + L (ou Cmd + L sur Mac) place le focus sur la barre d'adresse, facilitant le contrôle d'URL contre le phishing."
+        },
+        {
+          "id": "pc-i15",
+          "type": "single",
+          "prompt": "Quel raccourci Windows ouvre l'outil de capture d'une zone d'écran ?",
+          "options": [
+            "Win + Maj + S",
+            "Win + E",
+            "Ctrl + U",
+            "F12"
+          ],
+          "answerIndex": 0,
+          "explanation": "Win + Maj + S (ou Cmd + Shift + 4 sur Mac) permet de capturer une zone précise de l'écran."
         }
-      ]
+      ],
+      "drawCount": 10
     },
     "avance": {
       "label": "Avancé",
@@ -275,7 +431,8 @@
             "Parce qu'elle coupe instantanément le réseau Wi-Fi de l'immeuble"
           ],
           "answerIndex": 1,
-          "explanation": "Une clé BadUSB modifie son micrologiciel pour s'identifier comme périphérique d'entrée (HID/clavier) et exécuter automatiquement des commandes système malveillantes."
+          "explanation": "Une clé BadUSB modifie son micrologiciel pour s'identifier comme périphérique d'entrée (HID/clavier) et exécuter automatiquement des commandes système malveillantes.",
+          "type": "single"
         },
         {
           "id": "pc-a2",
@@ -287,7 +444,8 @@
             "Un refroidisseur thermique pour CPU"
           ],
           "answerIndex": 1,
-          "explanation": "Un keylogger matériel capture physiquement les signaux du clavier entre la prise et la carte mère, indépendamment du système d'exploitation."
+          "explanation": "Un keylogger matériel capture physiquement les signaux du clavier entre la prise et la carte mère, indépendamment du système d'exploitation.",
+          "type": "single"
         },
         {
           "id": "pc-a3",
@@ -299,7 +457,8 @@
             "Vider uniquement l'historique du navigateur"
           ],
           "answerIndex": 1,
-          "explanation": "Sans chiffrement intégral du disque, un voleur peut brancher le SSD sur un autre PC et lire les fichiers. Le chiffrement rend les données illisibles sans la clé de déchiffrement."
+          "explanation": "Sans chiffrement intégral du disque, un voleur peut brancher le SSD sur un autre PC et lire les fichiers. Le chiffrement rend les données illisibles sans la clé de déchiffrement.",
+          "type": "single"
         },
         {
           "id": "pc-a4",
@@ -311,7 +470,8 @@
             "Le processeur perd la moitié de ses cœurs physiques"
           ],
           "answerIndex": 1,
-          "explanation": "Un système en fin de support reste vulnérable aux failles connues et nouvellement publiées, car aucun patch de sécurité n'est plus distribué."
+          "explanation": "Un système en fin de support reste vulnérable aux failles connues et nouvellement publiées, car aucun patch de sécurité n'est plus distribué.",
+          "type": "single"
         },
         {
           "id": "pc-a5",
@@ -323,7 +483,8 @@
             "La batterie passe en mode bit-à-bit"
           ],
           "answerIndex": 0,
-          "explanation": "Lorsque la RAM est saturée, l'OS utilise du stockage secondaire (swap/pagefile), dont la latence est très supérieure à celle de la RAM, provoquant des ralentissements sévères."
+          "explanation": "Lorsque la RAM est saturée, l'OS utilise du stockage secondaire (swap/pagefile), dont la latence est très supérieure à celle de la RAM, provoquant des ralentissements sévères.",
+          "type": "single"
         },
         {
           "id": "pc-a6",
@@ -335,7 +496,8 @@
             "Pour chiffrer automatiquement les clés USB"
           ],
           "answerIndex": 1,
-          "explanation": "Les variations de tension et coupures soudaines endommagent les blocs d'alimentation et corrompent les données en cours d'écriture sur disque."
+          "explanation": "Les variations de tension et coupures soudaines endommagent les blocs d'alimentation et corrompent les données en cours d'écriture sur disque.",
+          "type": "single"
         },
         {
           "id": "pc-a7",
@@ -347,7 +509,8 @@
             "F12 ; elle redémarre le BIOS"
           ],
           "answerIndex": 0,
-          "explanation": "Exécuter un programme en administrateur lui donne accès à l'ensemble du système. Il faut impérativement vérifier l'authenticité de l'outil avant toute élévation de privilèges."
+          "explanation": "Exécuter un programme en administrateur lui donne accès à l'ensemble du système. Il faut impérativement vérifier l'authenticité de l'outil avant toute élévation de privilèges.",
+          "type": "single"
         },
         {
           "id": "pc-a8",
@@ -359,7 +522,8 @@
             "Pilotes → Applications → Matériel → OS → BIOS/UEFI"
           ],
           "answerIndex": 0,
-          "explanation": "Le socle matériel est initialisé par le BIOS/UEFI, contrôlé via les pilotes par le système d'exploitation, sur lequel s'exécutent enfin les applications."
+          "explanation": "Le socle matériel est initialisé par le BIOS/UEFI, contrôlé via les pilotes par le système d'exploitation, sur lequel s'exécutent enfin les applications.",
+          "type": "single"
         },
         {
           "id": "pc-a9",
@@ -371,7 +535,8 @@
             "Alt + Tab"
           ],
           "answerIndex": 0,
-          "explanation": "Ctrl + Maj + Suppr permet d'effacer historique, cache et cookies de session après usage d'un ordinateur public (en complément de la navigation privée)."
+          "explanation": "Ctrl + Maj + Suppr permet d'effacer historique, cache et cookies de session après usage d'un ordinateur public (en complément de la navigation privée).",
+          "type": "single"
         },
         {
           "id": "pc-a10",
@@ -383,9 +548,80 @@
             "Créer une machine virtuelle"
           ],
           "answerIndex": 0,
-          "explanation": "Le collage en texte brut évite d'importer des balises HTML, polices ou caractères de formatage indésirables lors de la copie de commandes ou de journaux."
+          "explanation": "Le collage en texte brut évite d'importer des balises HTML, polices ou caractères de formatage indésirables lors de la copie de commandes ou de journaux.",
+          "type": "single"
+        },
+        {
+          "id": "pc-a11",
+          "type": "multiple",
+          "prompt": "Quelles mesures réduisent efficacement les risques physiques et matériels sur un ordinateur portable ? (Plusieurs réponses)",
+          "options": [
+            "Activer le chiffrement intégral du disque (BitLocker, FileVault ou LUKS)",
+            "Verrouiller la session avec Win + L dès qu'on s'éloigne du poste",
+            "Ne jamais brancher de clé USB trouvée ou inconnue (risque BadUSB)",
+            "Laisser l'accès administrateur activé sans mot de passe"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Le chiffrement disque protège contre le vol, Win + L contre l'accès physique immédiat, et la méfiance envers les clés inconnues contre BadUSB et les malwares."
+        },
+        {
+          "id": "pc-a12",
+          "type": "multiple",
+          "prompt": "Parmi ces actions, lesquelles relèvent des bonnes pratiques d'hygiène sur un ordinateur partagé (salle info / cybercafé) ? (Plusieurs réponses)",
+          "options": [
+            "Utiliser une fenêtre de navigation privée ou effacer historique et cookies (Ctrl + Maj + Suppr)",
+            "Inspecter physiquement les ports clavier contre d'éventuels keyloggers matériels",
+            "Refuser l'enregistrement automatique des mots de passe dans le navigateur",
+            "Laisser sa session ouverte pour le visiteur suivant"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Navigation privée, refus de mémorisation des mots de passe et inspection physique des ports protègent les identifiants sur machine partagée."
+        },
+        {
+          "id": "pc-a13",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un keylogger matériel branché sur le câble d'un clavier peut enregistrer des mots de passe même si l'antivirus du système est à jour.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Placé physiquement entre le clavier et la carte mère, il intercepte les signaux électriques sans exécuter de logiciel sur l'OS."
+        },
+        {
+          "id": "pc-a14",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le chiffrement BitLocker ou LUKS protège un fichier même si l'on envoie ce fichier par e-mail à un destinataire.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. BitLocker/FileVault/LUKS chiffrent le disque au repos ; une fois la session ouverte et le fichier lu, il faut un chiffrement en transit ou du fichier lui-même pour le partage."
+        },
+        {
+          "id": "pc-a15",
+          "type": "single",
+          "prompt": "Quel outil intégré à un navigateur (raccourci F12) permet d'inspecter le DOM HTML, les requêtes réseau et les scripts exécutés par une page ?",
+          "options": [
+            "Les outils de développement (DevTools)",
+            "Le BIOS / UEFI",
+            "Le Gestionnaire de périphériques",
+            "L'onduleur"
+          ],
+          "answerIndex": 0,
+          "explanation": "La touche F12 (ou Cmd + Option + I sur Mac) ouvre les DevTools pour inspecter le HTML, le CSS, les appels réseau et la console JavaScript."
         }
-      ]
+      ],
+      "drawCount": 10
     }
   }
 }
