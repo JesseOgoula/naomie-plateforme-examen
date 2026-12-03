@@ -1,0 +1,391 @@
+{
+  "id": "reseaux-lexique",
+  "title": "Réseaux, Télécoms & Lexique Informatique",
+  "shortTitle": "Réseaux & Lexique",
+  "badge": "THÉMATIQUE 04 · RESSOURCES & VOCABULAIRE",
+  "description": "Terminologie informatique fondamentale, équipements réseau, commutateurs, pare-feu, connectique, protocoles de tunneling et télécommunications.",
+  "sourceRef": "Dossier ressources : « Glossaire Termes Réseaux et Télécommunications » & « Lexique informatique »",
+  "levels": {
+    "debutant": {
+      "label": "Débutant",
+      "passThreshold": 70,
+      "durationHint": "10 min",
+      "questions": [
+        {
+          "id": "res-d1",
+          "prompt": "Selon le lexique informatique, qu'est-ce qu'une adresse IP (Internet Protocol) ?",
+          "options": [
+            "L'identifiant numérique unique attribué à chaque machine ou interface connectée à un réseau IP",
+            "Le nom de l'entreprise qui fabrique le clavier",
+            "Un format de fichier image compressé",
+            "Une touche spéciale du clavier AZERTY"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'adresse IP permet d'identifier et d'acheminer les paquets vers une machine précise sur un réseau local ou sur Internet."
+        },
+        {
+          "id": "res-d2",
+          "prompt": "Que signifie « pixel » (ou px) dans le lexique informatique ?",
+          "options": [
+            "Le plus petit point lumineux élémentaire composant une image numérique ou un écran",
+            "Un câble réseau de 10 mètres",
+            "Un logiciel antivirus",
+            "Un processeur de serveur"
+          ],
+          "answerIndex": 0,
+          "explanation": "Contraction de « Picture Element », le pixel est l'unité de base d'une image matricielle (bitmap) ou de la définition d'un écran."
+        },
+        {
+          "id": "res-d3",
+          "prompt": "À quoi sert l'opération consistant à « compresser » un ou plusieurs fichiers (ex. ZIP) ?",
+          "options": [
+            "À réduire la taille des données pour économiser de l'espace de stockage et accélérer leur envoi sur le réseau",
+            "À augmenter la luminosité de l'écran",
+            "À supprimer le système d'exploitation",
+            "À recharger la batterie de l'ordinateur"
+          ],
+          "answerIndex": 0,
+          "explanation": "La compression encode les données de façon plus compacte, réduisant le volume occupé sur disque et le temps de transfert."
+        },
+        {
+          "id": "res-d4",
+          "prompt": "Dans le lexique informatique, qu'est-ce qu'une technologie sans fil de courte portée comme le Bluetooth ?",
+          "options": [
+            "Une liaison radio courte portée servant à connecter des périphériques (casque, souris, téléphone) sans câble",
+            "Un câble sous-marin transatlantique",
+            "Un langage de programmation web",
+            "Une norme d'impression papier"
+          ],
+          "answerIndex": 0,
+          "explanation": "Bluetooth permet d'échanger des données ou du son sans fil sur de courtes distances (quelques mètres) entre appareils."
+        },
+        {
+          "id": "res-d5",
+          "prompt": "Selon le glossaire réseaux, à quoi sert principalement un Firewall (pare-feu) ?",
+          "options": [
+            "Équipement placé entre deux réseaux (souvent public et privé) chargé de filtrer et protéger le réseau interne contre les accès non autorisés",
+            "Appareil destiné à refroidir les câbles en cuivre",
+            "Logiciel servant uniquement à dessiner des images bitmap",
+            "Disque dur externe de sauvegarde"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le pare-feu contrôle les flux entre un réseau de confiance (privé) et un réseau non fiable (Internet) selon des règles de sécurité."
+        },
+        {
+          "id": "res-d6",
+          "prompt": "Qu'est-ce que le connecteur RJ45 décrit dans le glossaire réseaux ?",
+          "options": [
+            "Un connecteur à 8 contacts utilisé pour terminer les câbles cuivre à 4 paires dans la transmission de données et de voix",
+            "Une prise électrique triphasée industrielle",
+            "Un format de fichier PDF",
+            "Un navigateur web développé en 1995"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le connecteur RJ45 (8P8C) équipe les câbles Ethernet utilisés pour relier ordinateurs, commutateurs et routeurs."
+        },
+        {
+          "id": "res-d7",
+          "prompt": "Que désigne le terme « infobulle » dans une interface logicielle ?",
+          "options": [
+            "Un petit texte explicatif qui apparaît brièvement lorsque le curseur survole un bouton ou une icône",
+            "Un virus qui bloque le clavier",
+            "Un serveur de messagerie électronique",
+            "Une carte réseau sans fil"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'infobulle (tooltip) aide l'utilisatrice en affichant une brève description contextuelle au survol d'un élément graphique."
+        },
+        {
+          "id": "res-d8",
+          "prompt": "Dans le lexique informatique, quel est le rôle d'un administrateur système ?",
+          "options": [
+            "Gérer, configurer, maintenir et sécuriser les serveurs, comptes utilisateurs et ressources informatiques d'une organisation",
+            "Vendre des cartouches d'encre en magasin",
+            "Dessiner uniquement des logos vectoriels",
+            "Rédiger des articles de presse papier"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'administrateur système assure le bon fonctionnement, la disponibilité, les mises à jour et la sécurité de l'infrastructure informatique."
+        },
+        {
+          "id": "res-d9",
+          "prompt": "À quoi correspond le format « Bitmap » (.bmp) mentionné dans le lexique ?",
+          "options": [
+            "Un format d'image numérique constituée d'une grille de pixels",
+            "Un protocole de routage Internet",
+            "Un câble reliant un écran à une imprimante",
+            "Un outil de chiffrement de disque"
+          ],
+          "answerIndex": 0,
+          "explanation": "Une image bitmap représente chaque pixel point par point (contrairement au dessin vectoriel basé sur des courbes mathématiques)."
+        },
+        {
+          "id": "res-d10",
+          "prompt": "Que désigne le terme « configuration » en informatique ?",
+          "options": [
+            "L'ensemble des caractéristiques matérielles et logicielles d'un ordinateur ou le réglage de ses paramètres de fonctionnement",
+            "La destruction définitive d'un disque dur",
+            "Un câble HDMI endommagé",
+            "Une panne de courant générale"
+          ],
+          "answerIndex": 0,
+          "explanation": "La configuration désigne à la fois la composition matérielle/logicielle d'une machine et le paramétrage adapté d'un système ou logiciel."
+        }
+      ]
+    },
+    "intermediaire": {
+      "label": "Intermédiaire",
+      "passThreshold": 75,
+      "durationHint": "12 min",
+      "questions": [
+        {
+          "id": "res-i1",
+          "prompt": "Selon le glossaire réseaux, quelle différence distingue un commutateur (Switch) d'un routeur ?",
+          "options": [
+            "Le commutateur relie des équipements au sein d'un réseau local en s'appuyant sur les trames de couche 2 (adresses MAC), alors que le routeur achemine les paquets entre réseaux distincts (couche 3 / IP).",
+            "Le commutateur fonctionne uniquement sur Internet et le routeur uniquement sur Bluetooth.",
+            "Le commutateur gère le Wi-Fi et le routeur imprime les documents.",
+            "Il n'y a aucune différence fonctionnelle."
+          ],
+          "answerIndex": 0,
+          "explanation": "La commutation opère au niveau liaison (couche 2, adresses MAC/trames) dans le LAN, tandis que le routage opère au niveau réseau (couche 3, adresses IP) entre sous-réseaux."
+        },
+        {
+          "id": "res-i2",
+          "prompt": "À quoi sert un filtre téléphonique / DSL sur une ligne xDSL ?",
+          "options": [
+            "Empêcher les hautes fréquences xDSL de perturber le téléphone vocal et éviter que le décrocher/raccrocher du combiné ne coupe la connexion de données",
+            "Chiffrer les mots de passe Wi-Fi",
+            "Convertir un câble fibre optique en prise USB",
+            "Augmenter la mémoire RAM du modem"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le filtre DSL sépare la bande de fréquence vocale (basse fréquence) des signaux haut débit ADSL/xDSL qui cohabitent sur la même paire de cuivre."
+        },
+        {
+          "id": "res-i3",
+          "prompt": "Que désignent les publications FIPS mentionnées dans le glossaire réseaux ?",
+          "options": [
+            "Des standards fédéraux américains publiés par le NIST (ex. cryptographie, sécurité informatique) servant de référence internationale",
+            "Des câbles réseau en plastique souple",
+            "Des marques de cartes graphiques",
+            "Des raccourcis clavier sous macOS"
+          ],
+          "answerIndex": 0,
+          "explanation": "FIPS (Federal Information Processing Standards) regroupe des normes techniques du NIST très utilisées en sécurité des systèmes et cryptographie (ex. FIPS 140)."
+        },
+        {
+          "id": "res-i4",
+          "prompt": "Qu'est-ce qu'une « adresse de boucle » (Loopback Address, typiquement 127.0.0.1 en IPv4) ?",
+          "options": [
+            "Une adresse virtuelle désignant la machine elle-même pour tester la pile réseau locale sans envoyer de paquets à l'extérieur",
+            "L'adresse du fournisseur d'accès Internet",
+            "Une erreur matérielle sur une carte Ethernet",
+            "L'adresse d'un serveur DNS public"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le trafic envoyé vers l'adresse de loopback (localhost / 127.0.0.1) boucle directement dans la pile réseau interne de l'ordinateur, utile pour les tests et services locaux."
+        },
+        {
+          "id": "res-i5",
+          "prompt": "Dans le glossaire télécoms, que signifie le sigle RNIS (ou ISDN en anglais) ?",
+          "options": [
+            "Réseau Numérique à Intégration de Services : réseau numérique à bande étroite transportant voix, vidéo et données en mode circuit",
+            "Réseau National d'Imprimantes Sans-fil",
+            "Registre Numérique d'Identité Serveur",
+            "Routeur Nouvelle Interface Standard"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le RNIS (ISDN) a permis la numérisation de bout en bout des lignes téléphoniques classiques pour transporter simultanément voix et données."
+        },
+        {
+          "id": "res-i6",
+          "prompt": "Qu'est-ce que la technologie « Bandwidth-on-Demand » (gestion dynamique de bande passante) décrite dans le glossaire ?",
+          "options": [
+            "Un mécanisme activant automatiquement un canal supplémentaire lorsque le premier canal est saturé, puis le refermant quand le trafic redescend",
+            "Une coupure totale de l'accès Internet la nuit",
+            "Un câble USB à double connecteur",
+            "Un logiciel de retouche photo"
+          ],
+          "answerIndex": 0,
+          "explanation": "Utilisée notamment sur des liaisons RNIS via le protocole BACP/BAP, cette fonction ajuste dynamiquement la capacité en fonction de la charge."
+        },
+        {
+          "id": "res-i7",
+          "prompt": "Quel est le rôle d'un BAS (Broadband Access Server) chez un opérateur télécom ?",
+          "options": [
+            "Gérer les connexions haut débit des abonnés (terminaison des sessions, authentification, encapsulation IP)",
+            "Remplacer le navigateur web sur le poste client",
+            "Stocker les fichiers HTML d'un blog personnel",
+            "Imprimer les factures papier"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le BAS concentre et termine les liens d'accès haut débit des clients (xDSL, etc.) vers le cœur de réseau IP de l'opérateur."
+        },
+        {
+          "id": "res-i8",
+          "prompt": "Que désigne le sigle AAL (ATM Adaptation Layer) dans les réseaux ATM ?",
+          "options": [
+            "La couche d'adaptation permettant au protocole ATM de transporter différents types de flux (voix à débit constant avec AAL1, données variables avec AAL5)",
+            "Un langage de programmation client",
+            "Un antivirus intégré au BIOS",
+            "Une prise vidéo analogique"
+          ],
+          "answerIndex": 0,
+          "explanation": "Les profils AAL1 à AAL5 adaptent les cellules ATM de taille fixe aux contraintes de délai et de débit propres à la voix, la vidéo ou les données."
+        },
+        {
+          "id": "res-i9",
+          "prompt": "Dans les technologies d'accès ou d'entreprise historiques, que désignait ActiveX dans l'écosystème Windows ?",
+          "options": [
+            "Une technologie de composants logiciels exécutables intégrés dans les pages web ou applications Windows, devenue risquée sur le plan sécurité",
+            "Un câble réseau blindé de catégorie 6",
+            "Une norme internationale de chiffrement AES",
+            "Un système de fichiers Linux"
+          ],
+          "answerIndex": 0,
+          "explanation": "ActiveX permettait d'exécuter des contrôles compilés dans Internet Explorer ; ses privilèges étendus en ont fait un vecteur d'attaques majeur, aujourd'hui abandonné sur le Web moderne."
+        },
+        {
+          "id": "res-i10",
+          "prompt": "Quel est le rôle du protocole LMI (Local Management Interface) sur une liaison Frame Relay ou ATM ?",
+          "options": [
+            "Gérer la signalisation et l'état du lien local entre un routeur/FRAD et le commutateur WAN (flux, état des circuits virtuels)",
+            "Afficher les images PNG dans un navigateur",
+            "Gérer les raccourcis clavier d'un tableur",
+            "Chiffrer les disques durs externes"
+          ],
+          "answerIndex": 0,
+          "explanation": "LMI assure la supervision de la liaison locale entre l'équipement client et le commutateur WAN de l'opérateur."
+        }
+      ]
+    },
+    "avance": {
+      "label": "Avancé",
+      "passThreshold": 80,
+      "durationHint": "15 min",
+      "questions": [
+        {
+          "id": "res-a1",
+          "prompt": "Dans une architecture VPN utilisant L2TP (Layer 2 Tunneling Protocol), quel est le rôle du LNS (L2TP Network Server) ?",
+          "options": [
+            "Assurer la terminaison logique du tunnel L2TP et de la session PPP côté réseau d'entreprise ou opérateur",
+            "Fournir l'alimentation électrique aux antennes Wi-Fi",
+            "Compresser les fichiers PDF avant impression",
+            "Remplacer le serveur DNS racine mondial"
+          ],
+          "answerIndex": 0,
+          "explanation": "Dans un tunnel L2TP, le LAC initie ou concentre le tunnel côté accès, tandis que le LNS termine le tunnel et gère la session PPP de l'utilisateur."
+        },
+        {
+          "id": "res-a2",
+          "prompt": "Pourquoi L2TP (issu notamment de L2F et PPTP) est-il presque toujours associé à IPsec (L2TP/IPsec) en production ?",
+          "options": [
+            "Parce que L2TP assure l'encapsulation/tunneling de couche 2 mais n'offre pas lui-même de chiffrement fort ; IPsec apporte confidentialité, intégrité et authentification.",
+            "Parce que L2TP ne fonctionne que sur des câbles HDMI.",
+            "Parce qu'IPsec sert uniquement à accélérer l'affichage CSS.",
+            "Parce que L2TP supprime les adresses IP."
+          ],
+          "answerIndex": 0,
+          "explanation": "L2TP encapsule les trames PPP dans un tunnel UDP, mais c'est IPsec qui protège le trafic contre l'écoute et l'altération."
+        },
+        {
+          "id": "res-a3",
+          "prompt": "Dans un réseau d'entreprise segmenté, pourquoi combine-t-on des commutateurs gérant des VLAN avec un pare-feu ?",
+          "options": [
+            "Les VLAN isolent logiquement les groupes d'équipements (ex. Invités vs Serveurs) au niveau 2, et le pare-feu contrôle et filtre tout trafic autorisé à passer d'un VLAN à l'autre.",
+            "Les VLAN augmentent la tension électrique sur les ports RJ45.",
+            "Le pare-feu remplace le câblage physique des postes.",
+            "Cela permet de supprimer toutes les adresses IP du réseau."
+          ],
+          "answerIndex": 0,
+          "explanation": "La segmentation par VLAN limite la propagation latérale au sein du LAN ; placer un pare-feu au point de routage inter-VLAN applique la politique de sécurité entre zones."
+        },
+        {
+          "id": "res-a4",
+          "prompt": "Quelle différence fondamentale oppose la commutation de circuits (ex. téléphonie RTC/RNIS) à la commutation de paquets (ex. réseau IP) ?",
+          "options": [
+            "La commutation de circuits réserve un chemin et une bande passante dédiés pour toute la durée de l'appel ; la commutation de paquets découpe les données en paquets acheminés dynamiquement et partagés sur le réseau.",
+            "La commutation de paquets interdit le transport de la voix et de la vidéo.",
+            "La commutation de circuits fonctionne uniquement sans câbles.",
+            "Il n'existe aucune différence entre les deux modes."
+          ],
+          "answerIndex": 0,
+          "explanation": "La commutation de circuits garantit un débit fixe mais sous-utilise la ligne lors des silences ; la commutation de paquets optimise le partage statistique des liens IP."
+        },
+        {
+          "id": "res-a5",
+          "prompt": "Pourquoi la norme AAL1 est-elle choisie pour la voix temps réel sur ATM plutôt qu'AAL5 ?",
+          "options": [
+            "Parce qu'AAL1 est optimisée pour les flux à débit constant (CBR) très sensibles aux variations de délai (gigue), tandis qu'AAL5 cible les données informatiques tolérant des débits variables.",
+            "Parce qu'AAL1 est une norme graphique pour écrans 4K.",
+            "Parce qu'AAL5 ne peut transporter que des signaux électriques analogiques.",
+            "Parce qu'AAL1 chiffre les disques durs."
+          ],
+          "answerIndex": 0,
+          "explanation": "La voix et la vidéo temps réel exigent une latence stable et prévisible (AAL1), contrairement aux transferts de paquets informatiques (AAL5)."
+        },
+        {
+          "id": "res-a6",
+          "prompt": "Lorsqu'un administrateur diagnostique un service web local qui ne répond pas depuis l'extérieur mais répond sur « 127.0.0.1 », que révèle ce test ?",
+          "options": [
+            "Le processus serveur fonctionne bien sur la machine locale, mais il écoute uniquement sur l'interface loopback ou est bloqué par un pare-feu / routage externe.",
+            "Le processeur CPU est physiquement grillé.",
+            "La mémoire RAM a été effacée.",
+            "Le câble du clavier est débranché."
+          ],
+          "answerIndex": 0,
+          "explanation": "Tester le loopback (127.0.0.1) permet d'isoler la couche applicative locale d'un problème de pare-feu, de configuration d'écoute (bind IP) ou de réseau externe."
+        },
+        {
+          "id": "res-a7",
+          "prompt": "Dans un contexte de sécurité réseau, pourquoi l'usage de composants anciens non maintenus (type ActiveX ou protocoles obsolètes en clair) constitue-t-il une vulnérabilité critique ?",
+          "options": [
+            "Ils ne bénéficient plus de correctifs de sécurité et exposent soit l'exécution de code arbitraire, soit l'interception des échanges sur le réseau.",
+            "Ils consomment trop d'encre dans les imprimantes.",
+            "Ils empêchent l'utilisation des raccourcis clavier Ctrl+C.",
+            "Ils doublent automatiquement la capacité des SSD."
+          ],
+          "answerIndex": 0,
+          "explanation": "Les technologies obsolètes cumulent des failles publiques connues et l'absence de mécanismes modernes d'isolation ou de chiffrement."
+        },
+        {
+          "id": "res-a8",
+          "prompt": "Quel avantage apporte un câble réseau à 4 paires torsadées terminé en RJ45 par rapport à des fils parallèles non torsadés ?",
+          "options": [
+            "La torsion des paires réduit fortement les interférences électromagnétiques (diaphonie et bruit externe) sur la transmission des données.",
+            "Il permet d'alimenter directement un bâtiment en 220V.",
+            "Il remplace le routeur et le pare-feu.",
+            "Il transforme automatiquement les images BMP en PDF."
+          ],
+          "answerIndex": 0,
+          "explanation": "Les paires torsadées (UTP/STP) annulent mutuellement les perturbations électromagnétiques, autorisant des débits Gigabit stables jusqu'à 100 mètres."
+        },
+        {
+          "id": "res-a9",
+          "prompt": "Lors d'un audit de conformité cryptographique s'appuyant sur les standards FIPS du NIST, quel objectif poursuit l'organisation ?",
+          "options": [
+            "S'assurer que les algorithmes de chiffrement, de hachage et les modules matériels/logiciels utilisés respectent des normes éprouvées et validées.",
+            "Supprimer tous les certificats TLS des serveurs web.",
+            "Remplacer le DNS par des adresses écrites sur papier.",
+            "Autoriser l'utilisation de clés USB inconnues sur les serveurs."
+          ],
+          "answerIndex": 0,
+          "explanation": "Les standards FIPS (ex. AES via FIPS 197, validation de modules via FIPS 140) évitent le recours à des algorithmes faibles ou propriétaires non éprouvés."
+        },
+        {
+          "id": "res-a10",
+          "prompt": "Comment s'articulent un BAS (Broadband Access Server), un pare-feu d'entreprise et un poste client muni d'une interface RJ45 ?",
+          "options": [
+            "Le poste client (RJ45/Ethernet) traverse le pare-feu local et le réseau d'accès jusqu'au BAS de l'opérateur qui gère la session haut débit vers Internet.",
+            "Le BAS est branché directement sur la carte mère à la place de la RAM.",
+            "Le pare-feu remplace le câble RJ45 par du Bluetooth longue distance.",
+            "Le poste client communique directement avec le BAS sans aucune adresse IP."
+          ],
+          "answerIndex": 0,
+          "explanation": "De bout en bout, la connectivité combine l'accès local (RJ45/LAN), le filtrage de périmètre (pare-feu) et l'agrégation haut débit côté opérateur (BAS)."
+        }
+      ]
+    }
+  }
+}

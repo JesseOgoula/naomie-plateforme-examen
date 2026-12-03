@@ -1,0 +1,391 @@
+{
+  "id": "diplome-cyber",
+  "title": "Diplôme, Certification & Cybersécurité",
+  "shortTitle": "Diplôme & Cybersécurité",
+  "badge": "THÉMATIQUE 03 · ORIENTATION & SÉCURITÉ",
+  "description": "Système LMD & CAMES au Gabon, triade CIA, certifications internationales (ISC2 CC, SC-900, CCNA, Security+), cadre légal gabonais et ANINF.",
+  "sourceRef": "Guide pédagogique « Diplôme et certification en cybersécurité (contexte gabonais) »",
+  "levels": {
+    "debutant": {
+      "label": "Débutant",
+      "passThreshold": 70,
+      "durationHint": "10 min",
+      "questions": [
+        {
+          "id": "dip-d1",
+          "prompt": "Que signifie le sigle LMD dans l'enseignement supérieur au Gabon et dans l'espace CAMES ?",
+          "options": [
+            "Licence, Master, Doctorat",
+            "Logiciel, Matériel, Données",
+            "Lycée, Maîtrise, Diplôme",
+            "Linux, Mac, Windows"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le système LMD structure les études supérieures en trois grades : Licence (Bac+3, 180 crédits ECTS), Master (Bac+5, 120 crédits) et Doctorat (Bac+8)."
+        },
+        {
+          "id": "dip-d2",
+          "prompt": "Quelle est la principale différence entre un diplôme d'État et une certification professionnelle ?",
+          "options": [
+            "Le diplôme atteste d'un cursus académique complet et est acquis à vie ; la certification valide une compétence technique ciblée, souvent renouvelable par cycles.",
+            "La certification remplace totalement le baccalauréat à l'université.",
+            "Le diplôme expire tous les 6 mois alors que la certification ne s'évalue jamais.",
+            "Il n'y a aucune différence entre les deux titres."
+          ],
+          "answerIndex": 0,
+          "explanation": "Le diplôme construit le socle scientifique et méthodologique durable (acquis à vie), tandis que la certification prouve une maîtrise opérationnelle actualisée sur des outils ou référentiels précis."
+        },
+        {
+          "id": "dip-d3",
+          "prompt": "Que représentent les trois lettres de la triade CIA en cybersécurité ?",
+          "options": [
+            "Confidentialité, Intégrité, Disponibilité",
+            "Connexion, Internet, Antivirus",
+            "Code, Interface, Application",
+            "Chiffrement, Identifiant, Adresse"
+          ],
+          "answerIndex": 0,
+          "explanation": "La triade CIA (Confidentiality, Integrity, Availability) est le pilier fondamental : protéger le secret des données, empêcher leur altération et garantir l'accès aux services."
+        },
+        {
+          "id": "dip-d4",
+          "prompt": "À Libreville, quel institut public sous tutelle ministérielle est spécialisé dans les TIC et propose une Licence en Administration et Sécurité des Réseaux ?",
+          "options": [
+            "L'INPTIC",
+            "Le CAMES",
+            "Pearson VUE",
+            "L'OWASP"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'INPTIC (Institut National de la Poste, des Technologies de l'Information et de la Communication) est un établissement public de référence au Gabon dans les réseaux et la sécurité numérique."
+        },
+        {
+          "id": "dip-d5",
+          "prompt": "Quel organisme gabonais est chargé de sécuriser les réseaux de l'État et de piloter le SOC gouvernemental ?",
+          "options": [
+            "L'ANINF (Agence Nationale des Infrastructures Numériques et des Fréquences)",
+            "L'ANAB",
+            "CompTIA",
+            "Netopia"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'ANINF déploie et sécurise les infrastructures numériques publiques gabonaises et opère le centre de supervision de sécurité (SOC) de l'État."
+        },
+        {
+          "id": "dip-d6",
+          "prompt": "Quelle certification internationale d'entrée en cybersécurité est accessible sans condition d'ancienneté professionnelle dès l'année préparatoire ?",
+          "options": [
+            "ISC2 CC (Certified in Cybersecurity)",
+            "ISC2 CISSP",
+            "Red Hat RHCA",
+            "Doctorat en cryptographie"
+          ],
+          "answerIndex": 0,
+          "explanation": "ISC2 CC est conçue pour les débutants et étudiants sans prérequis d'expérience, posant le vocabulaire international officiel de la cybersécurité."
+        },
+        {
+          "id": "dip-d7",
+          "prompt": "Qu'est-ce que l'authentification multifacteur (MFA) ?",
+          "options": [
+            "Imposer au moins deux preuves d'identité distinctes avant d'autoriser l'accès (ex. mot de passe + code temporaire)",
+            "Utiliser le même mot de passe sur tous ses comptes",
+            "Partager son identifiant avec deux collègues",
+            "Supprimer le mot de passe sur le serveur"
+          ],
+          "answerIndex": 0,
+          "explanation": "La MFA combine au moins deux facteurs indépendants (ce que l'on sait, ce que l'on possède, ce que l'on est) pour bloquer la majorité des prises de contrôle de comptes."
+        },
+        {
+          "id": "dip-d8",
+          "prompt": "Qu'est-ce qu'un rançongiciel (ransomware) ?",
+          "options": [
+            "Un logiciel malveillant qui chiffre les fichiers d'un système et exige une rançon en échange de la clé de déchiffrement",
+            "Un antivirus officiel distribué par l'ANSSI",
+            "Un simulateur de réseau Cisco",
+            "Un câble réseau blindé"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le rançongiciel bloque l'accès aux données par chiffrement hostile et exerce une extorsion financière sur la victime ou l'organisation."
+        },
+        {
+          "id": "dip-d9",
+          "prompt": "Quel est le rôle du CAMES dans l'enseignement supérieur africain ?",
+          "options": [
+            "Assurer l'harmonisation LMD et la reconnaissance/équivalence des diplômes entre ses 19 États membres",
+            "Vendre des licences Microsoft Windows",
+            "Surveiller les examens Cisco en webcam",
+            "Héberger les sites web commerciaux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le CAMES (Conseil Africain et Malgache pour l'Enseignement Supérieur) coordonne les standards académiques et la reconnaissance inter-États des diplômes."
+        },
+        {
+          "id": "dip-d10",
+          "prompt": "Qu'est-ce que l'hameçonnage (phishing) ?",
+          "options": [
+            "Une technique d'ingénierie sociale utilisant un message falsifié pour tromper la victime et lui soutirer identifiants ou actions",
+            "Une panne matérielle du ventilateur du processeur",
+            "Un protocole de routage dynamique",
+            "Une norme de câblage fibre optique"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le phishing exploite la confiance ou l'urgence via un e-mail, SMS ou site imitant une entité légitime pour voler des accès ou exécuter un code hostile."
+        }
+      ]
+    },
+    "intermediaire": {
+      "label": "Intermédiaire",
+      "passThreshold": 75,
+      "durationHint": "12 min",
+      "questions": [
+        {
+          "id": "dip-i1",
+          "prompt": "Avant de s'inscrire dans un établissement privé d'enseignement supérieur au Gabon, quelle vérification juridique est indispensable ?",
+          "options": [
+            "Vérifier l'existence d'un agrément ministériel officiel du MESRS et l'homologation de la filière",
+            "Vérifier uniquement la présence d'une page sur les réseaux sociaux",
+            "Demander si les cours utilisent des ordinateurs noirs",
+            "Vérifier si l'école est située près d'un cybercafé"
+          ],
+          "answerIndex": 0,
+          "explanation": "Sans agrément ministériel et homologation officielle de la filière par le Ministère de l'Enseignement Supérieur, le parchemin délivré n'a pas de reconnaissance étatique."
+        },
+        {
+          "id": "dip-i2",
+          "prompt": "Quelle particularité possède la certification Microsoft SC-900 (Security, Compliance, and Identity Fundamentals) concernant sa durée de validité ?",
+          "options": [
+            "Elle expire après 6 mois",
+            "En tant que titre Fundamentals, elle est valable à vie sans examen de renouvellement annuel",
+            "Elle doit être repassée chaque trimestre en présentiel",
+            "Elle n'est valable que 1 an"
+          ],
+          "answerIndex": 1,
+          "explanation": "Contrairement aux certifications Associate/Expert (ex. AZ-500 renouvelée gratuitement chaque année sur Microsoft Learn), les titres Fundamentals comme SC-900 n'expirent pas."
+        },
+        {
+          "id": "dip-i3",
+          "prompt": "Quelle est la différence entre une menace (Threat), une vulnérabilité (Vulnerability) et un risque (Risk) ?",
+          "options": [
+            "La vulnérabilité est une faille, la menace est l'acteur ou l'événement capable de l'exploiter, et le risque mesure la probabilité et l'impact de cette exploitation.",
+            "La menace et la vulnérabilité désignent uniquement des pannes électriques.",
+            "Le risque est toujours nul si l'entreprise possède un site web.",
+            "Une vulnérabilité est un pare-feu matériel."
+          ],
+          "answerIndex": 0,
+          "explanation": "En gestion des risques, le risque naît de la rencontre entre une menace et une vulnérabilité, pondérée par la probabilité d'occurrence et l'impact potentiel."
+        },
+        {
+          "id": "dip-i4",
+          "prompt": "Quel organisme indépendant est au Gabon l'autorité administrative chargée de veiller à la protection des données à caractère personnel ?",
+          "options": [
+            "La CNPDCP (Commission Nationale pour la Protection des Données à Caractère Personnel)",
+            "Pearson VUE",
+            "Red Hat",
+            "L'IEEE"
+          ],
+          "answerIndex": 0,
+          "explanation": "Instituée par la loi 001/2011 (modifiée par la loi 025/2023), la CNPDCP veille à la légalité et à la conformité des traitements de données personnelles au Gabon."
+        },
+        {
+          "id": "dip-i5",
+          "prompt": "Quel est le rôle du réseau d'examens Pearson VUE (et de son option OnVUE) ?",
+          "options": [
+            "Organiser et surveiller de manière sécurisée le passage des certifications internationales en centre agréé ou à distance sous webcam",
+            "Fournir des câbles Ethernet aux universités",
+            "Délivrer des diplômes de Licence et Master LMD",
+            "Fabriquer des processeurs pour serveurs"
+          ],
+          "answerIndex": 0,
+          "explanation": "Pearson VUE administre les épreuves officielles de Cisco, ISC2, CompTIA ou Microsoft, soit en centre physique agréé, soit en ligne via OnVUE."
+        },
+        {
+          "id": "dip-i6",
+          "prompt": "Que certifie le label SecNumEdu délivré par l'ANSSI ?",
+          "options": [
+            "Que des formations de l'enseignement supérieur en cybersécurité répondent à un référentiel d'exigence et de qualité élevé",
+            "Qu'un ordinateur portable est neuf",
+            "Qu'un câble USB n'est pas infecté",
+            "Qu'un site web utilise du CSS"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le label SecNumEdu de l'ANSSI apporte une garantie de qualité académique et technique aux cursus de formation supérieure en sécurité numérique."
+        },
+        {
+          "id": "dip-i7",
+          "prompt": "À quel horizon d'études et pour quel objectif la certification Cisco CCNA (200-301) est-elle particulièrement adaptée dans la trajectoire NAOMIE ?",
+          "options": [
+            "En Licence 1 & 2 (Bac+2), pour traduire les cours théoriques de réseaux en compétences concrètes de configuration",
+            "Avant d'avoir appris ce qu'est un ordinateur",
+            "Uniquement après 10 ans de direction RSSI",
+            "Uniquement pour le design graphique UI"
+          ],
+          "answerIndex": 0,
+          "explanation": "La CCNA consolide les bases IPv4/IPv6, routage, commutation et VLAN étudiées en début de cursus universitaire."
+        },
+        {
+          "id": "dip-i8",
+          "prompt": "Pourquoi la certification CompTIA Security+ (version SY0-801) est-elle qualifiée de titre pivot en Licence 3 ?",
+          "options": [
+            "Elle valide un socle mondial reconnu en défense des systèmes et intègre les enjeux modernes tels que la gestion des risques liés à l'IA.",
+            "Elle remplace obligatoirement le diplôme d'ingénieur.",
+            "Elle porte uniquement sur l'installation d'imprimantes.",
+            "Elle est gratuite et sans examen."
+          ],
+          "answerIndex": 0,
+          "explanation": "CompTIA Security+ est l'une des certifications généralistes de défense les plus demandées pour les premiers postes d'analyste ou d'administrateur sécurité."
+        },
+        {
+          "id": "dip-i9",
+          "prompt": "Quelle certification valide spécifiquement l'administration système Linux sur machine réelle en environnement de production ?",
+          "options": [
+            "Red Hat RHCSA (EX200)",
+            "Microsoft SC-900",
+            "Cisco CCST",
+            "HTML5 Foundations"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'examen RHCSA (Red Hat Certified System Administrator) est une épreuve 100 % pratique sur système Linux réel."
+        },
+        {
+          "id": "dip-i10",
+          "prompt": "Que signifie le principe du modèle « Zéro Confiance » (Zero Trust) ?",
+          "options": [
+            "Aucun utilisateur ni équipement, même à l'intérieur du réseau d'entreprise, n'est considéré comme fiable par défaut : chaque accès est vérifié en permanence.",
+            "Interdire toute connexion Internet dans l'entreprise.",
+            "Supprimer tous les pare-feu internes.",
+            "Faire confiance à tout appareil branché sur le Wi-Fi interne."
+          ],
+          "answerIndex": 0,
+          "explanation": "Le modèle Zero Trust repose sur la règle « ne jamais faire confiance, toujours vérifier » : authentification forte, moindre privilège et contrôle continu du contexte."
+        }
+      ]
+    },
+    "avance": {
+      "label": "Avancé",
+      "passThreshold": 80,
+      "durationHint": "15 min",
+      "questions": [
+        {
+          "id": "dip-a1",
+          "prompt": "Une candidate souhaite accéder à la certification ISC2 CISSP. Quelle condition stricte s'ajoute à la réussite de l'examen ?",
+          "options": [
+            "Justifier de 5 années d'expérience professionnelle rémunérée à temps plein dans au moins deux domaines du référentiel (avec dispense possible d'un an via un diplôme ou titre reconnu)",
+            "Avoir moins de 18 ans",
+            "Avoir uniquement suivi un cours en ligne de 2 heures",
+            "Résider obligatoirement aux États-Unis"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le titre CISSP est une certification de niveau senior/direction (RSSI) exigeant 5 ans d'expérience validée (ou 4 ans avec une dispense académique/certification éligible)."
+        },
+        {
+          "id": "dip-a2",
+          "prompt": "En quoi le diplôme académique et la certification sont-ils complémentaires face à une migration technologique majeure à 36 mois ?",
+          "options": [
+            "Le diplôme donne la capacité d'« apprendre à apprendre » et de transposer les concepts théoriques fondamentaux ; la certification valide la maîtrise des nouveaux outils dans un cycle actualisé.",
+            "Le diplôme devient totalement inutile après 36 mois.",
+            "La certification enseigne uniquement l'histoire antique.",
+            "Les deux disparaissent automatiquement après 3 ans."
+          ],
+          "answerIndex": 0,
+          "explanation": "Les fondamentaux théoriques (algorithmique, réseaux, systèmes, droit) restent pérennes via le diplôme, tandis que les certifications accompagnent l'évolution rapide des plateformes et menaces."
+        },
+        {
+          "id": "dip-a3",
+          "prompt": "Que sanctionne la loi gabonaise de 2023 sur la cybersécurité et la cybercriminalité concernant les systèmes d'information ?",
+          "options": [
+            "Tout accès ou maintien frauduleux, entrave ou altération de données dans un système de traitement automatisé est pénalement réprimé.",
+            "Elle autorise le test d'intrusion sur n'importe quel site sans accord écrit préalable.",
+            "Elle interdit l'usage des logiciels Linux au Gabon.",
+            "Elle concerne uniquement les câbles téléphoniques analogiques."
+          ],
+          "answerIndex": 0,
+          "explanation": "Un test d'intrusion (pentest) n'est légal que s'il est expressément autorisé par contrat/mandat écrit. Toute intrusion sans autorisation constitue une infraction pénale."
+        },
+        {
+          "id": "dip-a4",
+          "prompt": "Lors d'une alerte réseau anormale en entreprise, quel est le rôle respectif des compétences académiques et des certifications techniques ?",
+          "options": [
+            "Le socle académique permet de comprendre TCP/IP, les en-têtes et la démarche de preuve ; la certification (CCNA, Security+) apporte la maîtrise opérationnelle de l'extraction de traces et des règles de pare-feu.",
+            "Le diplôme sert uniquement à signer les factures et la certification à réparer les écrans.",
+            "Aucune des deux ne s'applique au filtrage réseau.",
+            "Seul le marketing gère les alertes réseau."
+          ],
+          "answerIndex": 0,
+          "explanation": "Comprendre (théorie fondamentale) et agir (configuration et investigation outillée) se renforcent mutuellement lors d'un incident réel."
+        },
+        {
+          "id": "dip-a5",
+          "prompt": "Dans le cycle de vie d'une certification telle que CompTIA Security+ ou ISC2 CC, qu'impose le maintien du titre après sa réussite ?",
+          "options": [
+            "Le cumul de crédits de formation continue (CPE/CEU) et le paiement de frais annuels de maintien (AMF/CE) selon les règles de l'organisme",
+            "L'abandon définitif de toute veille technologique",
+            "La restitution du diplôme de Licence",
+            "Aucun suivi ni aucune règle pour toutes les certifications de l'industrie"
+          ],
+          "answerIndex": 0,
+          "explanation": "La plupart des certifications professionnelles non-Fundamentals exigent des crédits de formation continue (CPE/CEU) et une cotisation de maintien ou un renouvellement périodique."
+        },
+        {
+          "id": "dip-a6",
+          "prompt": "Quelle est la fonction d'une infrastructure à clés publiques (PKI) et d'une empreinte de hachage (ex. SHA-256) ?",
+          "options": [
+            "La PKI gère les certificats numériques pour authentifier les entités et chiffrer les échanges ; le hachage produit une empreinte unique à sens unique permettant de vérifier l'intégrité d'un fichier.",
+            "La PKI sert à augmenter la taille de la RAM et SHA-256 à compresser les vidéos.",
+            "Le hachage permet de retrouver le mot de passe en clair en un clic.",
+            "La PKI remplace la loi sur la protection des données."
+          ],
+          "answerIndex": 0,
+          "explanation": "La PKI garantit l'authenticité et la confidentialité (TLS/certificats), tandis que le hachage cryptographique garantit l'intégrité (toute modification d'un bit change radicalement l'empreinte)."
+        },
+        {
+          "id": "dip-a7",
+          "prompt": "Pourquoi le « durcissement » (hardening) d'un serveur Linux réduit-il la surface d'attaque ?",
+          "options": [
+            "En fermant les ports et services inutiles, en désactivant les protocoles vulnérables, en appliquant le moindre privilège et en cloisonnant les comptes",
+            "En peignant le boîtier du serveur en noir",
+            "En désactivant tous les journaux d'événements (logs)",
+            "En donnant les droits root à tous les utilisateurs"
+          ],
+          "answerIndex": 0,
+          "explanation": "Moins un système expose de services superflus et de privilèges excessifs, moins un attaquant dispose de portes d'entrée exploitables."
+        },
+        {
+          "id": "dip-a8",
+          "prompt": "Quelle est l'étape qui suit immédiatement la détection et l'analyse dans un processus structuré de réponse à incident ?",
+          "options": [
+            "Le confinement (isoler la machine ou le compte compromis), puis l'éradication, la restauration des services et le retour d'expérience",
+            "La suppression immédiate de toutes les sauvegardes",
+            "La publication du mot de passe administrateur sur Internet",
+            "L'achat d'un nouvel écran"
+          ],
+          "answerIndex": 0,
+          "explanation": "La réponse à incident suit un cycle rigoureux : préparation → détection/analyse → confinement/éradication/restauration → leçons apprises (retour d'expérience)."
+        },
+        {
+          "id": "dip-a9",
+          "prompt": "Que vérifie la norme internationale ISO/IEC 17024 à travers l'accréditation ANAB pour des titres comme ceux d'ISC2 ?",
+          "options": [
+            "La rigueur, l'impartialité et la valeur internationale du processus de certification des personnes",
+            "La vitesse maximale de la fibre optique dans un pays",
+            "La conformité électrique d'un onduleur",
+            "La mise en page d'un CV étudiant"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'accréditation ISO/IEC 17024 garantit aux employeurs et institutions du monde entier que l'examen de certification répond à des standards stricts d'indépendance et d'évaluation."
+        },
+        {
+          "id": "dip-a10",
+          "prompt": "Dans le parcours pluriannuel d'une spécialiste au Gabon, quel avantage stratégique offre l'obtention de l'ISC2 CC et du Microsoft SC-900 dès l'année préparatoire ?",
+          "options": [
+            "Disposer de deux preuves formelles internationales (dont un titre valable à vie) pour valoriser un dossier d'admission en Licence spécialisée (ex. INPTIC) tout en maîtrisant le vocabulaire officiel.",
+            "Éviter totalement de passer le Baccalauréat.",
+            "Obtenir automatiquement un poste de RSSI sans formation supérieure.",
+            "Dispenser l'établissement de tout agrément ministériel."
+          ],
+          "answerIndex": 0,
+          "explanation": "Ces deux certifications d'entrée complètent le dossier académique, démontrent la motivation et posent les bases de cybersécurité et de sécurité cloud avant la Licence."
+        }
+      ]
+    }
+  }
+}
