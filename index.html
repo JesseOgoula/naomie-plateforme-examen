@@ -40,10 +40,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Projet NAOMIE — Accompagnement Préparatoire Cybersécurité (Gabon)</span>
-      <span>Basé sur les guides de référence officiels &amp; le dossier ressources</span>
+      <span class="footer-right">
+        <span>Basé sur les guides de référence officiels &amp; le dossier ressources</span>
+        <button type="button" class="discreet-trigger" id="btn-restricted-access" title="Accès restreint" aria-label="Accès restreint">&middot;</button>
+      </span>
     </div>
   </footer>
 
+  <!-- Modale de confirmation générique -->
   <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <h2 class="modal-title" id="modal-title">Confirmation</h2>
@@ -52,6 +56,22 @@
         <button type="button" class="btn btn-outline" id="modal-cancel">Annuler</button>
         <button type="button" class="btn btn-primary" id="modal-confirm">Confirmer</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modale d'accès restreint -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="auth-modal-title">Accès restreint</h2>
+      <p class="modal-text" style="margin-bottom: 12px;">Saisissez le mot de passe pour consulter le suivi détaillé.</p>
+      <form id="auth-form">
+        <input type="password" id="auth-password-input" class="text-input" placeholder="Mot de passe" autocomplete="current-password" required>
+        <p class="auth-error hidden" id="auth-error-msg"></p>
+        <div class="modal-actions" style="margin-top: 14px;">
+          <button type="button" class="btn btn-outline" id="auth-cancel">Annuler</button>
+          <button type="submit" class="btn btn-primary" id="auth-submit">Valider</button>
+        </div>
+      </form>
     </div>
   </div>
 
