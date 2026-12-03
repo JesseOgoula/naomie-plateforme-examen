@@ -137,17 +137,24 @@ export function renderDashboard(root, topics, progress, handlers) {
   const transUnlocked = isTransversalUnlocked(progress, topics);
   const transProg = getTransversalProgress(progress, topics);
   const transState = getLevelState(progress, 'transversal', 'transversal');
+  let transRowClass = 'level-row';
   let transPillClass = 'locked';
   let transPillText = 'Verrouillé';
   let transMeta = `Validez les niveaux Débutant et Intermédiaire de toutes les thématiques (${transProg.completed}/${transProg.required} paliers validés) pour débloquer`;
   let transBtn = `<button type="button" class="btn btn-outline btn-sm" disabled>${LOCK_ICON_SVG} Verrouillé</button>`;
 
-  if (transState.passed) {
+  if (!transUnlocked) {
+    transRowClass += ' locked';
+    if (transState.bestScore !== null) {
+      transMeta += ` · Ancien meilleur score : ${transState.bestScore} %`;
+    }
+  } else if (transState.passed) {
+    transRowClass += ' passed';
     transPillClass = 'passed';
     transPillText = `Validé (${transState.bestScore} %)`;
     transMeta = `40 questions transversales mélangées · Seuil 75 % · 1 h 00`;
     transBtn = `<button type="button" class="btn btn-outline btn-sm" data-action="start-transversal">Repasser</button>`;
-  } else if (transUnlocked) {
+  } else {
     transPillClass = 'available';
     transPillText = 'Disponible';
     transMeta = transState.bestScore !== null
@@ -202,7 +209,7 @@ export function renderDashboard(root, topics, progress, handlers) {
       </div>
       <div class="topic-card-body">
         <p class="topic-desc">Simulation complète tirant 40 questions aléatoires réparties équitablement sur l'ensemble des thématiques (sur les niveaux que vous avez débloqués), incluant QCU, QCM multi-réponses et Vrai/Faux.</p>
-        <div class="level-row ${transState.passed ? 'passed' : (!transUnlocked ? 'locked' : '')}">
+        <div class="${transRowClass}">
           <div class="level-info">
             <div class="level-name-line">
               <span class="level-name">Épreuve transversale (40 questions · 1 h)</span>
