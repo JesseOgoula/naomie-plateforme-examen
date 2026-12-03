@@ -2,6 +2,7 @@ import {
   LEVEL_ORDER,
   getLevelState,
   isLevelUnlocked,
+  isTransversalUnlocked,
   computeGlobalStats
 } from './storage.js';
 
@@ -26,22 +27,48 @@ function getLockHint(levelKey) {
   return '';
 }
 
-/**
- * Affiche le tableau de bord principal avec toutes les thématiques et niveaux.
- */
+export function formatTimer(seconds) {
+  const safe = Math.max(0, Math.floor(seconds));
+  const m = String(Math.floor(safe / 60)).padStart(2, '0');
+  const s = String(safe % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+export function isQuestionAnswered(question, answerValue) {
+  if (question.type === 'multiple') {
+    return Array.isArray(answerValue) && answerValue.length > 0;
+  }
+  return answerValue !== undefined && answerValue !== null;
+}
+
+export function isQuestionCorrect(question, answerValue) {
+  if (question.type === 'multiple') {
+    const expected = [...(question.answerIndices || [])].sort((a, b) => a - b);
+    const chosen = Array.isArray(answerValue) ? [...answerValue].sort((a, b) => a - b) : [];
+    return expected.length === chosen.length && expected.every((v, i) => v === chosen[i]);
+  }
+  return answerValue === question.answerIndex;
+}
+
 export function renderDashboard(root, topics, progress, handlers) {
   const stats = computeGlobalStats(progress, topics);
+  const examMode = progress.examMode === 'chronometre' ? 'chronometre' : 'libre';
+  const totalBankCount = topics.reduce(
+    (sum, t) => sum + LEVEL_ORDER.reduce((s, k) => s + t.levels[k].questions.length, 0),
+    0
+  );
 
   const topicCardsHtml = topics.map((topic) => {
     const levelsHtml = LEVEL_ORDER.map((levelKey) => {
       const level = topic.levels[levelKey];
+      const drawCount = level.drawCount || level.questions.length;
       const unlocked = isLevelUnlocked(progress, topic.id, levelKey);
       const state = getLevelState(progress, topic.id, levelKey);
 
       let rowClass = 'level-row';
       let pillClass = 'available';
       let pillText = 'Disponible';
-      let metaText = `${level.questions.length} questions · Seuil ${level.passThreshold} % · ~${level.durationHint}`;
+      let metaText = `${drawCount} questions tirées (banque ${level.questions.length}) · Seuil ${level.passThreshold} % · ~${level.durationHint}`;
       let buttonHtml = '';
 
       if (state.passed) {
@@ -54,7 +81,7 @@ export function renderDashboard(root, topics, progress, handlers) {
         pillText = 'Verrouillé';
         metaText = getLockHint(levelKey);
       } else if (state.bestScore !== null) {
-        metaText = `Meilleur score : ${state.bestScore} % (requis : ${level.passThreshold} %) · ${level.questions.length} questions`;
+        metaText = `Meilleur score : ${state.bestScore} % (requis : ${level.passThreshold} %) · ${drawCount} questions`;
       }
 
       if (unlocked) {
@@ -104,35 +131,85 @@ export function renderDashboard(root, topics, progress, handlers) {
     `;
   }).join('');
 
+  const transUnlocked = isTransversalUnlocked(progress, topics);
+  const transState = getLevelState(progress, 'transversal', 'transversal');
+  let transPillClass = 'locked';
+  let transPillText = 'Verrouillé';
+  let transMeta = 'Validez le niveau Débutant dans les 4 thématiques pour débloquer';
+  let transBtn = `<button type="button" class="btn btn-outline btn-sm" disabled>&#128274; Verrouillé</button>`;
+
+  if (transState.passed) {
+    transPillClass = 'passed';
+    transPillText = `Validé (${transState.bestScore} %)`;
+    transMeta = `20 questions transversales mélangées · Seuil 75 % · ~20 min`;
+    transBtn = `<button type="button" class="btn btn-outline btn-sm" data-action="start-transversal">Repasser</button>`;
+  } else if (transUnlocked) {
+    transPillClass = 'available';
+    transPillText = 'Disponible';
+    transMeta = transState.bestScore !== null
+      ? `Meilleur score : ${transState.bestScore} % (requis : 75 %) · 20 questions`
+      : '20 questions aléatoires sur toutes les thématiques · Seuil 75 % · ~20 min';
+    transBtn = `<button type="button" class="btn btn-primary btn-sm" data-action="start-transversal">${transState.attempts > 0 ? 'Réessayer' : 'Commencer'}</button>`;
+  }
+
   root.innerHTML = `
     <section class="overview-panel" aria-label="Progression générale">
       <div>
         <p class="overview-quote">
-          <strong>Règle de progression :</strong> chaque thématique comporte trois paliers de difficulté croissante.
+          <strong>Règle de progression :</strong> chaque thématique comporte trois paliers de difficulté croissante avec tirage aléatoire des questions et des réponses.
         </p>
         <p class="overview-rule">
-          Le niveau <strong>Débutant</strong> est ouvert dès le départ. Réussir un palier débloque automatiquement le palier supérieur dans la même thématique (<strong>Intermédiaire</strong> puis <strong>Avancé</strong>).
+          Le niveau <strong>Débutant</strong> est ouvert dès le départ. Réussir un palier débloque le palier supérieur dans la même thématique (<strong>Intermédiaire</strong> puis <strong>Avancé</strong>).
         </p>
       </div>
-      <div class="overview-stats">
-        <div class="stats-row">
-          <span class="stats-label">Niveaux validés</span>
-          <span class="stats-value">${stats.passedCount} / ${stats.totalLevels}</span>
+      <div class="overview-right">
+        <div class="overview-stats">
+          <div class="stats-row">
+            <span class="stats-label">Niveaux validés</span>
+            <span class="stats-value">${stats.passedCount} / ${stats.totalLevels}</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="${stats.percent}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill ${stats.percent === 100 ? 'success' : ''}" style="width: ${stats.percent}%"></div>
+          </div>
         </div>
-        <div class="progress-track" role="progressbar" aria-valuenow="${stats.percent}" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-fill ${stats.percent === 100 ? 'success' : ''}" style="width: ${stats.percent}%"></div>
+        <div class="mode-bar">
+          <span class="mode-label">Mode d'examen</span>
+          <div class="mode-segmented" role="group" aria-label="Mode d'examen">
+            <button type="button" class="mode-btn ${examMode === 'libre' ? 'active' : ''}" data-action="set-mode" data-mode="libre">Entraînement libre</button>
+            <button type="button" class="mode-btn ${examMode === 'chronometre' ? 'active' : ''}" data-action="set-mode" data-mode="chronometre">Chronométré</button>
+          </div>
         </div>
       </div>
     </section>
 
     <h2 class="section-heading">
       <span>Thématiques d'examen</span>
-      <span class="section-meta">${topics.length} thématiques · ${topics.length * 30} questions</span>
+      <span class="section-meta">${topics.length} thématiques · ${totalBankCount} questions en banque</span>
     </h2>
 
     <section class="topics-grid">
       ${topicCardsHtml}
     </section>
+
+    <article class="topic-card transversal-card">
+      <div class="topic-card-header">
+        <div class="topic-badge">ÉPREUVE SYNTHÈSE · TOUTES THÉMATIQUES</div>
+        <h3 class="topic-title">Examen blanc transversal</h3>
+      </div>
+      <div class="topic-card-body">
+        <p class="topic-desc">Simulation complète tirant 20 questions aléatoires parmi l'ensemble des thématiques (sur les niveaux que vous avez débloqués), incluant QCU, QCM multi-réponses et Vrai/Faux.</p>
+        <div class="level-row ${transState.passed ? 'passed' : (!transUnlocked ? 'locked' : '')}">
+          <div class="level-info">
+            <div class="level-name-line">
+              <span class="level-name">Épreuve transversale (20 questions)</span>
+              <span class="status-pill ${transPillClass}">${escapeHtml(transPillText)}</span>
+            </div>
+            <span class="level-meta">${escapeHtml(transMeta)}</span>
+          </div>
+          <div>${transBtn}</div>
+        </div>
+      </div>
+    </article>
   `;
 
   root.querySelectorAll('[data-action="start-exam"]').forEach((btn) => {
@@ -140,31 +217,47 @@ export function renderDashboard(root, topics, progress, handlers) {
       handlers.onStartExam(btn.dataset.topic, btn.dataset.level);
     });
   });
+
+  const transAction = root.querySelector('[data-action="start-transversal"]');
+  if (transAction) {
+    transAction.addEventListener('click', handlers.onStartTransversal);
+  }
+
+  root.querySelectorAll('[data-action="set-mode"]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      handlers.onChangeMode(btn.dataset.mode);
+    });
+  });
 }
 
-/**
- * Affiche la vue d'examen (question active, navigation, soumission).
- */
 export function renderExam(root, session, handlers) {
-  const { topic, levelKey, level, currentIndex, answers, warningMessage } = session;
+  const { topic, level, currentIndex, answers, warningMessage, examMode, remainingSeconds } = session;
   const questions = level.questions;
   const total = questions.length;
   const question = questions[currentIndex];
-  const answeredCount = Object.keys(answers).length;
+  const answeredCount = questions.filter((q) => isQuestionAnswered(q, answers[q.id])).length;
   const progressPercent = Math.round(((currentIndex + 1) / total) * 100);
 
   const dotsHtml = questions.map((q, idx) => {
     const classes = ['q-dot'];
-    if (answers[q.id] !== undefined) classes.push('answered');
+    if (isQuestionAnswered(q, answers[q.id])) classes.push('answered');
     if (idx === currentIndex) classes.push('current');
     return `<button type="button" class="${classes.join(' ')}" data-action="jump" data-index="${idx}" title="Question ${idx + 1}">${idx + 1}</button>`;
   }).join('');
 
+  const isMultiple = question.type === 'multiple';
+  const isTrueFalse = question.type === 'truefalse';
+  const typeLabel = isMultiple ? 'Choix multiples (plusieurs réponses)' : (isTrueFalse ? 'Vrai ou Faux' : 'Choix unique');
+
   const optionsHtml = question.options.map((opt, idx) => {
-    const selected = answers[question.id] === idx;
+    const selected = isMultiple
+      ? Array.isArray(answers[question.id]) && answers[question.id].includes(idx)
+      : answers[question.id] === idx;
+    const inputType = isMultiple ? 'checkbox' : 'radio';
+
     return `
       <label class="option-item ${selected ? 'selected' : ''}">
-        <input type="radio" name="q-${escapeHtml(question.id)}" value="${idx}" ${selected ? 'checked' : ''}>
+        <input type="${inputType}" name="q-${escapeHtml(question.id)}" value="${idx}" ${selected ? 'checked' : ''}>
         <span class="option-letter">${LETTERS[idx]}.</span>
         <span>${escapeHtml(opt)}</span>
       </label>
@@ -175,17 +268,27 @@ export function renderExam(root, session, handlers) {
     ? `<div class="inline-alert" role="alert">${escapeHtml(warningMessage)}</div>`
     : '';
 
+  const timerHtml = examMode === 'chronometre'
+    ? `<span class="timer-pill ${remainingSeconds <= 60 ? 'urgent' : ''}" id="exam-timer-pill" aria-label="Temps restant">${formatTimer(remainingSeconds)}</span>`
+    : '';
+
+  const keyMax = question.options.length;
+  const keyLetters = LETTERS.slice(0, keyMax).join('–');
+
   root.innerHTML = `
     <section class="exam-shell">
       <div class="exam-topbar">
         <div>
-          <span class="doc-badge">${escapeHtml(topic.shortTitle)} · NIVEAU ${escapeHtml(level.label.toUpperCase())}</span>
+          <span class="doc-badge">${escapeHtml(topic.shortTitle)} · ${escapeHtml(level.label.toUpperCase())}</span>
           <h2 class="exam-title">Évaluation — ${escapeHtml(topic.title)}</h2>
           <p class="exam-sub">Seuil de validation : ${level.passThreshold} % · ${answeredCount} / ${total} réponse(s) enregistrée(s)</p>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" data-action="abort-exam">
-          Retour aux thématiques
-        </button>
+        <div class="exam-topbar-right">
+          ${timerHtml}
+          <button type="button" class="btn btn-outline btn-sm" data-action="abort-exam">
+            Retour aux thématiques
+          </button>
+        </div>
       </div>
 
       <div class="exam-progress-wrap">
@@ -205,10 +308,17 @@ export function renderExam(root, session, handlers) {
       ${alertHtml}
 
       <div class="question-card">
+        <div class="question-type-row">
+          <span class="q-type-badge ${isMultiple ? 'multiple' : ''}">${escapeHtml(typeLabel)}</span>
+          ${question.topicTitle ? `<span class="section-meta">${escapeHtml(question.topicTitle)}</span>` : ''}
+        </div>
         <h3 class="question-prompt">${currentIndex + 1}. ${escapeHtml(question.prompt)}</h3>
         <div class="options-list">
           ${optionsHtml}
         </div>
+        <p class="keyboard-hint">
+          Raccourcis clavier : <kbd>1</kbd>–<kbd>${keyMax}</kbd> ou <kbd>${keyLetters}</kbd> pour répondre · <kbd>←</kbd> <kbd>→</kbd> pour naviguer
+        </p>
       </div>
 
       <div class="exam-nav">
@@ -240,18 +350,27 @@ export function renderExam(root, session, handlers) {
     });
   });
 
-  root.querySelectorAll(`input[name="q-${CSS.escape(question.id)}"]`).forEach((radio) => {
-    radio.addEventListener('change', (e) => {
-      handlers.onAnswer(question.id, Number(e.target.value));
+  root.querySelectorAll(`input[name="q-${CSS.escape(question.id)}"]`).forEach((inputEl) => {
+    inputEl.addEventListener('change', (e) => {
+      handlers.onAnswer(question, Number(e.target.value));
     });
   });
 }
 
-/**
- * Affiche l'écran des résultats avec correction détaillée question par question.
- */
 export function renderResults(root, outcome, handlers) {
-  const { topic, levelKey, level, answers, correctCount, total, scorePercent, passedNow, newlyUnlockedLevel } = outcome;
+  const {
+    topic,
+    levelKey,
+    level,
+    answers,
+    correctCount,
+    total,
+    scorePercent,
+    passedNow,
+    newlyUnlockedLevel,
+    durationSeconds,
+    timedOut
+  } = outcome;
 
   let unlockBanner = '';
   if (newlyUnlockedLevel) {
@@ -264,13 +383,27 @@ export function renderResults(root, outcome, handlers) {
   }
 
   const nextLevelKey = levelKey === 'debutant' ? 'intermediaire' : (levelKey === 'intermediaire' ? 'avance' : null);
-  const canStartNext = passedNow && nextLevelKey && topic.levels[nextLevelKey];
+  const canStartNext = passedNow && nextLevelKey && topic.levels && topic.levels[nextLevelKey];
 
   const reviewHtml = level.questions.map((q, idx) => {
     const userChoice = answers[q.id];
-    const isCorrect = userChoice === q.answerIndex;
-    const userText = userChoice !== undefined ? `${LETTERS[userChoice]}. ${q.options[userChoice]}` : 'Aucune réponse';
-    const correctText = `${LETTERS[q.answerIndex]}. ${q.options[q.answerIndex]}`;
+    const isCorrect = isQuestionCorrect(q, userChoice);
+
+    let userText = 'Aucune réponse';
+    let correctText = '';
+
+    if (q.type === 'multiple') {
+      const chosenArr = Array.isArray(userChoice) ? [...userChoice].sort((a, b) => a - b) : [];
+      if (chosenArr.length > 0) {
+        userText = chosenArr.map((i) => `${LETTERS[i]}. ${q.options[i]}`).join(' | ');
+      }
+      correctText = [...q.answerIndices].sort((a, b) => a - b).map((i) => `${LETTERS[i]}. ${q.options[i]}`).join(' | ');
+    } else {
+      if (userChoice !== undefined && userChoice !== null) {
+        userText = `${LETTERS[userChoice]}. ${q.options[userChoice]}`;
+      }
+      correctText = `${LETTERS[q.answerIndex]}. ${q.options[q.answerIndex]}`;
+    }
 
     return `
       <div class="review-card ${isCorrect ? 'correct' : 'wrong'}">
@@ -279,7 +412,7 @@ export function renderResults(root, outcome, handlers) {
           <strong>Votre réponse :</strong> ${escapeHtml(userText)}
           ${isCorrect ? '✓' : '✗'}
         </p>
-        ${!isCorrect ? `<p class="review-answer-row"><strong>Bonne réponse :</strong> ${escapeHtml(correctText)}</p>` : ''}
+        ${!isCorrect ? `<p class="review-answer-row"><strong>Bonne(s) réponse(s) :</strong> ${escapeHtml(correctText)}</p>` : ''}
         <div class="review-explanation">
           <strong>Explication :</strong> ${escapeHtml(q.explanation)}
         </div>
@@ -297,7 +430,7 @@ export function renderResults(root, outcome, handlers) {
           <span class="result-score">${scorePercent} % (${correctCount}/${total})</span>
         </div>
         <p style="margin:0; font-size:14px;">
-          Thématique : <strong>${escapeHtml(topic.title)}</strong> · Niveau <strong>${escapeHtml(level.label)}</strong> (seuil requis : ${level.passThreshold} %).
+          Thématique : <strong>${escapeHtml(topic.title)}</strong> · ${escapeHtml(level.label)} (seuil requis : ${level.passThreshold} %) · Durée : ${formatTimer(durationSeconds)}${timedOut ? ' (temps écoulé)' : ''}.
         </p>
         ${unlockBanner}
       </div>
@@ -308,7 +441,7 @@ export function renderResults(root, outcome, handlers) {
         </button>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn btn-outline" data-action="retry-level">
-            Repasser ce niveau
+            Repasser cette épreuve
           </button>
           ${canStartNext ? `
             <button type="button" class="btn btn-primary" data-action="next-level" data-level="${escapeHtml(nextLevelKey)}">
@@ -326,10 +459,148 @@ export function renderResults(root, outcome, handlers) {
   `;
 
   root.querySelector('[data-action="back-home"]').addEventListener('click', handlers.onBackHome);
-  root.querySelector('[data-action="retry-level"]').addEventListener('click', () => handlers.onStartExam(topic.id, levelKey));
+  root.querySelector('[data-action="retry-level"]').addEventListener('click', handlers.onRetry);
 
   const nextLevelBtn = root.querySelector('[data-action="next-level"]');
   if (nextLevelBtn) {
     nextLevelBtn.addEventListener('click', () => handlers.onStartExam(topic.id, nextLevelBtn.dataset.level));
   }
+}
+
+export function renderTutorDashboard(root, attempts, filters, handlers) {
+  const filtered = attempts.filter((a) => {
+    if (filters.topicId !== 'all' && a.topic_id !== filters.topicId) return false;
+    if (filters.levelKey !== 'all' && a.level_key !== filters.levelKey) return false;
+    return true;
+  });
+
+  const totalAttempts = filtered.length;
+  const passedCount = filtered.filter((a) => a.passed).length;
+  const passRate = totalAttempts ? Math.round((passedCount / totalAttempts) * 100) : 0;
+  const avgScore = totalAttempts
+    ? Math.round(filtered.reduce((s, a) => s + Number(a.correct_percent || 0), 0) / totalAttempts)
+    : 0;
+
+  const topicCounts = {};
+  for (const a of filtered) {
+    topicCounts[a.topic_title] = (topicCounts[a.topic_title] || 0) + 1;
+  }
+  const topTopic = Object.entries(topicCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '—';
+
+  const topicOptions = [...new Map(attempts.map((a) => [a.topic_id, a.topic_title])).entries()];
+
+  const rowsHtml = filtered.length === 0
+    ? `<tr><td colspan="8" style="text-align:center; color:#64748B; padding:24px;">Aucune tentative enregistrée pour ces critères.</td></tr>`
+    : filtered.map((a) => {
+        const dt = new Date(a.created_at);
+        const dateStr = dt.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        const timeStr = dt.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        const missed = Array.isArray(a.missed_questions) ? a.missed_questions : [];
+
+        const missedHtml = missed.length === 0
+          ? '<span style="color:#15803D; font-size:12px;">Aucune erreur</span>'
+          : `<details class="missed-details">
+              <summary>${missed.length} question(s) ratée(s)</summary>
+              <ul>
+                ${missed.map((m) => `<li>${escapeHtml(m.prompt || m.id)}</li>`).join('')}
+              </ul>
+            </details>`;
+
+        return `
+          <tr>
+            <td>${escapeHtml(dateStr)}</td>
+            <td>${escapeHtml(timeStr)}</td>
+            <td><strong>${escapeHtml(a.topic_title)}</strong></td>
+            <td>${escapeHtml(a.level_label)}</td>
+            <td>${a.exam_mode === 'chronometre' ? 'Chronométré' : 'Libre'} · ${escapeHtml(formatTimer(a.duration_seconds || 0))}</td>
+            <td><strong style="color:#15803D;">${a.correct_percent} %</strong> (${a.correct_count}/${a.total_questions})</td>
+            <td><span style="color:#B91C1C;">${a.wrong_percent} %</span> (${a.wrong_count}/${a.total_questions})</td>
+            <td>
+              ${a.passed ? '<span class="badge-pass">Validé</span>' : '<span class="badge-fail">Échoué</span>'}
+              <div style="margin-top:4px;">${missedHtml}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+  root.innerHTML = `
+    <section class="exam-shell">
+      <div class="exam-topbar">
+        <div>
+          <span class="doc-badge">SUIVI ACCOMPAGNEMENT · HISTORIQUE DÉTAILLÉ</span>
+          <h2 class="exam-title">Tableau de bord Tuteur — Projet NAOMIE</h2>
+          <p class="exam-sub">Historique complet des tentatives enregistrées en base de données</p>
+        </div>
+        <div class="exam-topbar-right">
+          <button type="button" class="btn btn-outline btn-sm" data-action="tutor-refresh">Actualiser</button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="tutor-csv">Exporter CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="tutor-logout">Fermer</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Tentatives</div>
+          <div class="kpi-value">${totalAttempts}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Taux de réussite</div>
+          <div class="kpi-value">${passRate} %</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Score moyen</div>
+          <div class="kpi-value">${avgScore} %</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Thème le plus pratiqué</div>
+          <div class="kpi-value" style="font-size:14px; line-height:1.3;">${escapeHtml(topTopic)}</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <select class="select-input" id="filter-topic" aria-label="Filtrer par thématique">
+          <option value="all">Toutes les thématiques</option>
+          ${topicOptions.map(([id, title]) => `<option value="${escapeHtml(id)}" ${filters.topicId === id ? 'selected' : ''}>${escapeHtml(title)}</option>`).join('')}
+        </select>
+        <select class="select-input" id="filter-level" aria-label="Filtrer par niveau">
+          <option value="all">Tous les niveaux</option>
+          <option value="debutant" ${filters.levelKey === 'debutant' ? 'selected' : ''}>Débutant</option>
+          <option value="intermediaire" ${filters.levelKey === 'intermediaire' ? 'selected' : ''}>Intermédiaire</option>
+          <option value="avance" ${filters.levelKey === 'avance' ? 'selected' : ''}>Avancé</option>
+          <option value="transversal" ${filters.levelKey === 'transversal' ? 'selected' : ''}>Transversal</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tutor-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Heure</th>
+              <th>Thématique</th>
+              <th>Niveau</th>
+              <th>Mode &amp; Durée</th>
+              <th>Bonnes rép.</th>
+              <th>Mauvaises rép.</th>
+              <th>Statut &amp; Détails</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+
+  root.querySelector('[data-action="tutor-refresh"]').addEventListener('click', handlers.onRefresh);
+  root.querySelector('[data-action="tutor-csv"]').addEventListener('click', () => handlers.onExportCsv(filtered));
+  root.querySelector('[data-action="tutor-logout"]').addEventListener('click', handlers.onLogout);
+
+  root.querySelector('#filter-topic').addEventListener('change', (e) => {
+    handlers.onFilterChange({ ...filters, topicId: e.target.value });
+  });
+  root.querySelector('#filter-level').addEventListener('change', (e) => {
+    handlers.onFilterChange({ ...filters, levelKey: e.target.value });
+  });
 }

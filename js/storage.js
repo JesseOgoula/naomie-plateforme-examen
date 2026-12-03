@@ -2,20 +2,15 @@ const STORAGE_KEY = 'naomie_exam_progress_v1';
 
 export const LEVEL_ORDER = ['debutant', 'intermediaire', 'avance'];
 
-/**
- * Retourne l'état initial vide de progression.
- */
 function createEmptyProgress() {
   return {
     version: 1,
     updatedAt: new Date().toISOString(),
+    examMode: 'libre',
     results: {}
   };
 }
 
-/**
- * Charge la progression depuis localStorage.
- */
 export function loadProgress() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -24,32 +19,29 @@ export function loadProgress() {
     if (!parsed || typeof parsed !== 'object' || typeof parsed.results !== 'object') {
       return createEmptyProgress();
     }
+    if (!parsed.examMode) parsed.examMode = 'libre';
     return parsed;
   } catch {
     return createEmptyProgress();
   }
 }
 
-/**
- * Enregistre la progression dans localStorage.
- */
 export function saveProgress(progress) {
   progress.updatedAt = new Date().toISOString();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
 }
 
-/**
- * Réinitialise la progression.
- */
 export function resetProgress() {
   const empty = createEmptyProgress();
   saveProgress(empty);
   return empty;
 }
 
-/**
- * Retourne les statistiques d'un niveau pour une thématique donnée.
- */
+export function setExamMode(progress, mode) {
+  progress.examMode = mode === 'chronometre' ? 'chronometre' : 'libre';
+  saveProgress(progress);
+}
+
 export function getLevelState(progress, topicId, levelKey) {
   const topicData = progress.results?.[topicId] || {};
   return topicData[levelKey] || {
@@ -60,12 +52,6 @@ export function getLevelState(progress, topicId, levelKey) {
   };
 }
 
-/**
- * Indique si un niveau est débloqué selon la règle stricte :
- * - Débutant : toujours débloqué
- * - Intermédiaire : débloqué uniquement si Débutant est réussi
- * - Avancé : débloqué uniquement si Intermédiaire est réussi
- */
 export function isLevelUnlocked(progress, topicId, levelKey) {
   if (levelKey === 'debutant') return true;
   if (levelKey === 'intermediaire') {
@@ -77,10 +63,11 @@ export function isLevelUnlocked(progress, topicId, levelKey) {
   return false;
 }
 
-/**
- * Enregistre le résultat d'une tentative d'examen et retourne
- * si un niveau suivant vient d'être nouvellement débloqué.
- */
+export function isTransversalUnlocked(progress, topics) {
+  if (!topics || topics.length === 0) return false;
+  return topics.every((t) => Boolean(getLevelState(progress, t.id, 'debutant').passed));
+}
+
 export function recordAttempt(progress, topicId, levelKey, scorePercent, passThreshold) {
   if (!progress.results[topicId]) {
     progress.results[topicId] = {};
@@ -108,9 +95,6 @@ export function recordAttempt(progress, topicId, levelKey, scorePercent, passThr
   return { passedNow, newlyUnlockedLevel };
 }
 
-/**
- * Compte le nombre total de niveaux validés sur l'ensemble des thématiques chargées.
- */
 export function computeGlobalStats(progress, topics) {
   let passedCount = 0;
   const totalLevels = topics.length * LEVEL_ORDER.length;
@@ -127,9 +111,6 @@ export function computeGlobalStats(progress, topics) {
   return { passedCount, totalLevels, percent };
 }
 
-/**
- * Exporte la progression sous forme de fichier JSON téléchargeable.
- */
 export function exportProgressJson(progress) {
   const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -142,9 +123,6 @@ export function exportProgressJson(progress) {
   URL.revokeObjectURL(url);
 }
 
-/**
- * Valide et importe un objet JSON de progression.
- */
 export function importProgressJson(rawText) {
   const parsed = JSON.parse(rawText);
   if (!parsed || typeof parsed !== 'object' || typeof parsed.results !== 'object') {
@@ -153,6 +131,7 @@ export function importProgressJson(rawText) {
   const normalized = {
     version: 1,
     updatedAt: new Date().toISOString(),
+    examMode: parsed.examMode === 'chronometre' ? 'chronometre' : 'libre',
     results: parsed.results
   };
   saveProgress(normalized);

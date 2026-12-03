@@ -1,18 +1,30 @@
 import {
   loadProgress,
   resetProgress,
+  setExamMode,
   isLevelUnlocked,
+  isTransversalUnlocked,
   recordAttempt,
   exportProgressJson,
   importProgressJson
 } from './storage.js';
-import { renderDashboard, renderExam, renderResults, escapeHtml } from './ui.js';
+import {
+  renderDashboard,
+  renderExam,
+  renderResults,
+  renderTutorDashboard,
+  formatTimer,
+  isQuestionAnswered,
+  isQuestionCorrect,
+  escapeHtml
+} from './ui.js';
 
 const appRoot = document.getElementById('app-root');
 const headerActions = document.getElementById('header-actions');
 const btnExport = document.getElementById('btn-export-progress');
 const inputImport = document.getElementById('input-import-progress');
 const btnReset = document.getElementById('btn-reset-progress');
+const btnRestricted = document.getElementById('btn-restricted-access');
 
 const modal = document.getElementById('confirm-modal');
 const modalTitle = document.getElementById('modal-title');
@@ -20,9 +32,62 @@ const modalText = document.getElementById('modal-text');
 const modalCancel = document.getElementById('modal-cancel');
 const modalConfirm = document.getElementById('modal-confirm');
 
+const authModal = document.getElementById('auth-modal');
+const authForm = document.getElementById('auth-form');
+const authPasswordInput = document.getElementById('auth-password-input');
+const authErrorMsg = document.getElementById('auth-error-msg');
+const authCancel = document.getElementById('auth-cancel');
+
+const DURATION_BY_LEVEL = {
+  debutant: 600,
+  intermediaire: 720,
+  avance: 900,
+  transversal: 1200
+};
+
 let topics = [];
 let progress = loadProgress();
 let currentSession = null;
+let timerInterval = null;
+let tutorSession = { password: null, attempts: [], filters: { topicId: 'all', levelKey: 'all' } };
+
+function shuffleArray(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function prepareQuestion(rawQ, topicTitle) {
+  const q = { ...rawQ, topicTitle: topicTitle || rawQ.topicTitle || '' };
+  if (q.type === 'truefalse') {
+    return q;
+  }
+
+  const indexed = q.options.map((text, origIdx) => ({ text, origIdx }));
+  const shuffled = shuffleArray(indexed);
+  q.options = shuffled.map((item) => item.text);
+
+  if (q.type === 'multiple') {
+    const validSet = new Set(q.answerIndices || []);
+    q.answerIndices = shuffled
+      .map((item, newIdx) => (validSet.has(item.origIdx) ? newIdx : -1))
+      .filter((idx) => idx !== -1);
+  } else {
+    q.type = 'single';
+    q.answerIndex = shuffled.findIndex((item) => item.origIdx === q.answerIndex);
+  }
+  return q;
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
 
 function openConfirmModal(title, text, onConfirm) {
   modalTitle.textContent = title;
@@ -50,22 +115,69 @@ async function loadTopics() {
   const indexData = await indexRes.json();
 
   const sortedRefs = [...indexData.topics].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-  const loaded = await Promise.all(
+  return Promise.all(
     sortedRefs.map(async (entry) => {
       const res = await fetch(entry.file);
       if (!res.ok) throw new Error(`Impossible de charger ${entry.file}`);
       return res.json();
     })
   );
-  return loaded;
 }
 
 function showDashboard() {
+  stopTimer();
   currentSession = null;
   headerActions.style.display = 'flex';
   renderDashboard(appRoot, topics, progress, {
-    onStartExam: startExam
+    onStartExam: startExam,
+    onStartTransversal: startTransversalExam,
+    onChangeMode: (mode) => {
+      setExamMode(progress, mode);
+      showDashboard();
+    }
   });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startSession(topicObj, levelKey, levelObj) {
+  stopTimer();
+  const examMode = progress.examMode === 'chronometre' ? 'chronometre' : 'libre';
+  const totalSeconds = DURATION_BY_LEVEL[levelKey] || 600;
+
+  currentSession = {
+    topic: topicObj,
+    levelKey,
+    level: levelObj,
+    currentIndex: 0,
+    answers: {},
+    warningMessage: '',
+    examMode,
+    startedAtMs: Date.now(),
+    remainingSeconds: totalSeconds
+  };
+
+  headerActions.style.display = 'none';
+  drawExam();
+
+  if (examMode === 'chronometre') {
+    timerInterval = setInterval(() => {
+      if (!currentSession) {
+        stopTimer();
+        return;
+      }
+      currentSession.remainingSeconds -= 1;
+      const pill = document.getElementById('exam-timer-pill');
+      if (pill) {
+        pill.textContent = formatTimer(currentSession.remainingSeconds);
+        pill.classList.toggle('urgent', currentSession.remainingSeconds <= 60);
+      }
+      if (currentSession.remainingSeconds <= 0) {
+        stopTimer();
+        submitExam(true);
+      }
+    }, 1000);
+  }
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -74,18 +186,64 @@ function startExam(topicId, levelKey) {
   if (!topic || !topic.levels[levelKey]) return;
   if (!isLevelUnlocked(progress, topicId, levelKey)) return;
 
-  currentSession = {
-    topic,
-    levelKey,
-    level: topic.levels[levelKey],
-    currentIndex: 0,
-    answers: {},
-    warningMessage: ''
+  const rawLevel = topic.levels[levelKey];
+  const drawCount = Math.min(rawLevel.drawCount || 10, rawLevel.questions.length);
+  const drawnQuestions = shuffleArray(rawLevel.questions)
+    .slice(0, drawCount)
+    .map((q) => prepareQuestion(q));
+
+  startSession(topic, levelKey, {
+    ...rawLevel,
+    questions: drawnQuestions
+  });
+}
+
+function startTransversalExam() {
+  if (!isTransversalUnlocked(progress, topics)) return;
+
+  const pool = [];
+  for (const topic of topics) {
+    const unlockedLevels = ['debutant', 'intermediaire', 'avance'].filter((k) =>
+      isLevelUnlocked(progress, topic.id, k)
+    );
+    const topicQuestions = unlockedLevels.flatMap((k) =>
+      topic.levels[k].questions.map((q) => prepareQuestion(q, topic.shortTitle))
+    );
+    const picked = shuffleArray(topicQuestions).slice(0, 5);
+    pool.push(...picked);
+  }
+
+  const finalQuestions = shuffleArray(pool);
+  const transversalTopic = {
+    id: 'transversal',
+    title: 'Examen blanc transversal',
+    shortTitle: 'Examen transversal',
+    levels: null
+  };
+  const transversalLevel = {
+    label: 'Transversal (20 questions)',
+    passThreshold: 75,
+    questions: finalQuestions
   };
 
-  headerActions.style.display = 'none';
+  startSession(transversalTopic, 'transversal', transversalLevel);
+}
+
+function handleAnswer(question, optionIndex) {
+  if (!currentSession) return;
+  if (question.type === 'multiple') {
+    const existing = Array.isArray(currentSession.answers[question.id])
+      ? [...currentSession.answers[question.id]]
+      : [];
+    const pos = existing.indexOf(optionIndex);
+    if (pos >= 0) existing.splice(pos, 1);
+    else existing.push(optionIndex);
+    currentSession.answers[question.id] = existing;
+  } else {
+    currentSession.answers[question.id] = optionIndex;
+  }
+  currentSession.warningMessage = '';
   drawExam();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function drawExam() {
@@ -117,29 +275,47 @@ function drawExam() {
       currentSession.warningMessage = '';
       drawExam();
     },
-    onAnswer: (questionId, optionIndex) => {
-      currentSession.answers[questionId] = optionIndex;
-      currentSession.warningMessage = '';
-      drawExam();
-    },
-    onSubmit: submitExam
+    onAnswer: handleAnswer,
+    onSubmit: () => submitExam(false)
   });
 }
 
-function submitExam() {
-  const questions = currentSession.level.questions;
-  const unanswered = questions.filter((q) => currentSession.answers[q.id] === undefined);
+function logAttemptSilently(payload) {
+  fetch('/api/attempts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    keepalive: true
+  }).catch(() => {});
+}
 
-  if (unanswered.length > 0) {
-    currentSession.warningMessage = `Il reste ${unanswered.length} question(s) sans réponse. Veuillez répondre à toutes les questions avant de valider.`;
-    drawExam();
-    return;
+function submitExam(timedOut = false) {
+  if (!currentSession) return;
+  const questions = currentSession.level.questions;
+
+  if (!timedOut) {
+    const unanswered = questions.filter((q) => !isQuestionAnswered(q, currentSession.answers[q.id]));
+    if (unanswered.length > 0) {
+      currentSession.warningMessage = `Il reste ${unanswered.length} question(s) sans réponse. Veuillez répondre à toutes les questions avant de valider.`;
+      drawExam();
+      return;
+    }
   }
 
+  stopTimer();
+  const durationSeconds = Math.max(1, Math.round((Date.now() - currentSession.startedAtMs) / 1000));
+
   let correctCount = 0;
+  const missedQuestions = [];
   for (const q of questions) {
-    if (currentSession.answers[q.id] === q.answerIndex) {
+    if (isQuestionCorrect(q, currentSession.answers[q.id])) {
       correctCount += 1;
+    } else {
+      missedQuestions.push({
+        id: q.id,
+        prompt: q.prompt,
+        topicTitle: q.topicTitle || currentSession.topic.shortTitle
+      });
     }
   }
 
@@ -153,27 +329,189 @@ function submitExam() {
     currentSession.level.passThreshold
   );
 
+  logAttemptSilently({
+    topicId: currentSession.topic.id,
+    topicTitle: currentSession.topic.title,
+    levelKey: currentSession.levelKey,
+    levelLabel: currentSession.level.label,
+    examMode: currentSession.examMode,
+    durationSeconds,
+    totalQuestions: total,
+    correctCount,
+    passThreshold: currentSession.level.passThreshold,
+    missedQuestions
+  });
+
+  const finishedSession = currentSession;
+  currentSession = null;
   headerActions.style.display = 'flex';
+
   renderResults(
     appRoot,
     {
-      topic: currentSession.topic,
-      levelKey: currentSession.levelKey,
-      level: currentSession.level,
-      answers: currentSession.answers,
+      topic: finishedSession.topic,
+      levelKey: finishedSession.levelKey,
+      level: finishedSession.level,
+      answers: finishedSession.answers,
       correctCount,
       total,
       scorePercent,
       passedNow,
-      newlyUnlockedLevel
+      newlyUnlockedLevel,
+      durationSeconds,
+      timedOut
     },
     {
       onBackHome: showDashboard,
-      onStartExam: startExam
+      onStartExam: startExam,
+      onRetry: () => {
+        if (finishedSession.levelKey === 'transversal') startTransversalExam();
+        else startExam(finishedSession.topic.id, finishedSession.levelKey);
+      }
     }
   );
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+// Raccourcis clavier pendant l'examen
+document.addEventListener('keydown', (e) => {
+  if (!currentSession) return;
+  if (!modal.classList.contains('hidden') || !authModal.classList.contains('hidden')) return;
+  if (e.target && (e.target.tagName === 'INPUT' && e.target.type !== 'radio' && e.target.type !== 'checkbox')) return;
+
+  const question = currentSession.level.questions[currentSession.currentIndex];
+  const key = e.key.toLowerCase();
+  const keyMap = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+
+  if (key in keyMap) {
+    const idx = keyMap[key];
+    if (idx < question.options.length) {
+      e.preventDefault();
+      handleAnswer(question, idx);
+    }
+  } else if (e.key === 'ArrowLeft') {
+    if (currentSession.currentIndex > 0) {
+      e.preventDefault();
+      currentSession.currentIndex -= 1;
+      currentSession.warningMessage = '';
+      drawExam();
+    }
+  } else if (e.key === 'ArrowRight') {
+    if (currentSession.currentIndex < currentSession.level.questions.length - 1) {
+      e.preventDefault();
+      currentSession.currentIndex += 1;
+      currentSession.warningMessage = '';
+      drawExam();
+    }
+  }
+});
+
+// Accès restreint (Tuteur)
+function openAuthModal() {
+  authErrorMsg.classList.add('hidden');
+  authErrorMsg.textContent = '';
+  authPasswordInput.value = '';
+  authModal.classList.remove('hidden');
+  setTimeout(() => authPasswordInput.focus(), 50);
+}
+
+function closeAuthModal() {
+  authModal.classList.add('hidden');
+}
+
+async function fetchTutorHistory(password) {
+  const res = await fetch('/api/tutor-history', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password })
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error || 'Accès refusé.');
+  }
+  return data.attempts || [];
+}
+
+function exportTutorCsv(rows) {
+  const headers = ['Date', 'Heure', 'Thematique', 'Niveau', 'Mode', 'Duree_sec', 'Bonnes_pct', 'Mauvaises_pct', 'Statut'];
+  const lines = [headers.join(';')];
+  for (const r of rows) {
+    const dt = new Date(r.created_at);
+    const dateStr = dt.toLocaleDateString('fr-FR');
+    const timeStr = dt.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    lines.push([
+      dateStr,
+      timeStr,
+      `"${String(r.topic_title).replaceAll('"', '""')}"`,
+      `"${String(r.level_label).replaceAll('"', '""')}"`,
+      r.exam_mode,
+      r.duration_seconds,
+      r.correct_percent,
+      r.wrong_percent,
+      r.passed ? 'Valide' : 'Echoue'
+    ].join(';'));
+  }
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `naomie-historique-tuteur-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function drawTutorDashboard() {
+  stopTimer();
+  currentSession = null;
+  headerActions.style.display = 'none';
+  renderTutorDashboard(appRoot, tutorSession.attempts, tutorSession.filters, {
+    onRefresh: async () => {
+      try {
+        tutorSession.attempts = await fetchTutorHistory(tutorSession.password);
+        drawTutorDashboard();
+      } catch (err) {
+        alert(err.message);
+      }
+    },
+    onExportCsv: exportTutorCsv,
+    onFilterChange: (nextFilters) => {
+      tutorSession.filters = nextFilters;
+      drawTutorDashboard();
+    },
+    onLogout: () => {
+      tutorSession = { password: null, attempts: [], filters: { topicId: 'all', levelKey: 'all' } };
+      showDashboard();
+    }
+  });
+}
+
+btnRestricted.addEventListener('click', () => {
+  if (tutorSession.password) {
+    drawTutorDashboard();
+  } else {
+    openAuthModal();
+  }
+});
+
+authCancel.addEventListener('click', closeAuthModal);
+
+authForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const pwd = authPasswordInput.value;
+  authErrorMsg.classList.add('hidden');
+  try {
+    const attempts = await fetchTutorHistory(pwd);
+    tutorSession.password = pwd;
+    tutorSession.attempts = attempts;
+    closeAuthModal();
+    drawTutorDashboard();
+  } catch (err) {
+    authErrorMsg.textContent = err.message;
+    authErrorMsg.classList.remove('hidden');
+  }
+});
 
 btnExport.addEventListener('click', () => {
   exportProgressJson(progress);
