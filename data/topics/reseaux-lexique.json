@@ -21,7 +21,8 @@
             "Une touche spéciale du clavier AZERTY"
           ],
           "answerIndex": 0,
-          "explanation": "L'adresse IP permet d'identifier et d'acheminer les paquets vers une machine précise sur un réseau local ou sur Internet."
+          "explanation": "L'adresse IP permet d'identifier et d'acheminer les paquets vers une machine précise sur un réseau local ou sur Internet.",
+          "type": "single"
         },
         {
           "id": "res-d2",
@@ -33,7 +34,8 @@
             "Un processeur de serveur"
           ],
           "answerIndex": 0,
-          "explanation": "Contraction de « Picture Element », le pixel est l'unité de base d'une image matricielle (bitmap) ou de la définition d'un écran."
+          "explanation": "Contraction de « Picture Element », le pixel est l'unité de base d'une image matricielle (bitmap) ou de la définition d'un écran.",
+          "type": "single"
         },
         {
           "id": "res-d3",
@@ -45,7 +47,8 @@
             "À recharger la batterie de l'ordinateur"
           ],
           "answerIndex": 0,
-          "explanation": "La compression encode les données de façon plus compacte, réduisant le volume occupé sur disque et le temps de transfert."
+          "explanation": "La compression encode les données de façon plus compacte, réduisant le volume occupé sur disque et le temps de transfert.",
+          "type": "single"
         },
         {
           "id": "res-d4",
@@ -57,7 +60,8 @@
             "Une norme d'impression papier"
           ],
           "answerIndex": 0,
-          "explanation": "Bluetooth permet d'échanger des données ou du son sans fil sur de courtes distances (quelques mètres) entre appareils."
+          "explanation": "Bluetooth permet d'échanger des données ou du son sans fil sur de courtes distances (quelques mètres) entre appareils.",
+          "type": "single"
         },
         {
           "id": "res-d5",
@@ -69,7 +73,8 @@
             "Disque dur externe de sauvegarde"
           ],
           "answerIndex": 0,
-          "explanation": "Le pare-feu contrôle les flux entre un réseau de confiance (privé) et un réseau non fiable (Internet) selon des règles de sécurité."
+          "explanation": "Le pare-feu contrôle les flux entre un réseau de confiance (privé) et un réseau non fiable (Internet) selon des règles de sécurité.",
+          "type": "single"
         },
         {
           "id": "res-d6",
@@ -81,7 +86,8 @@
             "Un navigateur web développé en 1995"
           ],
           "answerIndex": 0,
-          "explanation": "Le connecteur RJ45 (8P8C) équipe les câbles Ethernet utilisés pour relier ordinateurs, commutateurs et routeurs."
+          "explanation": "Le connecteur RJ45 (8P8C) équipe les câbles Ethernet utilisés pour relier ordinateurs, commutateurs et routeurs.",
+          "type": "single"
         },
         {
           "id": "res-d7",
@@ -93,7 +99,8 @@
             "Une carte réseau sans fil"
           ],
           "answerIndex": 0,
-          "explanation": "L'infobulle (tooltip) aide l'utilisatrice en affichant une brève description contextuelle au survol d'un élément graphique."
+          "explanation": "L'infobulle (tooltip) aide l'utilisatrice en affichant une brève description contextuelle au survol d'un élément graphique.",
+          "type": "single"
         },
         {
           "id": "res-d8",
@@ -105,7 +112,8 @@
             "Rédiger des articles de presse papier"
           ],
           "answerIndex": 0,
-          "explanation": "L'administrateur système assure le bon fonctionnement, la disponibilité, les mises à jour et la sécurité de l'infrastructure informatique."
+          "explanation": "L'administrateur système assure le bon fonctionnement, la disponibilité, les mises à jour et la sécurité de l'infrastructure informatique.",
+          "type": "single"
         },
         {
           "id": "res-d9",
@@ -117,7 +125,8 @@
             "Un outil de chiffrement de disque"
           ],
           "answerIndex": 0,
-          "explanation": "Une image bitmap représente chaque pixel point par point (contrairement au dessin vectoriel basé sur des courbes mathématiques)."
+          "explanation": "Une image bitmap représente chaque pixel point par point (contrairement au dessin vectoriel basé sur des courbes mathématiques).",
+          "type": "single"
         },
         {
           "id": "res-d10",
@@ -129,9 +138,76 @@
             "Une panne de courant générale"
           ],
           "answerIndex": 0,
-          "explanation": "La configuration désigne à la fois la composition matérielle/logicielle d'une machine et le paramétrage adapté d'un système ou logiciel."
+          "explanation": "La configuration désigne à la fois la composition matérielle/logicielle d'une machine et le paramétrage adapté d'un système ou logiciel.",
+          "type": "single"
+        },
+        {
+          "id": "res-d11",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Une adresse électronique (e-mail) permet d'identifier une boîte aux lettres sur un serveur de messagerie grâce au symbole « @ ».",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Une adresse e-mail sépare l'identifiant du destinataire et le nom de domaine du serveur de messagerie par « @ »."
+        },
+        {
+          "id": "res-d12",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un pare-feu (Firewall) sert uniquement à accélérer la vitesse du ventilateur de l'ordinateur.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Un pare-feu filtre les communications réseau autorisées ou bloquées entre deux réseaux."
+        },
+        {
+          "id": "res-d13",
+          "type": "multiple",
+          "prompt": "Parmi ces éléments, lesquels font partie du vocabulaire des réseaux et télécommunications ? (Plusieurs réponses)",
+          "options": [
+            "Adresse IP",
+            "RJ45",
+            "Pare-feu (Firewall)",
+            "Police Times New Roman"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Adresse IP, connecteur RJ45 et pare-feu sont des notions réseau/télécoms ; Times New Roman est une police typographique."
+        },
+        {
+          "id": "res-d14",
+          "type": "single",
+          "prompt": "Dans le lexique informatique, quel mot désigne l'auteur du World Wide Web ?",
+          "options": [
+            "Tim Berners-Lee",
+            "Jérôme Dagonet",
+            "Blaise Pascal",
+            "Grace Hopper"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le lexique informatique cite Tim Berners-Lee comme l'inventeur du World Wide Web au CERN."
+        },
+        {
+          "id": "res-d15",
+          "type": "single",
+          "prompt": "Que permet un support optique tel que le Blu-ray Disc (BD) cité dans le lexique ?",
+          "options": [
+            "Stocker des données numériques et vidéos haute définition par lecture laser",
+            "Remplacer une carte réseau Ethernet",
+            "Refroidir le processeur central",
+            "Traduire les adresses IP en noms de domaine"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le Blu-ray est un disque optique à haute capacité utilisant un laser bleu-violet pour stocker données et vidéos HD."
         }
-      ]
+      ],
+      "drawCount": 10
     },
     "intermediaire": {
       "label": "Intermédiaire",
@@ -148,7 +224,8 @@
             "Il n'y a aucune différence fonctionnelle."
           ],
           "answerIndex": 0,
-          "explanation": "La commutation opère au niveau liaison (couche 2, adresses MAC/trames) dans le LAN, tandis que le routage opère au niveau réseau (couche 3, adresses IP) entre sous-réseaux."
+          "explanation": "La commutation opère au niveau liaison (couche 2, adresses MAC/trames) dans le LAN, tandis que le routage opère au niveau réseau (couche 3, adresses IP) entre sous-réseaux.",
+          "type": "single"
         },
         {
           "id": "res-i2",
@@ -160,7 +237,8 @@
             "Augmenter la mémoire RAM du modem"
           ],
           "answerIndex": 0,
-          "explanation": "Le filtre DSL sépare la bande de fréquence vocale (basse fréquence) des signaux haut débit ADSL/xDSL qui cohabitent sur la même paire de cuivre."
+          "explanation": "Le filtre DSL sépare la bande de fréquence vocale (basse fréquence) des signaux haut débit ADSL/xDSL qui cohabitent sur la même paire de cuivre.",
+          "type": "single"
         },
         {
           "id": "res-i3",
@@ -172,7 +250,8 @@
             "Des raccourcis clavier sous macOS"
           ],
           "answerIndex": 0,
-          "explanation": "FIPS (Federal Information Processing Standards) regroupe des normes techniques du NIST très utilisées en sécurité des systèmes et cryptographie (ex. FIPS 140)."
+          "explanation": "FIPS (Federal Information Processing Standards) regroupe des normes techniques du NIST très utilisées en sécurité des systèmes et cryptographie (ex. FIPS 140).",
+          "type": "single"
         },
         {
           "id": "res-i4",
@@ -184,7 +263,8 @@
             "L'adresse d'un serveur DNS public"
           ],
           "answerIndex": 0,
-          "explanation": "Le trafic envoyé vers l'adresse de loopback (localhost / 127.0.0.1) boucle directement dans la pile réseau interne de l'ordinateur, utile pour les tests et services locaux."
+          "explanation": "Le trafic envoyé vers l'adresse de loopback (localhost / 127.0.0.1) boucle directement dans la pile réseau interne de l'ordinateur, utile pour les tests et services locaux.",
+          "type": "single"
         },
         {
           "id": "res-i5",
@@ -196,7 +276,8 @@
             "Routeur Nouvelle Interface Standard"
           ],
           "answerIndex": 0,
-          "explanation": "Le RNIS (ISDN) a permis la numérisation de bout en bout des lignes téléphoniques classiques pour transporter simultanément voix et données."
+          "explanation": "Le RNIS (ISDN) a permis la numérisation de bout en bout des lignes téléphoniques classiques pour transporter simultanément voix et données.",
+          "type": "single"
         },
         {
           "id": "res-i6",
@@ -208,7 +289,8 @@
             "Un logiciel de retouche photo"
           ],
           "answerIndex": 0,
-          "explanation": "Utilisée notamment sur des liaisons RNIS via le protocole BACP/BAP, cette fonction ajuste dynamiquement la capacité en fonction de la charge."
+          "explanation": "Utilisée notamment sur des liaisons RNIS via le protocole BACP/BAP, cette fonction ajuste dynamiquement la capacité en fonction de la charge.",
+          "type": "single"
         },
         {
           "id": "res-i7",
@@ -220,7 +302,8 @@
             "Imprimer les factures papier"
           ],
           "answerIndex": 0,
-          "explanation": "Le BAS concentre et termine les liens d'accès haut débit des clients (xDSL, etc.) vers le cœur de réseau IP de l'opérateur."
+          "explanation": "Le BAS concentre et termine les liens d'accès haut débit des clients (xDSL, etc.) vers le cœur de réseau IP de l'opérateur.",
+          "type": "single"
         },
         {
           "id": "res-i8",
@@ -232,7 +315,8 @@
             "Une prise vidéo analogique"
           ],
           "answerIndex": 0,
-          "explanation": "Les profils AAL1 à AAL5 adaptent les cellules ATM de taille fixe aux contraintes de délai et de débit propres à la voix, la vidéo ou les données."
+          "explanation": "Les profils AAL1 à AAL5 adaptent les cellules ATM de taille fixe aux contraintes de délai et de débit propres à la voix, la vidéo ou les données.",
+          "type": "single"
         },
         {
           "id": "res-i9",
@@ -244,7 +328,8 @@
             "Un système de fichiers Linux"
           ],
           "answerIndex": 0,
-          "explanation": "ActiveX permettait d'exécuter des contrôles compilés dans Internet Explorer ; ses privilèges étendus en ont fait un vecteur d'attaques majeur, aujourd'hui abandonné sur le Web moderne."
+          "explanation": "ActiveX permettait d'exécuter des contrôles compilés dans Internet Explorer ; ses privilèges étendus en ont fait un vecteur d'attaques majeur, aujourd'hui abandonné sur le Web moderne.",
+          "type": "single"
         },
         {
           "id": "res-i10",
@@ -256,9 +341,80 @@
             "Chiffrer les disques durs externes"
           ],
           "answerIndex": 0,
-          "explanation": "LMI assure la supervision de la liaison locale entre l'équipement client et le commutateur WAN de l'opérateur."
+          "explanation": "LMI assure la supervision de la liaison locale entre l'équipement client et le commutateur WAN de l'opérateur.",
+          "type": "single"
+        },
+        {
+          "id": "res-i11",
+          "type": "multiple",
+          "prompt": "Quelles assertions concernant le commutateur (Switch) et le routeur sont vraies ? (Plusieurs réponses)",
+          "options": [
+            "Le commutateur utilise les informations de couche 2 (adresses MAC / trames)",
+            "Le routeur oriente les paquets IP entre différents réseaux (couche 3)",
+            "Un câble Ethernet se termine généralement par un connecteur RJ45 à 8 contacts",
+            "Le commutateur remplace le chiffrement TLS"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Switch = couche 2 (MAC/trames), Routeur = couche 3 (IP/paquets), RJ45 = connecteur cuivre à 8 contacts."
+        },
+        {
+          "id": "res-i12",
+          "type": "multiple",
+          "prompt": "À quoi servent les mécanismes RNIS et Bandwidth-on-Demand dans les télécoms classiques ? (Plusieurs réponses)",
+          "options": [
+            "Transporter des flux numériques voix et données sur ligne téléphonique (RNIS)",
+            "Monter dynamiquement un second canal B lorsque le premier est saturé (Bandwidth-on-Demand)",
+            "Utiliser le protocole BACP/BAP pour ajuster la bande passante",
+            "Dessiner des graphiques vectoriels"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "RNIS numérise la ligne en canaux (ex. canaux B), et Bandwidth-on-Demand (BACP/BAP) adapte le nombre de canaux actifs à la charge."
+        },
+        {
+          "id": "res-i13",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : L'adresse IPv4 de loopback « 127.0.0.1 » envoie les paquets à travers Internet jusqu'au fournisseur d'accès.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. L'adresse de boucle (loopback) reste strictement interne à la pile réseau de la machine locale."
+        },
+        {
+          "id": "res-i14",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un filtre DSL empêche les signaux haute fréquence ADSL de perturber la conversation téléphonique analogique sur la même ligne cuivre.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le filtre sépare les fréquences vocales (basses) des fréquences de données xDSL."
+        },
+        {
+          "id": "res-i15",
+          "type": "single",
+          "prompt": "Dans le glossaire télécoms, à quoi correspond le service « Conversation à trois » ?",
+          "options": [
+            "Un service téléphonique permettant à trois personnes de dialoguer ensemble depuis une ligne standard",
+            "Un protocole de chiffrement à 3 clés",
+            "Un câble RJ45 à 3 fils",
+            "Un navigateur web multi-onglets"
+          ],
+          "answerIndex": 0,
+          "explanation": "La conversation à trois met en relation trois correspondants simultanément sur un appel téléphonique."
         }
-      ]
+      ],
+      "drawCount": 10
     },
     "avance": {
       "label": "Avancé",
@@ -275,7 +431,8 @@
             "Remplacer le serveur DNS racine mondial"
           ],
           "answerIndex": 0,
-          "explanation": "Dans un tunnel L2TP, le LAC initie ou concentre le tunnel côté accès, tandis que le LNS termine le tunnel et gère la session PPP de l'utilisateur."
+          "explanation": "Dans un tunnel L2TP, le LAC initie ou concentre le tunnel côté accès, tandis que le LNS termine le tunnel et gère la session PPP de l'utilisateur.",
+          "type": "single"
         },
         {
           "id": "res-a2",
@@ -287,7 +444,8 @@
             "Parce que L2TP supprime les adresses IP."
           ],
           "answerIndex": 0,
-          "explanation": "L2TP encapsule les trames PPP dans un tunnel UDP, mais c'est IPsec qui protège le trafic contre l'écoute et l'altération."
+          "explanation": "L2TP encapsule les trames PPP dans un tunnel UDP, mais c'est IPsec qui protège le trafic contre l'écoute et l'altération.",
+          "type": "single"
         },
         {
           "id": "res-a3",
@@ -299,7 +457,8 @@
             "Cela permet de supprimer toutes les adresses IP du réseau."
           ],
           "answerIndex": 0,
-          "explanation": "La segmentation par VLAN limite la propagation latérale au sein du LAN ; placer un pare-feu au point de routage inter-VLAN applique la politique de sécurité entre zones."
+          "explanation": "La segmentation par VLAN limite la propagation latérale au sein du LAN ; placer un pare-feu au point de routage inter-VLAN applique la politique de sécurité entre zones.",
+          "type": "single"
         },
         {
           "id": "res-a4",
@@ -311,7 +470,8 @@
             "Il n'existe aucune différence entre les deux modes."
           ],
           "answerIndex": 0,
-          "explanation": "La commutation de circuits garantit un débit fixe mais sous-utilise la ligne lors des silences ; la commutation de paquets optimise le partage statistique des liens IP."
+          "explanation": "La commutation de circuits garantit un débit fixe mais sous-utilise la ligne lors des silences ; la commutation de paquets optimise le partage statistique des liens IP.",
+          "type": "single"
         },
         {
           "id": "res-a5",
@@ -323,7 +483,8 @@
             "Parce qu'AAL1 chiffre les disques durs."
           ],
           "answerIndex": 0,
-          "explanation": "La voix et la vidéo temps réel exigent une latence stable et prévisible (AAL1), contrairement aux transferts de paquets informatiques (AAL5)."
+          "explanation": "La voix et la vidéo temps réel exigent une latence stable et prévisible (AAL1), contrairement aux transferts de paquets informatiques (AAL5).",
+          "type": "single"
         },
         {
           "id": "res-a6",
@@ -335,7 +496,8 @@
             "Le câble du clavier est débranché."
           ],
           "answerIndex": 0,
-          "explanation": "Tester le loopback (127.0.0.1) permet d'isoler la couche applicative locale d'un problème de pare-feu, de configuration d'écoute (bind IP) ou de réseau externe."
+          "explanation": "Tester le loopback (127.0.0.1) permet d'isoler la couche applicative locale d'un problème de pare-feu, de configuration d'écoute (bind IP) ou de réseau externe.",
+          "type": "single"
         },
         {
           "id": "res-a7",
@@ -347,7 +509,8 @@
             "Ils doublent automatiquement la capacité des SSD."
           ],
           "answerIndex": 0,
-          "explanation": "Les technologies obsolètes cumulent des failles publiques connues et l'absence de mécanismes modernes d'isolation ou de chiffrement."
+          "explanation": "Les technologies obsolètes cumulent des failles publiques connues et l'absence de mécanismes modernes d'isolation ou de chiffrement.",
+          "type": "single"
         },
         {
           "id": "res-a8",
@@ -359,7 +522,8 @@
             "Il transforme automatiquement les images BMP en PDF."
           ],
           "answerIndex": 0,
-          "explanation": "Les paires torsadées (UTP/STP) annulent mutuellement les perturbations électromagnétiques, autorisant des débits Gigabit stables jusqu'à 100 mètres."
+          "explanation": "Les paires torsadées (UTP/STP) annulent mutuellement les perturbations électromagnétiques, autorisant des débits Gigabit stables jusqu'à 100 mètres.",
+          "type": "single"
         },
         {
           "id": "res-a9",
@@ -371,7 +535,8 @@
             "Autoriser l'utilisation de clés USB inconnues sur les serveurs."
           ],
           "answerIndex": 0,
-          "explanation": "Les standards FIPS (ex. AES via FIPS 197, validation de modules via FIPS 140) évitent le recours à des algorithmes faibles ou propriétaires non éprouvés."
+          "explanation": "Les standards FIPS (ex. AES via FIPS 197, validation de modules via FIPS 140) évitent le recours à des algorithmes faibles ou propriétaires non éprouvés.",
+          "type": "single"
         },
         {
           "id": "res-a10",
@@ -383,9 +548,80 @@
             "Le poste client communique directement avec le BAS sans aucune adresse IP."
           ],
           "answerIndex": 0,
-          "explanation": "De bout en bout, la connectivité combine l'accès local (RJ45/LAN), le filtrage de périmètre (pare-feu) et l'agrégation haut débit côté opérateur (BAS)."
+          "explanation": "De bout en bout, la connectivité combine l'accès local (RJ45/LAN), le filtrage de périmètre (pare-feu) et l'agrégation haut débit côté opérateur (BAS).",
+          "type": "single"
+        },
+        {
+          "id": "res-a11",
+          "type": "multiple",
+          "prompt": "Dans un environnement de télécommunications et VPN, quelles affirmations sur L2F, L2TP et LNS sont exactes ? (Plusieurs réponses)",
+          "options": [
+            "L2TP (Layer 2 Tunneling Protocol) permet d'établir un tunnel pour transporter des sessions PPP sur IP",
+            "Le LNS (L2TP Network Server) assure la terminaison logique du tunnel L2TP et de la session PPP",
+            "L2F (Layer Two Forwarding) a été développé par Cisco, Nortel et Shiva pour transférer des paquets PPP",
+            "L2TP chiffre automatiquement le trafic sans avoir besoin d'IPsec"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "L2TP/L2F gèrent le tunneling de couche 2 et le LNS termine la session ; le chiffrement fort nécessite l'ajout d'IPsec."
+        },
+        {
+          "id": "res-a12",
+          "type": "multiple",
+          "prompt": "Quelles bonnes pratiques réseau s'appuient sur la séparation des zones et le contrôle de périmètre ? (Plusieurs réponses)",
+          "options": [
+            "Placer un pare-feu entre le réseau public et le réseau privé",
+            "Segmenter le réseau local en VLAN distincts selon les profils d'équipements",
+            "Vérifier les services en écoute locale via loopback lors du diagnostic avant ouverture externe",
+            "Connecter tous les serveurs critiques directement sur le Wi-Fi invités sans filtrage"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Pare-feu de périmètre, segmentation VLAN et contrôle des interfaces d'écoute réduisent la surface d'exposition réseau."
+        },
+        {
+          "id": "res-a13",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Dans la famille ATM Adaptation Layer (AAL), AAL5 est une évolution simplifiée d'AAL3/4 destinée au transport de trafics de données à débit variable.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. AAL5 simplifie l'en-tête et le contrôle pour transporter efficacement les trames de données IP/Frame sur ATM."
+        },
+        {
+          "id": "res-a14",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le protocole LMI sur Frame Relay/ATM sert uniquement à chiffrer les mots de passe des utilisateurs web.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. LMI (Local Management Interface) gère la signalisation et l'état de la liaison locale entre routeur/FRAD et commutateur WAN."
+        },
+        {
+          "id": "res-a15",
+          "type": "single",
+          "prompt": "Quel organisme publie les standards FIPS cités dans le glossaire réseaux ?",
+          "options": [
+            "Le NIST (National Institute of Standards and Technology)",
+            "Le CAMES",
+            "Netopia",
+            "Pearson VUE"
+          ],
+          "answerIndex": 0,
+          "explanation": "Les FIPS (Federal Information Processing Standards) sont publiés par une division du NIST américain."
         }
-      ]
+      ],
+      "drawCount": 10
     }
   }
 }

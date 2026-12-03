@@ -21,7 +21,8 @@
             "Linux, Mac, Windows"
           ],
           "answerIndex": 0,
-          "explanation": "Le système LMD structure les études supérieures en trois grades : Licence (Bac+3, 180 crédits ECTS), Master (Bac+5, 120 crédits) et Doctorat (Bac+8)."
+          "explanation": "Le système LMD structure les études supérieures en trois grades : Licence (Bac+3, 180 crédits ECTS), Master (Bac+5, 120 crédits) et Doctorat (Bac+8).",
+          "type": "single"
         },
         {
           "id": "dip-d2",
@@ -33,7 +34,8 @@
             "Il n'y a aucune différence entre les deux titres."
           ],
           "answerIndex": 0,
-          "explanation": "Le diplôme construit le socle scientifique et méthodologique durable (acquis à vie), tandis que la certification prouve une maîtrise opérationnelle actualisée sur des outils ou référentiels précis."
+          "explanation": "Le diplôme construit le socle scientifique et méthodologique durable (acquis à vie), tandis que la certification prouve une maîtrise opérationnelle actualisée sur des outils ou référentiels précis.",
+          "type": "single"
         },
         {
           "id": "dip-d3",
@@ -45,7 +47,8 @@
             "Chiffrement, Identifiant, Adresse"
           ],
           "answerIndex": 0,
-          "explanation": "La triade CIA (Confidentiality, Integrity, Availability) est le pilier fondamental : protéger le secret des données, empêcher leur altération et garantir l'accès aux services."
+          "explanation": "La triade CIA (Confidentiality, Integrity, Availability) est le pilier fondamental : protéger le secret des données, empêcher leur altération et garantir l'accès aux services.",
+          "type": "single"
         },
         {
           "id": "dip-d4",
@@ -57,7 +60,8 @@
             "L'OWASP"
           ],
           "answerIndex": 0,
-          "explanation": "L'INPTIC (Institut National de la Poste, des Technologies de l'Information et de la Communication) est un établissement public de référence au Gabon dans les réseaux et la sécurité numérique."
+          "explanation": "L'INPTIC (Institut National de la Poste, des Technologies de l'Information et de la Communication) est un établissement public de référence au Gabon dans les réseaux et la sécurité numérique.",
+          "type": "single"
         },
         {
           "id": "dip-d5",
@@ -69,7 +73,8 @@
             "Netopia"
           ],
           "answerIndex": 0,
-          "explanation": "L'ANINF déploie et sécurise les infrastructures numériques publiques gabonaises et opère le centre de supervision de sécurité (SOC) de l'État."
+          "explanation": "L'ANINF déploie et sécurise les infrastructures numériques publiques gabonaises et opère le centre de supervision de sécurité (SOC) de l'État.",
+          "type": "single"
         },
         {
           "id": "dip-d6",
@@ -81,7 +86,8 @@
             "Doctorat en cryptographie"
           ],
           "answerIndex": 0,
-          "explanation": "ISC2 CC est conçue pour les débutants et étudiants sans prérequis d'expérience, posant le vocabulaire international officiel de la cybersécurité."
+          "explanation": "ISC2 CC est conçue pour les débutants et étudiants sans prérequis d'expérience, posant le vocabulaire international officiel de la cybersécurité.",
+          "type": "single"
         },
         {
           "id": "dip-d7",
@@ -93,7 +99,8 @@
             "Supprimer le mot de passe sur le serveur"
           ],
           "answerIndex": 0,
-          "explanation": "La MFA combine au moins deux facteurs indépendants (ce que l'on sait, ce que l'on possède, ce que l'on est) pour bloquer la majorité des prises de contrôle de comptes."
+          "explanation": "La MFA combine au moins deux facteurs indépendants (ce que l'on sait, ce que l'on possède, ce que l'on est) pour bloquer la majorité des prises de contrôle de comptes.",
+          "type": "single"
         },
         {
           "id": "dip-d8",
@@ -105,7 +112,8 @@
             "Un câble réseau blindé"
           ],
           "answerIndex": 0,
-          "explanation": "Le rançongiciel bloque l'accès aux données par chiffrement hostile et exerce une extorsion financière sur la victime ou l'organisation."
+          "explanation": "Le rançongiciel bloque l'accès aux données par chiffrement hostile et exerce une extorsion financière sur la victime ou l'organisation.",
+          "type": "single"
         },
         {
           "id": "dip-d9",
@@ -117,7 +125,8 @@
             "Héberger les sites web commerciaux"
           ],
           "answerIndex": 0,
-          "explanation": "Le CAMES (Conseil Africain et Malgache pour l'Enseignement Supérieur) coordonne les standards académiques et la reconnaissance inter-États des diplômes."
+          "explanation": "Le CAMES (Conseil Africain et Malgache pour l'Enseignement Supérieur) coordonne les standards académiques et la reconnaissance inter-États des diplômes.",
+          "type": "single"
         },
         {
           "id": "dip-d10",
@@ -129,9 +138,76 @@
             "Une norme de câblage fibre optique"
           ],
           "answerIndex": 0,
-          "explanation": "Le phishing exploite la confiance ou l'urgence via un e-mail, SMS ou site imitant une entité légitime pour voler des accès ou exécuter un code hostile."
+          "explanation": "Le phishing exploite la confiance ou l'urgence via un e-mail, SMS ou site imitant une entité légitime pour voler des accès ou exécuter un code hostile.",
+          "type": "single"
+        },
+        {
+          "id": "dip-d11",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : En cybersécurité, le critère « Intégrité » signifie que les données ne doivent pas être modifiées ou altérées sans autorisation.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. L'intégrité garantit l'exactitude et la non-altération des données (contrairement à la confidentialité qui protège contre la lecture non autorisée)."
+        },
+        {
+          "id": "dip-d12",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un diplôme universitaire obtenu en Licence ou Master expire automatiquement au bout de 3 ans.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Le diplôme d'État est acquis à vie ; ce sont les certifications professionnelles qui fonctionnent par cycles de renouvellement (sauf les titres Fundamentals comme SC-900)."
+        },
+        {
+          "id": "dip-d13",
+          "type": "multiple",
+          "prompt": "Quels établissements publics gabonais sont cités comme pôles universitaires ou instituts clés pour l'informatique et les réseaux ? (Plusieurs réponses)",
+          "options": [
+            "INPTIC (Libreville)",
+            "USTM (Franceville)",
+            "UOB (Libreville)",
+            "Pearson VUE"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "L'INPTIC, l'USTM et l'UOB sont des établissements publics gabonais ; Pearson VUE est un opérateur mondial d'examens de certification."
+        },
+        {
+          "id": "dip-d14",
+          "type": "single",
+          "prompt": "Combien d'années d'études après le Baccalauréat correspond le grade de Licence dans le système LMD ?",
+          "options": [
+            "Bac+3 (180 crédits ECTS)",
+            "Bac+2",
+            "Bac+5",
+            "Bac+8"
+          ],
+          "answerIndex": 0,
+          "explanation": "Dans le système LMD, la Licence correspond à Bac+3 (6 semestres, 180 crédits ECTS)."
+        },
+        {
+          "id": "dip-d15",
+          "type": "single",
+          "prompt": "Quel pilier de la triade CIA est directement compromis lorsqu'un serveur tombe en panne suite à une attaque par déni de service ?",
+          "options": [
+            "La Disponibilité",
+            "La Confidentialité uniquement",
+            "L'Agrément ministériel",
+            "Le Binaire"
+          ],
+          "answerIndex": 0,
+          "explanation": "La Disponibilité garantit que les systèmes et données restent accessibles aux utilisateurs légitimes quand ils en ont besoin."
         }
-      ]
+      ],
+      "drawCount": 10
     },
     "intermediaire": {
       "label": "Intermédiaire",
@@ -148,7 +224,8 @@
             "Vérifier si l'école est située près d'un cybercafé"
           ],
           "answerIndex": 0,
-          "explanation": "Sans agrément ministériel et homologation officielle de la filière par le Ministère de l'Enseignement Supérieur, le parchemin délivré n'a pas de reconnaissance étatique."
+          "explanation": "Sans agrément ministériel et homologation officielle de la filière par le Ministère de l'Enseignement Supérieur, le parchemin délivré n'a pas de reconnaissance étatique.",
+          "type": "single"
         },
         {
           "id": "dip-i2",
@@ -160,7 +237,8 @@
             "Elle n'est valable que 1 an"
           ],
           "answerIndex": 1,
-          "explanation": "Contrairement aux certifications Associate/Expert (ex. AZ-500 renouvelée gratuitement chaque année sur Microsoft Learn), les titres Fundamentals comme SC-900 n'expirent pas."
+          "explanation": "Contrairement aux certifications Associate/Expert (ex. AZ-500 renouvelée gratuitement chaque année sur Microsoft Learn), les titres Fundamentals comme SC-900 n'expirent pas.",
+          "type": "single"
         },
         {
           "id": "dip-i3",
@@ -172,7 +250,8 @@
             "Une vulnérabilité est un pare-feu matériel."
           ],
           "answerIndex": 0,
-          "explanation": "En gestion des risques, le risque naît de la rencontre entre une menace et une vulnérabilité, pondérée par la probabilité d'occurrence et l'impact potentiel."
+          "explanation": "En gestion des risques, le risque naît de la rencontre entre une menace et une vulnérabilité, pondérée par la probabilité d'occurrence et l'impact potentiel.",
+          "type": "single"
         },
         {
           "id": "dip-i4",
@@ -184,7 +263,8 @@
             "L'IEEE"
           ],
           "answerIndex": 0,
-          "explanation": "Instituée par la loi 001/2011 (modifiée par la loi 025/2023), la CNPDCP veille à la légalité et à la conformité des traitements de données personnelles au Gabon."
+          "explanation": "Instituée par la loi 001/2011 (modifiée par la loi 025/2023), la CNPDCP veille à la légalité et à la conformité des traitements de données personnelles au Gabon.",
+          "type": "single"
         },
         {
           "id": "dip-i5",
@@ -196,7 +276,8 @@
             "Fabriquer des processeurs pour serveurs"
           ],
           "answerIndex": 0,
-          "explanation": "Pearson VUE administre les épreuves officielles de Cisco, ISC2, CompTIA ou Microsoft, soit en centre physique agréé, soit en ligne via OnVUE."
+          "explanation": "Pearson VUE administre les épreuves officielles de Cisco, ISC2, CompTIA ou Microsoft, soit en centre physique agréé, soit en ligne via OnVUE.",
+          "type": "single"
         },
         {
           "id": "dip-i6",
@@ -208,7 +289,8 @@
             "Qu'un site web utilise du CSS"
           ],
           "answerIndex": 0,
-          "explanation": "Le label SecNumEdu de l'ANSSI apporte une garantie de qualité académique et technique aux cursus de formation supérieure en sécurité numérique."
+          "explanation": "Le label SecNumEdu de l'ANSSI apporte une garantie de qualité académique et technique aux cursus de formation supérieure en sécurité numérique.",
+          "type": "single"
         },
         {
           "id": "dip-i7",
@@ -220,7 +302,8 @@
             "Uniquement pour le design graphique UI"
           ],
           "answerIndex": 0,
-          "explanation": "La CCNA consolide les bases IPv4/IPv6, routage, commutation et VLAN étudiées en début de cursus universitaire."
+          "explanation": "La CCNA consolide les bases IPv4/IPv6, routage, commutation et VLAN étudiées en début de cursus universitaire.",
+          "type": "single"
         },
         {
           "id": "dip-i8",
@@ -232,7 +315,8 @@
             "Elle est gratuite et sans examen."
           ],
           "answerIndex": 0,
-          "explanation": "CompTIA Security+ est l'une des certifications généralistes de défense les plus demandées pour les premiers postes d'analyste ou d'administrateur sécurité."
+          "explanation": "CompTIA Security+ est l'une des certifications généralistes de défense les plus demandées pour les premiers postes d'analyste ou d'administrateur sécurité.",
+          "type": "single"
         },
         {
           "id": "dip-i9",
@@ -244,7 +328,8 @@
             "HTML5 Foundations"
           ],
           "answerIndex": 0,
-          "explanation": "L'examen RHCSA (Red Hat Certified System Administrator) est une épreuve 100 % pratique sur système Linux réel."
+          "explanation": "L'examen RHCSA (Red Hat Certified System Administrator) est une épreuve 100 % pratique sur système Linux réel.",
+          "type": "single"
         },
         {
           "id": "dip-i10",
@@ -256,9 +341,80 @@
             "Faire confiance à tout appareil branché sur le Wi-Fi interne."
           ],
           "answerIndex": 0,
-          "explanation": "Le modèle Zero Trust repose sur la règle « ne jamais faire confiance, toujours vérifier » : authentification forte, moindre privilège et contrôle continu du contexte."
+          "explanation": "Le modèle Zero Trust repose sur la règle « ne jamais faire confiance, toujours vérifier » : authentification forte, moindre privilège et contrôle continu du contexte.",
+          "type": "single"
+        },
+        {
+          "id": "dip-i11",
+          "type": "multiple",
+          "prompt": "Parmi ces certifications, lesquelles sont adaptées à l'année préparatoire ou au début de cursus (Bac+1/Bac+2) dans la trajectoire NAOMIE ? (Plusieurs réponses)",
+          "options": [
+            "ISC2 CC",
+            "Microsoft SC-900",
+            "Cisco CCNA (200-301)",
+            "ISC2 CISSP"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "ISC2 CC et Microsoft SC-900 ciblent l'année préparatoire, et CCNA la Licence 1–2. CISSP exige 5 ans d'expérience professionnelle."
+        },
+        {
+          "id": "dip-i12",
+          "type": "multiple",
+          "prompt": "Quelles vérifications sont essentielles avant de choisir un établissement privé au Gabon ? (Plusieurs réponses)",
+          "options": [
+            "Existence de l'agrément ministériel officiel (MESRS)",
+            "Homologation effective de la filière visée",
+            "Reconnaissance éventuelle par le CAMES",
+            "Couleur des murs des salles de cours"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Agrément ministériel, homologation de la filière et reconnaissance CAMES garantissent la valeur juridique du diplôme."
+        },
+        {
+          "id": "dip-i13",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : La gestion des identités et des accès (IAM) régit qui peut accéder à quelles ressources et avec quel niveau de droits.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. L'IAM (Identity and Access Management) encadre l'authentification, les autorisations et le cycle de vie des comptes."
+        },
+        {
+          "id": "dip-i14",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : L'organisation internationale MITRE Corporation a notamment accompagné et formé les équipes de cyberdéfense de l'ANINF au Gabon.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. L'ANINF collabore avec des partenaires internationaux tels que MITRE pour renforcer la détection et la réponse aux incidents."
+        },
+        {
+          "id": "dip-i15",
+          "type": "single",
+          "prompt": "Quel budget indicatif total couvre l'inscription aux deux premiers examens préparatoires (ISC2 CC + Microsoft SC-900, hors cotisation AMF) ?",
+          "options": [
+            "298 USD",
+            "50 USD",
+            "1 500 USD",
+            "2 500 USD"
+          ],
+          "answerIndex": 0,
+          "explanation": "ISC2 CC (199 USD) + Microsoft SC-900 (99 USD) représentent 298 USD (environ 350 USD avec la première cotisation annuelle AMF ISC2 de 50 USD)."
         }
-      ]
+      ],
+      "drawCount": 10
     },
     "avance": {
       "label": "Avancé",
@@ -275,7 +431,8 @@
             "Résider obligatoirement aux États-Unis"
           ],
           "answerIndex": 0,
-          "explanation": "Le titre CISSP est une certification de niveau senior/direction (RSSI) exigeant 5 ans d'expérience validée (ou 4 ans avec une dispense académique/certification éligible)."
+          "explanation": "Le titre CISSP est une certification de niveau senior/direction (RSSI) exigeant 5 ans d'expérience validée (ou 4 ans avec une dispense académique/certification éligible).",
+          "type": "single"
         },
         {
           "id": "dip-a2",
@@ -287,7 +444,8 @@
             "Les deux disparaissent automatiquement après 3 ans."
           ],
           "answerIndex": 0,
-          "explanation": "Les fondamentaux théoriques (algorithmique, réseaux, systèmes, droit) restent pérennes via le diplôme, tandis que les certifications accompagnent l'évolution rapide des plateformes et menaces."
+          "explanation": "Les fondamentaux théoriques (algorithmique, réseaux, systèmes, droit) restent pérennes via le diplôme, tandis que les certifications accompagnent l'évolution rapide des plateformes et menaces.",
+          "type": "single"
         },
         {
           "id": "dip-a3",
@@ -299,7 +457,8 @@
             "Elle concerne uniquement les câbles téléphoniques analogiques."
           ],
           "answerIndex": 0,
-          "explanation": "Un test d'intrusion (pentest) n'est légal que s'il est expressément autorisé par contrat/mandat écrit. Toute intrusion sans autorisation constitue une infraction pénale."
+          "explanation": "Un test d'intrusion (pentest) n'est légal que s'il est expressément autorisé par contrat/mandat écrit. Toute intrusion sans autorisation constitue une infraction pénale.",
+          "type": "single"
         },
         {
           "id": "dip-a4",
@@ -311,7 +470,8 @@
             "Seul le marketing gère les alertes réseau."
           ],
           "answerIndex": 0,
-          "explanation": "Comprendre (théorie fondamentale) et agir (configuration et investigation outillée) se renforcent mutuellement lors d'un incident réel."
+          "explanation": "Comprendre (théorie fondamentale) et agir (configuration et investigation outillée) se renforcent mutuellement lors d'un incident réel.",
+          "type": "single"
         },
         {
           "id": "dip-a5",
@@ -323,7 +483,8 @@
             "Aucun suivi ni aucune règle pour toutes les certifications de l'industrie"
           ],
           "answerIndex": 0,
-          "explanation": "La plupart des certifications professionnelles non-Fundamentals exigent des crédits de formation continue (CPE/CEU) et une cotisation de maintien ou un renouvellement périodique."
+          "explanation": "La plupart des certifications professionnelles non-Fundamentals exigent des crédits de formation continue (CPE/CEU) et une cotisation de maintien ou un renouvellement périodique.",
+          "type": "single"
         },
         {
           "id": "dip-a6",
@@ -335,7 +496,8 @@
             "La PKI remplace la loi sur la protection des données."
           ],
           "answerIndex": 0,
-          "explanation": "La PKI garantit l'authenticité et la confidentialité (TLS/certificats), tandis que le hachage cryptographique garantit l'intégrité (toute modification d'un bit change radicalement l'empreinte)."
+          "explanation": "La PKI garantit l'authenticité et la confidentialité (TLS/certificats), tandis que le hachage cryptographique garantit l'intégrité (toute modification d'un bit change radicalement l'empreinte).",
+          "type": "single"
         },
         {
           "id": "dip-a7",
@@ -347,7 +509,8 @@
             "En donnant les droits root à tous les utilisateurs"
           ],
           "answerIndex": 0,
-          "explanation": "Moins un système expose de services superflus et de privilèges excessifs, moins un attaquant dispose de portes d'entrée exploitables."
+          "explanation": "Moins un système expose de services superflus et de privilèges excessifs, moins un attaquant dispose de portes d'entrée exploitables.",
+          "type": "single"
         },
         {
           "id": "dip-a8",
@@ -359,7 +522,8 @@
             "L'achat d'un nouvel écran"
           ],
           "answerIndex": 0,
-          "explanation": "La réponse à incident suit un cycle rigoureux : préparation → détection/analyse → confinement/éradication/restauration → leçons apprises (retour d'expérience)."
+          "explanation": "La réponse à incident suit un cycle rigoureux : préparation → détection/analyse → confinement/éradication/restauration → leçons apprises (retour d'expérience).",
+          "type": "single"
         },
         {
           "id": "dip-a9",
@@ -371,7 +535,8 @@
             "La mise en page d'un CV étudiant"
           ],
           "answerIndex": 0,
-          "explanation": "L'accréditation ISO/IEC 17024 garantit aux employeurs et institutions du monde entier que l'examen de certification répond à des standards stricts d'indépendance et d'évaluation."
+          "explanation": "L'accréditation ISO/IEC 17024 garantit aux employeurs et institutions du monde entier que l'examen de certification répond à des standards stricts d'indépendance et d'évaluation.",
+          "type": "single"
         },
         {
           "id": "dip-a10",
@@ -383,9 +548,80 @@
             "Dispenser l'établissement de tout agrément ministériel."
           ],
           "answerIndex": 0,
-          "explanation": "Ces deux certifications d'entrée complètent le dossier académique, démontrent la motivation et posent les bases de cybersécurité et de sécurité cloud avant la Licence."
+          "explanation": "Ces deux certifications d'entrée complètent le dossier académique, démontrent la motivation et posent les bases de cybersécurité et de sécurité cloud avant la Licence.",
+          "type": "single"
+        },
+        {
+          "id": "dip-a11",
+          "type": "multiple",
+          "prompt": "Quelles caractéristiques s'appliquent au cadre juridique gabonais du numérique et de la cybersécurité ? (Plusieurs réponses)",
+          "options": [
+            "La loi 001/2011 modifiée par la loi 025/2023 encadre la protection des données personnelles sous le contrôle de la CNPDCP",
+            "La loi gabonaise de 2023 sur la cybersécurité réprime l'accès frauduleux aux systèmes de traitement automatisé",
+            "Tout audit offensif (pentest) requiert un mandat écrit et l'autorisation explicite du propriétaire",
+            "Le test d'intrusion sans autorisation est légal s'il est effectué la nuit"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "La protection des données (CNPDCP) et la répression des intrusions sans autorisation forment le socle légal gabonais."
+        },
+        {
+          "id": "dip-a12",
+          "type": "multiple",
+          "prompt": "Dans la progression complète vers les postes d'expertise, quelles certifications visent respectivement l'administration Linux réelle et la sécurité Cloud avancée ? (Plusieurs réponses)",
+          "options": [
+            "Red Hat RHCSA (Linux en environnement réel)",
+            "Microsoft AZ-500 (Sécurité Azure)",
+            "AWS Certified Security – Specialty",
+            "CompTIA Tech+ uniquement"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "RHCSA valide l'administration Linux pratique, tandis qu'AZ-500 et AWS Security Specialty ciblent la sécurité cloud avancée."
+        },
+        {
+          "id": "dip-a13",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Dans un modèle Zero Trust, un appareil déjà connecté au câble réseau interne de l'entreprise est automatiquement considéré comme digne de confiance sans vérification.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Le principe même du Zero Trust est de ne jamais accorder de confiance implicite basée sur la localisation réseau."
+        },
+        {
+          "id": "dip-a14",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Une empreinte SHA-256 permet de vérifier qu'un fichier n'a pas été modifié, mais ne permet pas de reconstituer le fichier d'origine.",
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le hachage cryptographique est une fonction à sens unique destinée au contrôle d'intégrité."
+        },
+        {
+          "id": "dip-a15",
+          "type": "single",
+          "prompt": "Lors de la présentation d'un rapport de conformité auprès d'une autorité comme l'ANINF, qu'apporte spécifiquement la certification par rapport au diplôme ?",
+          "options": [
+            "La maîtrise du vocabulaire standardisé et l'alignement direct sur les référentiels internationaux (ISC2 CC, Security+)",
+            "La capacité à rédiger des poèmes littéraires",
+            "Le remplacement du droit gabonais",
+            "La suppression des journaux d'audit"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le diplôme apporte la rigueur rédactionnelle, l'esprit de synthèse et la culture juridique ; la certification assure l'alignement sur les référentiels techniques internationaux."
         }
-      ]
+      ],
+      "drawCount": 10
     }
   }
 }
