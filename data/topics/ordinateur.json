@@ -1,0 +1,391 @@
+{
+  "id": "ordinateur",
+  "title": "L'ordinateur de A à Z",
+  "shortTitle": "L'ordinateur de A à Z",
+  "badge": "THÉMATIQUE 02 · SYSTÈME & MATÉRIEL",
+  "description": "Cycle de traitement, histoire de l'informatique, composants internes, mémoire, OS, périphériques, ports et raccourcis clavier.",
+  "sourceRef": "Guide pédagogique « L'ordinateur de A à Z »",
+  "levels": {
+    "debutant": {
+      "label": "Débutant",
+      "passThreshold": 70,
+      "durationHint": "10 min",
+      "questions": [
+        {
+          "id": "pc-d1",
+          "prompt": "Quelles sont les quatre étapes fondamentales du cycle de fonctionnement d'un ordinateur ?",
+          "options": [
+            "Entrée, Traitement, Stockage, Sortie",
+            "Navigation, Impression, Téléchargement, Extinction",
+            "Câblage, Alimentation, Connexion, Wi-Fi",
+            "Clavier, Écran, Souris, Haut-parleur"
+          ],
+          "answerIndex": 0,
+          "explanation": "Tout ordinateur reçoit des données (Entrée), les traite selon des instructions (Traitement), les conserve temporairement ou durablement (Stockage) et produit un résultat (Sortie)."
+        },
+        {
+          "id": "pc-d2",
+          "prompt": "Quelle est la différence entre le matériel (hardware) et le logiciel (software) ?",
+          "options": [
+            "Le matériel désigne les pièces physiques que l'on peut toucher ; le logiciel désigne les programmes immatériels.",
+            "Le matériel fonctionne uniquement sur Internet, tandis que le logiciel est une pièce en plastique.",
+            "Le logiciel est le processeur, et le matériel est le système d'exploitation.",
+            "Il n'y a aucune différence entre les deux termes."
+          ],
+          "answerIndex": 0,
+          "explanation": "Le matériel (hardware) correspond aux composants physiques (CPU, RAM, écran, disque) ; le logiciel (software) regroupe les programmes et instructions (OS, navigateur, outils)."
+        },
+        {
+          "id": "pc-d3",
+          "prompt": "De combien de bits est composé un octet ?",
+          "options": [
+            "2 bits",
+            "4 bits",
+            "8 bits",
+            "16 bits"
+          ],
+          "answerIndex": 2,
+          "explanation": "Un bit est un chiffre binaire (0 ou 1) et un octet est un groupe de 8 bits."
+        },
+        {
+          "id": "pc-d4",
+          "prompt": "Quel composant interne est considéré comme le « cerveau » qui exécute les instructions des programmes ?",
+          "options": [
+            "L'alimentation électrique (PSU)",
+            "Le processeur (CPU)",
+            "Le câble HDMI",
+            "L'imprimante"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le processeur (CPU — Central Processing Unit) lit et exécute les instructions des programmes à très haute vitesse."
+        },
+        {
+          "id": "pc-d5",
+          "prompt": "Pourquoi dit-on que la mémoire vive (RAM) est « volatile » ?",
+          "options": [
+            "Parce qu'elle pèse moins d'un gramme",
+            "Parce que son contenu disparaît dès que l'ordinateur est éteint ou privé d'électricité",
+            "Parce qu'elle fonctionne uniquement par Wi-Fi",
+            "Parce qu'elle ne peut stocker que des fichiers audio"
+          ],
+          "answerIndex": 1,
+          "explanation": "La RAM est une mémoire de travail rapide mais temporaire : sans alimentation électrique, toutes les données qu'elle contient sont effacées."
+        },
+        {
+          "id": "pc-d6",
+          "prompt": "Parmi ces équipements, lequel est exclusivement un périphérique d'entrée ?",
+          "options": [
+            "Un écran classique (non tactile)",
+            "Un clavier",
+            "Une imprimante simple",
+            "Des haut-parleurs"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le clavier envoie les frappes de l'utilisateur vers l'ordinateur : c'est un périphérique d'entrée. L'écran simple, l'imprimante simple et les haut-parleurs sont des sorties."
+        },
+        {
+          "id": "pc-d7",
+          "prompt": "Pourquoi un écran tactile est-il classé comme un périphérique d'entrée-sortie (E/S) ?",
+          "options": [
+            "Parce qu'il affiche des images (sortie) et capte simultanément les gestes du doigt (entrée)",
+            "Parce qu'il possède deux câbles d'alimentation",
+            "Parce qu'il remplace l'alimentation électrique",
+            "Parce qu'il ne fonctionne qu'avec une souris"
+          ],
+          "answerIndex": 0,
+          "explanation": "Un écran tactile restitue l'affichage visuel (sortie) tout en recevant les appuis et glissements de l'utilisateur (entrée)."
+        },
+        {
+          "id": "pc-d8",
+          "prompt": "Quel est le rôle principal d'un système d'exploitation (OS) comme Windows, Linux ou macOS ?",
+          "options": [
+            "Gérer les ressources matérielles et permettre aux applications de s'exécuter",
+            "Fournir uniquement l'accès à Internet sans processeur",
+            "Remplacer la carte mère lorsqu'elle tombe en panne",
+            "Imprimer des documents sans papier"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le système d'exploitation (OS) sert de chef d'orchestre entre le matériel, les pilotes, les fichiers, les droits utilisateurs et les applications."
+        },
+        {
+          "id": "pc-d9",
+          "prompt": "Sous Windows, quel raccourci clavier permet d'annuler immédiatement la dernière action ?",
+          "options": [
+            "Ctrl + S",
+            "Ctrl + Z",
+            "Alt + F4",
+            "Win + D"
+          ],
+          "answerIndex": 1,
+          "explanation": "Ctrl + Z (ou Cmd + Z sur macOS) annule la dernière action effectuée."
+        },
+        {
+          "id": "pc-d10",
+          "prompt": "Quel raccourci Windows verrouille immédiatement la session lorsque tu quittes ton poste ?",
+          "options": [
+            "Win + L",
+            "Ctrl + C",
+            "Ctrl + T",
+            "F5"
+          ],
+          "answerIndex": 0,
+          "explanation": "Win + L (ou Ctrl + Cmd + Q sur macOS) verrouille instantanément la session pour empêcher un tiers d'accéder à la machine."
+        }
+      ]
+    },
+    "intermediaire": {
+      "label": "Intermédiaire",
+      "passThreshold": 75,
+      "durationHint": "12 min",
+      "questions": [
+        {
+          "id": "pc-i1",
+          "prompt": "Quelle invention électronique de 1947 a permis de remplacer les tubes à vide encombrants et de lancer la miniaturisation des ordinateurs ?",
+          "options": [
+            "Le disque dur mécanique",
+            "Le transistor",
+            "La clé USB",
+            "Le câble RJ45"
+          ],
+          "answerIndex": 1,
+          "explanation": "Inventé en 1947 aux laboratoires Bell, le transistor (interrupteur microscopique) a remplacé les tubes à vide fragiles et ouvert l'ère des circuits intégrés et microprocesseurs."
+        },
+        {
+          "id": "pc-i2",
+          "prompt": "Quels sont deux avantages majeurs d'un SSD par rapport à un disque dur mécanique (HDD) ?",
+          "options": [
+            "Beaucoup plus rapide et résistant aux chocs grâce à l'absence de pièces mobiles",
+            "Moins cher au téraoctet et plus bruyant",
+            "Fonctionne uniquement comme mémoire volatile",
+            "Ne nécessite aucun système d'exploitation"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le SSD utilise de la mémoire flash sans plateaux rotatifs : il offre des vitesses bien supérieures, un silence total et une meilleure résistance aux chocs."
+        },
+        {
+          "id": "pc-i3",
+          "prompt": "Quel est le rôle du BIOS ou de l'UEFI inscrit sur la carte mère ?",
+          "options": [
+            "Styliser les pages web dans le navigateur",
+            "Initialiser et vérifier le matériel au démarrage avant de lancer le système d'exploitation",
+            "Gérer les onglets du navigateur",
+            "Remplacer le processeur graphique (GPU)"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le BIOS/UEFI est le micrologiciel de démarrage stocké sur la carte mère : il teste les composants (POST) et amorce le système d'exploitation."
+        },
+        {
+          "id": "pc-i4",
+          "prompt": "Pourquoi un disque vendu comme « 500 Go » affiche-t-il souvent environ 465 Gio dans l'explorateur Windows ?",
+          "options": [
+            "Parce que 35 Go sont systématiquement cassés en usine",
+            "Parce que les fabricants comptent en base 1 000 (Go) alors que certains systèmes comptent en base 1 024 (Gio)",
+            "Parce que la RAM consomme 35 Go du disque",
+            "Parce que le câble SATA réduit la capacité"
+          ],
+          "answerIndex": 1,
+          "explanation": "1 Go commercial vaut 10^9 octets (base 1 000), tandis que Windows affiche en gibioctets (2^30 octets, base 1 024) tout en affichant l'unité « Go »."
+        },
+        {
+          "id": "pc-i5",
+          "prompt": "À quoi sert un pilote (driver) dans un système d'exploitation ?",
+          "options": [
+            "À traduire les commandes du système d'exploitation pour un composant matériel précis (imprimante, carte Wi-Fi, GPU)",
+            "À protéger le navigateur contre le phishing par e-mail",
+            "À remplacer le mot de passe utilisateur",
+            "À compresser les archives ZIP"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le pilote fait le lien logiciel entre le système d'exploitation et un matériel spécifique. Il doit toujours être téléchargé depuis le site officiel du constructeur."
+        },
+        {
+          "id": "pc-i6",
+          "prompt": "Dans la hiérarchie des mémoires d'un ordinateur, quel est l'ordre du plus rapide au plus lent ?",
+          "options": [
+            "Stockage SSD → RAM → Cache CPU → Archive Cloud",
+            "Cache du CPU → Mémoire vive (RAM) → Stockage interne (SSD) → Archive (HDD / Cloud)",
+            "Archive HDD → Cache CPU → RAM → SSD",
+            "RAM → Archive Cloud → Cache CPU → SSD"
+          ],
+          "answerIndex": 1,
+          "explanation": "Plus une mémoire est proche du processeur, plus elle est rapide et coûteuse : Cache CPU (nanosecondes), RAM, SSD, puis disques d'archive ou cloud."
+        },
+        {
+          "id": "pc-i7",
+          "prompt": "Quel rôle spécifique joue une puce NPU (Neural Processing Unit) dans les ordinateurs récents ?",
+          "options": [
+            "Accélérer localement les calculs d'intelligence artificielle avec une faible consommation d'énergie",
+            "Convertir le courant alternatif 220V en 12V",
+            "Remplacer le port Ethernet RJ45",
+            "Gérer uniquement les raccourcis clavier"
+          ],
+          "answerIndex": 0,
+          "explanation": "La NPU complète le CPU et le GPU en prenant en charge les calculs matriciels liés à l'IA directement sur la machine."
+        },
+        {
+          "id": "pc-i8",
+          "prompt": "À quel usage correspond le port physique RJ45 sur un ordinateur ou un routeur ?",
+          "options": [
+            "Affichage vidéo haute définition vers un projecteur",
+            "Connexion réseau filaire Ethernet",
+            "Sortie audio analogique pour casque",
+            "Alimentation électrique secteur 220V"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le connecteur RJ45 est la prise standard des câbles réseau Ethernet (paires torsadées)."
+        },
+        {
+          "id": "pc-i9",
+          "prompt": "Quel raccourci clavier ouvre directement le Gestionnaire des tâches sous Windows ?",
+          "options": [
+            "Ctrl + Maj + Échap",
+            "Ctrl + U",
+            "Win + E",
+            "Ctrl + Maj + V"
+          ],
+          "answerIndex": 0,
+          "explanation": "Ctrl + Maj + Échap ouvre immédiatement le Gestionnaire des tâches pour observer la consommation CPU, RAM, disque et les processus actifs."
+        },
+        {
+          "id": "pc-i10",
+          "prompt": "Que signifie la règle de sauvegarde « 3-2-1 » ?",
+          "options": [
+            "3 mots de passe, 2 antivirus, 1 pare-feu",
+            "3 copies des données, sur 2 supports différents, dont au moins 1 copie hors site",
+            "3 disques durs dans le même PC, 2 clés USB, 1 imprimante",
+            "3 sauvegardes par an, 2 par mois, 1 par semaine"
+          ],
+          "answerIndex": 1,
+          "explanation": "La règle 3-2-1 protège contre la panne matérielle, le vol, l'incendie et le rançongiciel grâce à la redondance et à l'éloignement géographique d'une copie."
+        }
+      ]
+    },
+    "avance": {
+      "label": "Avancé",
+      "passThreshold": 80,
+      "durationHint": "15 min",
+      "questions": [
+        {
+          "id": "pc-a1",
+          "prompt": "Pourquoi ne faut-il jamais brancher une clé USB trouvée ou inconnue sur son poste de travail ?",
+          "options": [
+            "Parce qu'elle risque d'effacer la police de caractères du BIOS",
+            "Parce qu'elle peut contenir un malware ou être une attaque « BadUSB » se faisant passer pour un clavier pour injecter des commandes en quelques secondes",
+            "Parce que le port USB-C ne supporte que les souris",
+            "Parce qu'elle coupe instantanément le réseau Wi-Fi de l'immeuble"
+          ],
+          "answerIndex": 1,
+          "explanation": "Une clé BadUSB modifie son micrologiciel pour s'identifier comme périphérique d'entrée (HID/clavier) et exécuter automatiquement des commandes système malveillantes."
+        },
+        {
+          "id": "pc-a2",
+          "prompt": "Un petit boîtier est intercalé entre le câble d'un clavier et le port USB d'un PC en salle informatique. Quel type de menace matérielle faut-il suspecter ?",
+          "options": [
+            "Un onduleur de secours",
+            "Un keylogger matériel enregistrant toutes les frappes clavier (y compris les mots de passe)",
+            "Un adaptateur HDMI vers VGA",
+            "Un refroidisseur thermique pour CPU"
+          ],
+          "answerIndex": 1,
+          "explanation": "Un keylogger matériel capture physiquement les signaux du clavier entre la prise et la carte mère, indépendamment du système d'exploitation."
+        },
+        {
+          "id": "pc-a3",
+          "prompt": "En cas de vol d'un ordinateur portable, quelle mesure protège efficacement les fichiers stockés sur le SSD contre une lecture en démontant le disque ?",
+          "options": [
+            "Mettre un économiseur d'écran avec une photo",
+            "Le chiffrement intégral du disque (BitLocker sous Windows, FileVault sous macOS, LUKS sous Linux)",
+            "Changer le fond d'écran du bureau",
+            "Vider uniquement l'historique du navigateur"
+          ],
+          "answerIndex": 1,
+          "explanation": "Sans chiffrement intégral du disque, un voleur peut brancher le SSD sur un autre PC et lire les fichiers. Le chiffrement rend les données illisibles sans la clé de déchiffrement."
+        },
+        {
+          "id": "pc-a4",
+          "prompt": "Pourquoi l'utilisation d'un PC d'occasion équipé d'un système en fin de support (ex. Windows 10 après octobre 2025 sans programme étendu) présente-t-elle un risque majeur ?",
+          "options": [
+            "L'écran ne peut plus afficher de couleurs",
+            "L'éditeur ne publie plus de correctifs de sécurité pour les failles nouvellement découvertes",
+            "Le clavier AZERTY cesse automatiquement de fonctionner",
+            "Le processeur perd la moitié de ses cœurs physiques"
+          ],
+          "answerIndex": 1,
+          "explanation": "Un système en fin de support reste vulnérable aux failles connues et nouvellement publiées, car aucun patch de sécurité n'est plus distribué."
+        },
+        {
+          "id": "pc-a5",
+          "prompt": "Lorsqu'un ordinateur équipé de 4 Go de RAM devient extrêmement lent dès que plusieurs applications sont ouvertes, quel phénomène interne se produit ?",
+          "options": [
+            "Le système déporte des pages mémoire sur le stockage disque (fichier d'échange / swap), beaucoup plus lent que la RAM",
+            "Le GPU convertit le disque dur en clavier",
+            "Le BIOS désactive la carte réseau",
+            "La batterie passe en mode bit-à-bit"
+          ],
+          "answerIndex": 0,
+          "explanation": "Lorsque la RAM est saturée, l'OS utilise du stockage secondaire (swap/pagefile), dont la latence est très supérieure à celle de la RAM, provoquant des ralentissements sévères."
+        },
+        {
+          "id": "pc-a6",
+          "prompt": "Pourquoi l'usage d'un onduleur est-il particulièrement recommandé pour un poste fixe au Gabon ?",
+          "options": [
+            "Pour augmenter la fréquence GHz du processeur",
+            "Pour protéger l'alimentation, la carte mère et les disques contre les coupures brusques et surtensions électriques, tout en laissant le temps d'éteindre proprement",
+            "Pour remplacer la carte graphique dédiée",
+            "Pour chiffrer automatiquement les clés USB"
+          ],
+          "answerIndex": 1,
+          "explanation": "Les variations de tension et coupures soudaines endommagent les blocs d'alimentation et corrompent les données en cours d'écriture sur disque."
+        },
+        {
+          "id": "pc-a7",
+          "prompt": "Quelle combinaison de raccourcis sous Windows permet à une utilisatrice de lancer une commande avec des privilèges administrateur depuis la recherche, et pourquoi exige-t-elle de la vigilance ?",
+          "options": [
+            "Ctrl + Maj + Entrée ; elle élève les droits d'exécution et ne doit jamais être utilisée sur un programme inconnu",
+            "Ctrl + L ; elle change le nom du domaine DNS",
+            "Win + D ; elle supprime la partition système",
+            "F12 ; elle redémarre le BIOS"
+          ],
+          "answerIndex": 0,
+          "explanation": "Exécuter un programme en administrateur lui donne accès à l'ensemble du système. Il faut impérativement vérifier l'authenticité de l'outil avant toute élévation de privilèges."
+        },
+        {
+          "id": "pc-a8",
+          "prompt": "Quelle est la bonne séquence des 5 couches d'un ordinateur, du matériel physique jusqu'à l'utilisatrice ?",
+          "options": [
+            "Matériel → BIOS/UEFI → Pilotes (Drivers) → Système d'exploitation (OS) → Applications",
+            "Applications → BIOS/UEFI → Matériel → Pilotes → OS",
+            "OS → Matériel → Applications → BIOS/UEFI → Pilotes",
+            "Pilotes → Applications → Matériel → OS → BIOS/UEFI"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le socle matériel est initialisé par le BIOS/UEFI, contrôlé via les pilotes par le système d'exploitation, sur lequel s'exécutent enfin les applications."
+        },
+        {
+          "id": "pc-a9",
+          "prompt": "Après avoir utilisé un navigateur sur un poste partagé en cybercafé, quel raccourci permet d'ouvrir rapidement le panneau d'effacement de l'historique et des cookies ?",
+          "options": [
+            "Ctrl + Maj + Suppr (Windows) / Cmd + Shift + Suppr (Mac)",
+            "Ctrl + S",
+            "Win + P",
+            "Alt + Tab"
+          ],
+          "answerIndex": 0,
+          "explanation": "Ctrl + Maj + Suppr permet d'effacer historique, cache et cookies de session après usage d'un ordinateur public (en complément de la navigation privée)."
+        },
+        {
+          "id": "pc-a10",
+          "prompt": "À quoi sert le raccourci « Ctrl + Maj + V » (ou Cmd + Option + Shift + V sur Mac) dans un éditeur ou un terminal ?",
+          "options": [
+            "Coller en texte brut sans importer de mise en forme ni de styles cachés",
+            "Verrouiller la carte réseau",
+            "Ouvrir le Gestionnaire de périphériques",
+            "Créer une machine virtuelle"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le collage en texte brut évite d'importer des balises HTML, polices ou caractères de formatage indésirables lors de la copie de commandes ou de journaux."
+        }
+      ]
+    }
+  }
+}

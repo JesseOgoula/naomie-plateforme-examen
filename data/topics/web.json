@@ -1,0 +1,391 @@
+{
+  "id": "web",
+  "title": "Comprendre le Web et son fonctionnement",
+  "shortTitle": "Comprendre le Web",
+  "badge": "THÉMATIQUE 01 · WEB & PROTOCOLE",
+  "description": "Origines du Web, langages client et serveur, requêtes HTTP/HTTPS, DNS, serveurs, bases de données et métiers du numérique.",
+  "sourceRef": "Guide pédagogique « Comprendre le web et son fonctionnement »",
+  "levels": {
+    "debutant": {
+      "label": "Débutant",
+      "passThreshold": 70,
+      "durationHint": "10 min",
+      "questions": [
+        {
+          "id": "web-d1",
+          "prompt": "Quelle est la différence fondamentale entre Internet et le Web ?",
+          "options": [
+            "Internet est le réseau physique mondial reliant les machines ; le Web est un service de pages reliées par des liens qui circule sur Internet.",
+            "Internet et le Web sont deux synonymes exacts désignant les sites accessibles dans un navigateur.",
+            "Le Web est l'infrastructure matérielle de câbles et de routeurs, tandis qu'Internet désigne uniquement les moteurs de recherche.",
+            "Internet fonctionne sans protocole, alors que le Web fonctionne uniquement en local sans connexion réseau."
+          ],
+          "answerIndex": 0,
+          "explanation": "Internet est l'infrastructure réseau mondiale (câbles, routeurs, IP) sur laquelle circulent plusieurs services : e-mails, messagerie, transferts de fichiers et le Web (pages consultées via HTTP/HTTPS)."
+        },
+        {
+          "id": "web-d2",
+          "prompt": "Qui a inventé le World Wide Web (WWW) en 1989 au CERN ?",
+          "options": [
+            "Alan Turing",
+            "Tim Berners-Lee",
+            "Vint Cerf",
+            "Linus Torvalds"
+          ],
+          "answerIndex": 1,
+          "explanation": "Tim Berners-Lee a conçu le Web au CERN en 1989 (avec HTML, HTTP et les URL) pour permettre aux chercheurs de partager des documents reliés par des liens hypertextes."
+        },
+        {
+          "id": "web-d3",
+          "prompt": "Quel est le rôle principal du langage HTML dans une page web ?",
+          "options": [
+            "Gérer les paiements bancaires côté serveur",
+            "Structurer le contenu de la page (titres, paragraphes, liens, images)",
+            "Chiffrer les mots de passe dans la base de données",
+            "Configurer l'adresse IP du routeur domestique"
+          ],
+          "answerIndex": 1,
+          "explanation": "HTML (HyperText Markup Language) définit la structure et le sens du contenu d'une page web (balises de titres, textes, listes, liens et formulaires)."
+        },
+        {
+          "id": "web-d4",
+          "prompt": "À quoi sert le CSS sur un site web ?",
+          "options": [
+            "À styliser et mettre en forme la page (couleurs, polices, alignements, responsive)",
+            "À stocker les comptes utilisateurs sur le serveur",
+            "À traduire les noms de domaine en adresses IP",
+            "À compiler le noyau du système d'exploitation"
+          ],
+          "answerIndex": 0,
+          "explanation": "CSS (Cascading Style Sheets) gère la présentation visuelle : couleurs, typographie, marges, grilles et adaptation aux écrans mobiles."
+        },
+        {
+          "id": "web-d5",
+          "prompt": "Quel langage s'exécute directement dans le navigateur pour rendre une page web interactive ?",
+          "options": [
+            "SQL",
+            "JavaScript",
+            "PHP uniquement",
+            "Python système"
+          ],
+          "answerIndex": 1,
+          "explanation": "JavaScript est le langage client natif des navigateurs web : il permet de réagir aux clics, valider un formulaire ou mettre à jour l'interface sans recharger toute la page."
+        },
+        {
+          "id": "web-d6",
+          "prompt": "Dans une architecture client-serveur, qu'est-ce que le « client » lorsque tu consultes un site ?",
+          "options": [
+            "Le câble sous-marin qui traverse l'océan",
+            "Ton navigateur web (Chrome, Firefox, Safari) qui envoie la requête et affiche la réponse",
+            "La base de données hébergée dans un datacenter",
+            "L'administrateur système de l'entreprise"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le client est l'appareil et le navigateur qui formulent une demande (requête) au serveur et affichent le résultat reçu."
+        },
+        {
+          "id": "web-d7",
+          "prompt": "Que signifie l'acronyme URL ?",
+          "options": [
+            "Universal Router Link",
+            "Uniform Resource Locator (l'adresse complète d'une ressource sur le Web)",
+            "User Registration Login",
+            "Unified Reading Language"
+          ],
+          "answerIndex": 1,
+          "explanation": "Une URL (Uniform Resource Locator) est l'adresse complète permettant de localiser une ressource précise sur le Web (protocole, domaine, chemin)."
+        },
+        {
+          "id": "web-d8",
+          "prompt": "À quoi sert principalement le système DNS ?",
+          "options": [
+            "À compresser les images PNG avant leur affichage",
+            "À traduire un nom de domaine lisible (ex. example.com) en adresse IP numérique",
+            "À supprimer automatiquement les virus d'un ordinateur",
+            "À remplacer le langage HTML par du texte brut"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le DNS (Domain Name System) joue le rôle d'annuaire d'Internet : il associe des noms de domaine mémorisables par l'humain aux adresses IP utilisées par les machines."
+        },
+        {
+          "id": "web-d9",
+          "prompt": "Que garantit le « S » dans HTTPS par rapport à HTTP ?",
+          "options": [
+            "Que le site est forcément gratuit et sans publicité",
+            "Que les échanges entre le navigateur et le serveur sont chiffrés via TLS",
+            "Que le site ne contient jamais aucune erreur de code",
+            "Que la connexion fonctionne sans adresse IP"
+          ],
+          "answerIndex": 1,
+          "explanation": "HTTPS ajoute une couche de chiffrement TLS (Transport Layer Security) au protocole HTTP, protégeant la confidentialité et l'intégrité des données en transit."
+        },
+        {
+          "id": "web-d10",
+          "prompt": "Quel est le rôle d'une base de données dans une application web ?",
+          "options": [
+            "Dessiner les icônes de l'interface graphique",
+            "Stocker, organiser et retrouver durablement des informations structurées (utilisateurs, articles, commandes)",
+            "Remplacer le processeur du smartphone",
+            "Afficher les couleurs CSS dans le navigateur"
+          ],
+          "answerIndex": 1,
+          "explanation": "La base de données conserve de manière structurée et persistante les données métier d'un site (comptes, contenus, historiques), généralement interrogées via SQL ou des API."
+        }
+      ]
+    },
+    "intermediaire": {
+      "label": "Intermédiaire",
+      "passThreshold": 75,
+      "durationHint": "12 min",
+      "questions": [
+        {
+          "id": "web-i1",
+          "prompt": "Dans l'URL « https://ecole.ga:443/cours/intro?module=2 », quel élément désigne le chemin (path) ?",
+          "options": [
+            "https://",
+            "ecole.ga",
+            "/cours/intro",
+            "?module=2"
+          ],
+          "answerIndex": 2,
+          "explanation": "Dans une URL, « https » est le protocole, « ecole.ga » le nom de domaine, « 443 » le port, « /cours/intro » le chemin de la ressource et « ?module=2 » la chaîne de requête (query string)."
+        },
+        {
+          "id": "web-i2",
+          "prompt": "Quelle différence distingue un site web statique d'un site web dynamique ?",
+          "options": [
+            "Un site statique envoie des fichiers HTML fixes identiques pour tous ; un site dynamique génère ou adapte le contenu via un serveur et une base de données.",
+            "Un site statique ne peut pas contenir d'images, alors qu'un site dynamique n'utilise jamais de HTML.",
+            "Un site statique fonctionne uniquement en HTTPS, tandis qu'un site dynamique utilise FTP.",
+            "Un site dynamique s'exécute sans aucun serveur web."
+          ],
+          "answerIndex": 0,
+          "explanation": "Un site statique sert des fichiers pré-construits identiques pour chaque visiteur ; un site dynamique assemble la réponse à la demande selon l'utilisateur, ses droits ou les données en base."
+        },
+        {
+          "id": "web-i3",
+          "prompt": "Que signifie le code de statut HTTP 404 retourné par un serveur ?",
+          "options": [
+            "Requête réussie et ressource transmise",
+            "Ressource demandée introuvable sur le serveur",
+            "Accès strictement refusé faute de droits administrateur",
+            "Redirection permanente vers une nouvelle URL"
+          ],
+          "answerIndex": 1,
+          "explanation": "Les codes 2xx indiquent un succès (200 OK), 3xx une redirection, 4xx une erreur côté client (404 Not Found = page introuvable, 403 Forbidden = accès interdit) et 5xx une erreur côté serveur."
+        },
+        {
+          "id": "web-i4",
+          "prompt": "Quelle est la différence entre une requête HTTP GET et une requête HTTP POST ?",
+          "options": [
+            "GET sert à demander/lire une ressource (paramètres visibles dans l'URL) ; POST sert à envoyer des données dans le corps de la requête (ex. formulaire de connexion).",
+            "GET est chiffré par défaut, alors que POST ne fonctionne jamais en HTTPS.",
+            "POST sert uniquement à télécharger des images PNG, tandis que GET sert à supprimer des bases de données.",
+            "Il n'y a aucune différence technique entre GET et POST."
+          ],
+          "answerIndex": 0,
+          "explanation": "GET récupère une ressource sans modifier l'état du serveur (paramètres en URL) ; POST transmet des données dans le corps (body) pour créer ou soumettre une action."
+        },
+        {
+          "id": "web-i5",
+          "prompt": "Quel protocole de transport assure le découpage des données en paquets et la vérification de leur bonne réception avant l'envoi des pages web ?",
+          "options": [
+            "TCP (Transmission Control Protocol)",
+            "CSS",
+            "PNG",
+            "ARP uniquement"
+          ],
+          "answerIndex": 0,
+          "explanation": "TCP découpe les messages en paquets numérotés, gère les accusés de réception et réexpédie les paquets perdus, garantissant la fiabilité au-dessus d'IP."
+        },
+        {
+          "id": "web-i6",
+          "prompt": "Pourquoi dit-on que les langages côté serveur (PHP, Python, Node.js) protègent mieux la logique métier que le JavaScript côté client ?",
+          "options": [
+            "Parce que le code serveur s'exécute sur l'infrastructure distante et n'est jamais envoyé tel quel au navigateur de l'utilisateur.",
+            "Parce que le code serveur est automatiquement invisible même pour l'administrateur du serveur.",
+            "Parce que les navigateurs refusent d'exécuter plus de 10 lignes de JavaScript.",
+            "Parce que PHP ne peut pas communiquer avec une base de données."
+          ],
+          "answerIndex": 0,
+          "explanation": "Tout code client (HTML, CSS, JavaScript) est téléchargé et inspectable dans les DevTools du navigateur. La logique sensible (contrôle d'accès, secrets, requêtes SQL) doit donc rester côté serveur."
+        },
+        {
+          "id": "web-i7",
+          "prompt": "À quoi sert une API (Application Programming Interface) dans l'écosystème web moderne ?",
+          "options": [
+            "À remplacer entièrement l'écran d'un ordinateur portable",
+            "À permettre à deux applications (ex. appli mobile et serveur) d'échanger des données structurées (souvent en JSON) selon des règles précises",
+            "À désactiver le pare-feu du réseau d'entreprise",
+            "À traduire les adresses MAC en câbles RJ45"
+          ],
+          "answerIndex": 1,
+          "explanation": "Une API expose des points d'accès normalisés permettant à des clients (navigateurs, applications mobiles, services tiers) d'échanger des données structurées avec un serveur."
+        },
+        {
+          "id": "web-i8",
+          "prompt": "Quelle différence sépare le développeur front-end du développeur back-end ?",
+          "options": [
+            "Le front-end conçoit l'interface et les interactions côté navigateur (HTML/CSS/JS) ; le back-end gère la logique serveur, la sécurité d'accès et les bases de données.",
+            "Le front-end répare uniquement les cartes mères, tandis que le back-end dessine les logos.",
+            "Le back-end travaille exclusivement sans Internet.",
+            "Le front-end gère uniquement les câbles fibre optique."
+          ],
+          "answerIndex": 0,
+          "explanation": "Le front-end couvre tout ce qui s'exécute et s'affiche côté utilisateur ; le back-end orchestre les traitements, l'authentification, les API et la persistance côté serveur."
+        },
+        {
+          "id": "web-i9",
+          "prompt": "Dans les métiers du Web, quel est le rôle spécifique de l'UX Designer par rapport à l'UI Designer ?",
+          "options": [
+            "L'UX conçoit l'expérience globale, la fluidité des parcours et l'ergonomie ; l'UI travaille l'aspect visuel concret (couleurs, boutons, typographie).",
+            "L'UX configure les routeurs Cisco, tandis que l'UI administre les bases SQL.",
+            "L'UX rédige les lois sur la cybersécurité et l'UI achète les noms de domaine.",
+            "Il s'agit d'un autre nom pour l'hébergeur web."
+          ],
+          "answerIndex": 0,
+          "explanation": "L'UX (User Experience) optimise la facilité d'usage et l'architecture des parcours ; l'UI (User Interface) donne forme visuelle et graphique à ces écrans."
+        },
+        {
+          "id": "web-i10",
+          "prompt": "Qu'est-ce qu'un cookie HTTP dans un navigateur ?",
+          "options": [
+            "Un fichier exécutable qui répare automatiquement le système d'exploitation",
+            "Un petit fichier texte stocké par le navigateur pour conserver un état entre requêtes (ex. identifiant de session ou préférences)",
+            "Un câble réseau reliant deux serveurs",
+            "Un algorithme de compression vidéo"
+          ],
+          "answerIndex": 1,
+          "explanation": "HTTP étant sans état (stateless), les cookies permettent au navigateur de renvoyer un jeton ou une préférence à chaque requête vers un même domaine."
+        }
+      ]
+    },
+    "avance": {
+      "label": "Avancé",
+      "passThreshold": 80,
+      "durationHint": "15 min",
+      "questions": [
+        {
+          "id": "web-a1",
+          "prompt": "Une utilisatrice saisit « https://banque-exemple.ga » dans son navigateur. Dans quel ordre logique les mécanismes réseau interviennent-ils ?",
+          "options": [
+            "Résolution DNS → Poignée de main TCP → Négociation TLS (certificat) → Requête HTTP chiffrée → Réponse HTML/CSS/JS",
+            "Requête HTTP → Résolution DNS → Négociation TLS → Poignée de main TCP",
+            "Poignée de main TLS → Requête SQL directe → Résolution DNS",
+            "Affichage CSS → Résolution DNS → Envoi du mot de passe en clair"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le navigateur doit d'abord obtenir l'IP via DNS, établir la connexion TCP (port 443), négocier la session chiffrée TLS (vérification du certificat) puis échanger les requêtes et réponses HTTP."
+        },
+        {
+          "id": "web-a2",
+          "prompt": "Un site d'e-commerce affiche les champs d'un formulaire de paiement en JavaScript et effectue la vérification du prix uniquement dans le navigateur avant d'envoyer le total au serveur. Quel est le risque critique ?",
+          "options": [
+            "Aucun risque si la page utilise du CSS moderne.",
+            "Une personne malveillante peut modifier le prix côté client via les DevTools ou intercepter la requête pour payer 1 FCFA au lieu du montant réel.",
+            "Le serveur DNS va automatiquement bloquer le nom de domaine.",
+            "Le navigateur va refuser d'afficher le cadenas HTTPS."
+          ],
+          "answerIndex": 1,
+          "explanation": "Tout contrôle effectué uniquement côté client peut être contourné. Le serveur doit toujours recalculer les prix, vérifier les droits et valider les entrées reçues."
+        },
+        {
+          "id": "web-a3",
+          "prompt": "Qu'est-ce qu'une attaque par injection SQL (SQLi) sur une application web ?",
+          "options": [
+            "Saturer la bande passante d'un routeur avec des requêtes ICMP",
+            "Insérer du code SQL malveillant dans un champ utilisateur mal filtré pour manipuler la requête envoyée à la base de données",
+            "Voler physiquement le câble Ethernet d'un serveur",
+            "Remplacer la feuille de style CSS par une image"
+          ],
+          "answerIndex": 1,
+          "explanation": "Lorsque l'application concatène directement une saisie utilisateur dans une requête SQL sans requête préparée, un attaquant peut lire, modifier ou supprimer des données en base."
+        },
+        {
+          "id": "web-a4",
+          "prompt": "Quel est le mécanisme d'une faille XSS (Cross-Site Scripting) ?",
+          "options": [
+            "Exécuter un script malveillant (JavaScript) dans le navigateur d'une victime via un contenu non échappé affiché sur un site légitime",
+            "Deviner un mot de passe Wi-Fi par force brute",
+            "Couper l'alimentation électrique d'un datacenter",
+            "Modifier l'adresse MAC d'une carte réseau"
+          ],
+          "answerIndex": 0,
+          "explanation": "Une vulnérabilité XSS permet d'injecter du JavaScript exécuté dans le contexte du navigateur de la victime, exposant ses cookies de session ou ses actions sur le site."
+        },
+        {
+          "id": "web-a5",
+          "prompt": "Lorsqu'un navigateur affiche un avertissement indiquant que le certificat TLS d'un site bancaire ne correspond pas au nom de domaine, que faut-il suspecter en priorité ?",
+          "options": [
+            "Une simple faute d'orthographe dans le fichier CSS",
+            "Une usurpation d'identité, un certificat expiré/mal configuré ou une interception de trafic (attaque de l'homme du milieu / MitM)",
+            "Un manque de mémoire RAM sur l'écran du moniteur",
+            "Une mise à jour normale du système DNS qui autorise tous les sites"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le certificat TLS lie cryptographiquement une clé publique à un nom de domaine. Une incohérence signale soit une erreur de configuration grave, soit une interception/usurpation."
+        },
+        {
+          "id": "web-a6",
+          "prompt": "Pourquoi les attributs « HttpOnly » et « Secure » sont-ils recommandés sur un cookie de session ?",
+          "options": [
+            "HttpOnly accélère le chargement des images et Secure augmente la taille du cookie.",
+            "HttpOnly empêche JavaScript d'accéder au cookie (limitant le vol via XSS) et Secure impose son envoi uniquement sur une connexion HTTPS chiffrée.",
+            "Ils permettent de stocker le cookie dans le BIOS de la carte mère.",
+            "Ils suppriment le besoin d'authentification sur le serveur."
+          ],
+          "answerIndex": 1,
+          "explanation": "HttpOnly protège le jeton de session contre la lecture via `document.cookie` (en cas de XSS), tandis que Secure empêche sa fuite en clair sur du HTTP non chiffré."
+        },
+        {
+          "id": "web-a7",
+          "prompt": "Sur une URL d'hameçonnage telle que « https://login-gov-ga.secure-verify-account.com », quel est le véritable nom de domaine enregistré contrôlé par l'attaquant ?",
+          "options": [
+            "gov.ga",
+            "login-gov-ga",
+            "secure-verify-account.com",
+            "https"
+          ],
+          "answerIndex": 2,
+          "explanation": "Un nom de domaine se lit de droite à gauche avant le premier slash : « login-gov-ga » n'est ici qu'un sous-domaine créé par le propriétaire de « secure-verify-account.com »."
+        },
+        {
+          "id": "web-a8",
+          "prompt": "Quel rôle joue la norme OWASP dans le développement et l'audit des applications web ?",
+          "options": [
+            "C'est un protocole qui remplace TCP/IP dans les navigateurs.",
+            "C'est une communauté ouverte de référence publiant notamment le classement OWASP Top 10 des vulnérabilités web les plus critiques et des guides de sécurisation.",
+            "C'est le nom commercial d'un fournisseur d'accès Internet au Gabon.",
+            "C'est un langage de programmation remplaçant HTML5."
+          ],
+          "answerIndex": 1,
+          "explanation": "L'OWASP (Open Worldwide Application Security Project) fournit des standards de référence (Top 10, ASVS, guides de test) utilisés par les développeurs et auditeurs de sécurité web."
+        },
+        {
+          "id": "web-a9",
+          "prompt": "Quelle différence existe entre un serveur web (ex. Nginx/Apache) agissant en reverse proxy et un serveur applicatif (ex. Node/Django) ?",
+          "options": [
+            "Le reverse proxy reçoit les requêtes externes, termine souvent le chiffrement TLS, sert les fichiers statiques et répartit ou filtre le trafic vers le serveur applicatif.",
+            "Le reverse proxy stocke uniquement les mots de passe en clair sur le client.",
+            "Le serveur applicatif gère les câbles RJ45 et le reverse proxy dessine les polices.",
+            "Ils ne peuvent jamais fonctionner sur une même architecture."
+          ],
+          "answerIndex": 0,
+          "explanation": "En production, un reverse proxy (Nginx, Apache, Caddy) expose le port 443, gère les certificats TLS, filtre certaines requêtes et transmet les appels dynamiques au backend applicatif."
+        },
+        {
+          "id": "web-a10",
+          "prompt": "Dans un contexte de faible connectivité ou sur poste partagé, quelle bonne pratique combine performance web et cybersécurité ?",
+          "options": [
+            "Désactiver HTTPS pour économiser de la bande passante",
+            "Utiliser des sites légers en HTTPS, contrôler l'URL avec Ctrl+L avant toute saisie d'identifiant et utiliser une fenêtre privée ou effacer la session après usage",
+            "Enregistrer tous ses mots de passe dans les favoris d'un cybercafé",
+            "Partager son cookie de session par messagerie"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le chiffrement HTTPS reste indispensable même sur connexion lente ; sur poste partagé, la vérification de l'URL et la fermeture/effacement de session protègent contre le vol de compte."
+        }
+      ]
+    }
+  }
+}
