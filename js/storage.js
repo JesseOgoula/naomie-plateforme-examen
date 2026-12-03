@@ -65,7 +65,22 @@ export function isLevelUnlocked(progress, topicId, levelKey) {
 
 export function isTransversalUnlocked(progress, topics) {
   if (!topics || topics.length === 0) return false;
-  return topics.every((t) => Boolean(getLevelState(progress, t.id, 'debutant').passed));
+  return topics.every(
+    (t) =>
+      Boolean(getLevelState(progress, t.id, 'debutant').passed) &&
+      Boolean(getLevelState(progress, t.id, 'intermediaire').passed)
+  );
+}
+
+export function getTransversalProgress(progress, topics) {
+  if (!topics || topics.length === 0) return { completed: 0, required: 0 };
+  let completed = 0;
+  const required = topics.length * 2;
+  for (const t of topics) {
+    if (getLevelState(progress, t.id, 'debutant').passed) completed += 1;
+    if (getLevelState(progress, t.id, 'intermediaire').passed) completed += 1;
+  }
+  return { completed, required };
 }
 
 export function recordAttempt(progress, topicId, levelKey, scorePercent, passThreshold) {

@@ -3,10 +3,13 @@ import {
   getLevelState,
   isLevelUnlocked,
   isTransversalUnlocked,
+  getTransversalProgress,
   computeGlobalStats
 } from './storage.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
+
+const LOCK_ICON_SVG = `<svg class="lock-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
 
 export function escapeHtml(value) {
   return String(value)
@@ -95,7 +98,7 @@ export function renderDashboard(root, topics, progress, handlers) {
       } else {
         buttonHtml = `
           <button type="button" class="btn btn-outline btn-sm" disabled aria-label="Niveau verrouillé">
-            &#128274; Verrouillé
+            ${LOCK_ICON_SVG} Verrouillé
           </button>
         `;
       }
@@ -132,23 +135,24 @@ export function renderDashboard(root, topics, progress, handlers) {
   }).join('');
 
   const transUnlocked = isTransversalUnlocked(progress, topics);
+  const transProg = getTransversalProgress(progress, topics);
   const transState = getLevelState(progress, 'transversal', 'transversal');
   let transPillClass = 'locked';
   let transPillText = 'Verrouillé';
-  let transMeta = 'Validez le niveau Débutant dans les 4 thématiques pour débloquer';
-  let transBtn = `<button type="button" class="btn btn-outline btn-sm" disabled>&#128274; Verrouillé</button>`;
+  let transMeta = `Validez les niveaux Débutant et Intermédiaire de toutes les thématiques (${transProg.completed}/${transProg.required} paliers validés) pour débloquer`;
+  let transBtn = `<button type="button" class="btn btn-outline btn-sm" disabled>${LOCK_ICON_SVG} Verrouillé</button>`;
 
   if (transState.passed) {
     transPillClass = 'passed';
     transPillText = `Validé (${transState.bestScore} %)`;
-    transMeta = `20 questions transversales mélangées · Seuil 75 % · ~20 min`;
+    transMeta = `40 questions transversales mélangées · Seuil 75 % · 1 h 00`;
     transBtn = `<button type="button" class="btn btn-outline btn-sm" data-action="start-transversal">Repasser</button>`;
   } else if (transUnlocked) {
     transPillClass = 'available';
     transPillText = 'Disponible';
     transMeta = transState.bestScore !== null
-      ? `Meilleur score : ${transState.bestScore} % (requis : 75 %) · 20 questions`
-      : '20 questions aléatoires sur toutes les thématiques · Seuil 75 % · ~20 min';
+      ? `Meilleur score : ${transState.bestScore} % (requis : 75 %) · 40 questions · 1 h 00`
+      : '40 questions aléatoires réparties sur toutes les thématiques · Seuil 75 % · 1 h 00';
     transBtn = `<button type="button" class="btn btn-primary btn-sm" data-action="start-transversal">${transState.attempts > 0 ? 'Réessayer' : 'Commencer'}</button>`;
   }
 
@@ -197,11 +201,11 @@ export function renderDashboard(root, topics, progress, handlers) {
         <h3 class="topic-title">Examen blanc transversal</h3>
       </div>
       <div class="topic-card-body">
-        <p class="topic-desc">Simulation complète tirant 20 questions aléatoires parmi l'ensemble des thématiques (sur les niveaux que vous avez débloqués), incluant QCU, QCM multi-réponses et Vrai/Faux.</p>
+        <p class="topic-desc">Simulation complète tirant 40 questions aléatoires réparties équitablement sur l'ensemble des thématiques (sur les niveaux que vous avez débloqués), incluant QCU, QCM multi-réponses et Vrai/Faux.</p>
         <div class="level-row ${transState.passed ? 'passed' : (!transUnlocked ? 'locked' : '')}">
           <div class="level-info">
             <div class="level-name-line">
-              <span class="level-name">Épreuve transversale (20 questions)</span>
+              <span class="level-name">Épreuve transversale (40 questions · 1 h)</span>
               <span class="status-pill ${transPillClass}">${escapeHtml(transPillText)}</span>
             </div>
             <span class="level-meta">${escapeHtml(transMeta)}</span>

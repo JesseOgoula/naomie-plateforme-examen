@@ -42,7 +42,7 @@ const DURATION_BY_LEVEL = {
   debutant: 600,
   intermediaire: 720,
   avance: 900,
-  transversal: 1200
+  transversal: 3600
 };
 
 let topics = [];
@@ -201,17 +201,24 @@ function startExam(topicId, levelKey) {
 function startTransversalExam() {
   if (!isTransversalUnlocked(progress, topics)) return;
 
+  const TARGET_QUESTIONS = 40;
+  const topicCount = topics.length;
+  const baseQuota = Math.floor(TARGET_QUESTIONS / topicCount);
+  const remainder = TARGET_QUESTIONS % topicCount;
+  const shuffledTopics = shuffleArray(topics);
+
   const pool = [];
-  for (const topic of topics) {
+  shuffledTopics.forEach((topic, idx) => {
+    const quota = baseQuota + (idx < remainder ? 1 : 0);
     const unlockedLevels = ['debutant', 'intermediaire', 'avance'].filter((k) =>
       isLevelUnlocked(progress, topic.id, k)
     );
     const topicQuestions = unlockedLevels.flatMap((k) =>
       topic.levels[k].questions.map((q) => prepareQuestion(q, topic.shortTitle))
     );
-    const picked = shuffleArray(topicQuestions).slice(0, 5);
+    const picked = shuffleArray(topicQuestions).slice(0, quota);
     pool.push(...picked);
-  }
+  });
 
   const finalQuestions = shuffleArray(pool);
   const transversalTopic = {
@@ -221,7 +228,7 @@ function startTransversalExam() {
     levels: null
   };
   const transversalLevel = {
-    label: 'Transversal (20 questions)',
+    label: `Transversal (${finalQuestions.length} questions)`,
     passThreshold: 75,
     questions: finalQuestions
   };

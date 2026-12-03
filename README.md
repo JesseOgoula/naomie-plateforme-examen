@@ -4,14 +4,17 @@ Plateforme web d'évaluation progressive conçue selon la charte graphique des g
 
 ## Fonctionnement pédagogique
 - **Organisation par thématiques** :
-  1. *Comprendre le Web et son fonctionnement*
-  2. *L'ordinateur de A à Z*
-  3. *Diplôme, Certification & Cybersécurité*
-  4. *Réseaux, Télécoms & Lexique Informatique* (issu de `ressources/glossaire_fr.pdf` et `ressources/lexique-informatique.pdf`)
-- **3 niveaux progressifs avec déblocage séquentiel strict** :
+  1. *Comprendre le Web et son fonctionnement* (45 questions)
+  2. *L'ordinateur de A à Z* (45 questions)
+  3. *Diplôme, Certification & Cybersécurité* (45 questions)
+  4. *Réseaux, Télécoms & Lexique Informatique* (45 questions — issu de `ressources/glossaire_fr.pdf` et `ressources/lexique-informatique.pdf`)
+- **3 niveaux progressifs avec déblocage séquentiel strict** (tirage aléatoire de 10 questions par session parmi 15 en banque, mélange aléatoire des options, formats QCU / QCM multi-réponses / Vrai-Faux) :
   - **Débutant** : débloqué par défaut (seuil de validation : **70 %**)
   - **Intermédiaire** : débloqué uniquement après validation du niveau Débutant de la même thématique (seuil : **75 %**)
   - **Avancé** : débloqué uniquement après validation du niveau Intermédiaire de la même thématique (seuil : **80 %**)
+- **Examen blanc transversal (40 questions · 1 heure)** :
+  - Débloqué uniquement lorsque l'apprenante a validé les niveaux **Débutant et Intermédiaire** de **toutes** les thématiques actives.
+  - Répartit dynamiquement les 40 questions entre toutes les thématiques enregistrées dans `data/topics/index.json` (ex. 4 thèmes → 10 chacun ; 5 thèmes → 8 chacun ; 6 thèmes → 6 à 7 chacun).
 - **Correction détaillée** : chaque soumission affiche le score, le statut de déblocage et l'explication pédagogique de chaque question.
 - **Portabilité** : sauvegarde locale automatique (`localStorage`) + export/import JSON.
 
