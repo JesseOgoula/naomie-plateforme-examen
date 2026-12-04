@@ -22,7 +22,11 @@
           ],
           "answerIndex": 0,
           "explanation": "L'adresse IP permet d'identifier et d'acheminer les paquets vers une machine précise sur un réseau local ou sur Internet.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Dans la terminologie réseau, à quoi correspond une adresse IP (Internet Protocol) ?",
+            "Comment le lexique informatique définit-il la notion d'adresse IP ?"
+          ]
         },
         {
           "id": "res-d2",
@@ -35,7 +39,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Contraction de « Picture Element », le pixel est l'unité de base d'une image matricielle (bitmap) ou de la définition d'un écran.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Dans le vocabulaire informatique, que représente un « pixel » (px) ?",
+            "Comment définit-on le terme « pixel » (ou px) pour une image numérique ou un écran ?"
+          ]
         },
         {
           "id": "res-d3",
@@ -48,7 +56,11 @@
           ],
           "answerIndex": 0,
           "explanation": "La compression encode les données de façon plus compacte, réduisant le volume occupé sur disque et le temps de transfert.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel est l'objectif principal de la compression de fichiers (par exemple au format ZIP) ?",
+            "Pourquoi effectue-t-on une compression sur un ou plusieurs fichiers numériques ?"
+          ]
         },
         {
           "id": "res-d4",
@@ -61,7 +73,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Bluetooth permet d'échanger des données ou du son sans fil sur de courtes distances (quelques mètres) entre appareils.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Comment le lexique informatique décrit-il une technologie sans fil de courte portée telle que le Bluetooth ?",
+            "À quoi sert une technologie radio de proximité comme le Bluetooth ?"
+          ]
         },
         {
           "id": "res-d5",
@@ -74,7 +90,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le pare-feu contrôle les flux entre un réseau de confiance (privé) et un réseau non fiable (Internet) selon des règles de sécurité.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Dans une architecture réseau, quelle est la fonction essentielle d'un pare-feu (Firewall) ?",
+            "Pourquoi place-t-on un Firewall (pare-feu) entre deux réseaux selon le glossaire ?"
+          ]
         },
         {
           "id": "res-d6",
@@ -87,7 +107,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le connecteur RJ45 (8P8C) équipe les câbles Ethernet utilisés pour relier ordinateurs, commutateurs et routeurs.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Comment le glossaire réseaux définit-il le connecteur RJ45 ?",
+            "À quoi correspond la prise ou connecteur RJ45 utilisé dans les réseaux locaux ?"
+          ]
         },
         {
           "id": "res-d7",
@@ -100,7 +124,11 @@
           ],
           "answerIndex": 0,
           "explanation": "L'infobulle (tooltip) aide l'utilisatrice en affichant une brève description contextuelle au survol d'un élément graphique.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Dans une interface graphique, qu'appelle-t-on une « infobulle » ?",
+            "Quel élément d'interface est désigné par le terme « infobulle » ?"
+          ]
         },
         {
           "id": "res-d8",
@@ -113,7 +141,11 @@
           ],
           "answerIndex": 0,
           "explanation": "L'administrateur système assure le bon fonctionnement, la disponibilité, les mises à jour et la sécurité de l'infrastructure informatique.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle est la mission principale d'un administrateur système selon le lexique informatique ?",
+            "De quoi est responsable un administrateur système au sein d'une organisation ?"
+          ]
         },
         {
           "id": "res-d9",
@@ -126,7 +158,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Une image bitmap représente chaque pixel point par point (contrairement au dessin vectoriel basé sur des courbes mathématiques).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Que caractérise le format d'image « Bitmap » (.bmp) décrit dans le lexique ?",
+            "Comment le lexique informatique définit-il une image au format Bitmap (.bmp) ?"
+          ]
         },
         {
           "id": "res-d10",
@@ -139,7 +175,11 @@
           ],
           "answerIndex": 0,
           "explanation": "La configuration désigne à la fois la composition matérielle/logicielle d'une machine et le paramétrage adapté d'un système ou logiciel.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "En informatique, que recouvre la notion de « configuration » ?",
+            "Que signifie le terme « configuration » lorsqu'on parle d'un ordinateur ou d'un logiciel ?"
+          ]
         },
         {
           "id": "res-d11",
@@ -150,7 +190,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. Une adresse e-mail sépare l'identifiant du destinataire et le nom de domaine du serveur de messagerie par « @ »."
+          "explanation": "Vrai. Une adresse e-mail sépare l'identifiant du destinataire et le nom de domaine du serveur de messagerie par « @ ».",
+          "promptVariants": [
+            "Vrai ou Faux : Grâce au symbole « @ », une adresse e-mail identifie une boîte aux lettres sur un serveur de messagerie.",
+            "Vrai ou Faux : Une adresse électronique utilise le caractère « @ » pour désigner un compte sur un serveur de messagerie."
+          ]
         },
         {
           "id": "res-d12",
@@ -161,7 +205,11 @@
             "Faux"
           ],
           "answerIndex": 1,
-          "explanation": "Faux. Un pare-feu filtre les communications réseau autorisées ou bloquées entre deux réseaux."
+          "explanation": "Faux. Un pare-feu filtre les communications réseau autorisées ou bloquées entre deux réseaux.",
+          "promptVariants": [
+            "Vrai ou Faux : Le rôle unique d'un pare-feu (Firewall) est d'augmenter la vitesse de rotation du ventilateur d'un PC.",
+            "Vrai ou Faux : Un Firewall (pare-feu) a pour seule fonction de refroidir le ventilateur de l'ordinateur."
+          ]
         },
         {
           "id": "res-d13",
@@ -178,7 +226,11 @@
             1,
             2
           ],
-          "explanation": "Adresse IP, connecteur RJ45 et pare-feu sont des notions réseau/télécoms ; Times New Roman est une police typographique."
+          "explanation": "Adresse IP, connecteur RJ45 et pare-feu sont des notions réseau/télécoms ; Times New Roman est une police typographique.",
+          "promptVariants": [
+            "Sélectionnez les notions qui appartiennent au lexique des réseaux et télécommunications. (Plusieurs réponses)",
+            "Lesquels de ces termes relèvent du domaine des réseaux et des télécoms ? (Plusieurs réponses)"
+          ]
         },
         {
           "id": "res-d14",
@@ -191,7 +243,11 @@
             "Grace Hopper"
           ],
           "answerIndex": 0,
-          "explanation": "Le lexique informatique cite Tim Berners-Lee comme l'inventeur du World Wide Web au CERN."
+          "explanation": "Le lexique informatique cite Tim Berners-Lee comme l'inventeur du World Wide Web au CERN.",
+          "promptVariants": [
+            "Selon le lexique informatique, qui est reconnu comme l'inventeur du World Wide Web ?",
+            "Quel nom est associé dans le lexique à la création du World Wide Web ?"
+          ]
         },
         {
           "id": "res-d15",
@@ -204,7 +260,11 @@
             "Traduire les adresses IP en noms de domaine"
           ],
           "answerIndex": 0,
-          "explanation": "Le Blu-ray est un disque optique à haute capacité utilisant un laser bleu-violet pour stocker données et vidéos HD."
+          "explanation": "Le Blu-ray est un disque optique à haute capacité utilisant un laser bleu-violet pour stocker données et vidéos HD.",
+          "promptVariants": [
+            "Quel est l'usage d'un support optique comme le Blu-ray Disc (BD) mentionné dans le lexique ?",
+            "À quoi sert un disque optique de type Blu-ray Disc (BD) ?"
+          ]
         }
       ],
       "drawCount": 10
@@ -212,7 +272,7 @@
     "intermediaire": {
       "label": "Intermédiaire",
       "passThreshold": 75,
-      "durationHint": "12 min",
+      "durationHint": "15 min",
       "questions": [
         {
           "id": "res-i1",
@@ -225,7 +285,11 @@
           ],
           "answerIndex": 0,
           "explanation": "La commutation opère au niveau liaison (couche 2, adresses MAC/trames) dans le LAN, tandis que le routage opère au niveau réseau (couche 3, adresses IP) entre sous-réseaux.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle distinction majeure sépare un commutateur (Switch) d'un routeur selon le glossaire ?",
+            "Comment différencier le fonctionnement d'un Switch et celui d'un routeur dans un réseau ?"
+          ]
         },
         {
           "id": "res-i2",
@@ -238,7 +302,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le filtre DSL sépare la bande de fréquence vocale (basse fréquence) des signaux haut débit ADSL/xDSL qui cohabitent sur la même paire de cuivre.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel est le rôle d'un filtre téléphonique / DSL installé sur une ligne xDSL ?",
+            "Pourquoi utilise-t-on un filtre DSL sur une prise téléphonique raccordée à une ligne xDSL ?"
+          ]
         },
         {
           "id": "res-i3",
@@ -251,7 +319,11 @@
           ],
           "answerIndex": 0,
           "explanation": "FIPS (Federal Information Processing Standards) regroupe des normes techniques du NIST très utilisées en sécurité des systèmes et cryptographie (ex. FIPS 140).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "À quoi correspondent les normes FIPS mentionnées dans le glossaire réseaux ?",
+            "Que sont les publications FIPS citées dans le glossaire des télécommunications ?"
+          ]
         },
         {
           "id": "res-i4",
@@ -264,7 +336,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le trafic envoyé vers l'adresse de loopback (localhost / 127.0.0.1) boucle directement dans la pile réseau interne de l'ordinateur, utile pour les tests et services locaux.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Comment définit-on une « adresse de boucle » (Loopback Address, comme 127.0.0.1 en IPv4) ?",
+            "À quoi sert l'adresse de bouclage (Loopback, 127.0.0.1) sur une machine ?"
+          ]
         },
         {
           "id": "res-i5",
@@ -277,7 +353,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le RNIS (ISDN) a permis la numérisation de bout en bout des lignes téléphoniques classiques pour transporter simultanément voix et données.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Que désigne l'acronyme RNIS (ou ISDN en anglais) dans le vocabulaire des télécommunications ?",
+            "Comment le glossaire télécoms définit-il le réseau RNIS / ISDN ?"
+          ]
         },
         {
           "id": "res-i6",
@@ -290,7 +370,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Utilisée notamment sur des liaisons RNIS via le protocole BACP/BAP, cette fonction ajuste dynamiquement la capacité en fonction de la charge.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "En quoi consiste le mécanisme « Bandwidth-on-Demand » décrit dans le glossaire ?",
+            "Comment fonctionne la gestion dynamique de bande passante appelée Bandwidth-on-Demand ?"
+          ]
         },
         {
           "id": "res-i7",
@@ -303,7 +387,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le BAS concentre et termine les liens d'accès haut débit des clients (xDSL, etc.) vers le cœur de réseau IP de l'opérateur.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle fonction assure un BAS (Broadband Access Server) dans le réseau d'un opérateur ?",
+            "À quoi sert un serveur BAS (Broadband Access Server) chez un fournisseur d'accès ?"
+          ]
         },
         {
           "id": "res-i8",
@@ -316,7 +404,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Les profils AAL1 à AAL5 adaptent les cellules ATM de taille fixe aux contraintes de délai et de débit propres à la voix, la vidéo ou les données.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Dans les réseaux ATM, à quoi correspond la couche AAL (ATM Adaptation Layer) ?",
+            "Quel est le rôle du sigle AAL (ATM Adaptation Layer) dans l'architecture ATM ?"
+          ]
         },
         {
           "id": "res-i9",
@@ -329,7 +421,11 @@
           ],
           "answerIndex": 0,
           "explanation": "ActiveX permettait d'exécuter des contrôles compilés dans Internet Explorer ; ses privilèges étendus en ont fait un vecteur d'attaques majeur, aujourd'hui abandonné sur le Web moderne.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "À quoi faisait référence la technologie ActiveX dans l'écosystème Windows historique ?",
+            "Comment décrit-on les composants ActiveX utilisés autrefois sous Windows ?"
+          ]
         },
         {
           "id": "res-i10",
@@ -342,7 +438,11 @@
           ],
           "answerIndex": 0,
           "explanation": "LMI assure la supervision de la liaison locale entre l'équipement client et le commutateur WAN de l'opérateur.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle fonction remplit le protocole LMI (Local Management Interface) sur une liaison Frame Relay ou ATM ?",
+            "À quoi sert le protocole LMI entre un équipement client et un commutateur WAN ?"
+          ]
         },
         {
           "id": "res-i11",
@@ -359,7 +459,11 @@
             1,
             2
           ],
-          "explanation": "Switch = couche 2 (MAC/trames), Routeur = couche 3 (IP/paquets), RJ45 = connecteur cuivre à 8 contacts."
+          "explanation": "Switch = couche 2 (MAC/trames), Routeur = couche 3 (IP/paquets), RJ45 = connecteur cuivre à 8 contacts.",
+          "promptVariants": [
+            "Parmi les propositions suivantes sur le Switch, le routeur et le câblage Ethernet, lesquelles sont exactes ? (Plusieurs réponses)",
+            "Cochez les affirmations exactes concernant les commutateurs, les routeurs et le connecteur RJ45. (Plusieurs réponses)"
+          ]
         },
         {
           "id": "res-i12",
@@ -376,7 +480,11 @@
             1,
             2
           ],
-          "explanation": "RNIS numérise la ligne en canaux (ex. canaux B), et Bandwidth-on-Demand (BACP/BAP) adapte le nombre de canaux actifs à la charge."
+          "explanation": "RNIS numérise la ligne en canaux (ex. canaux B), et Bandwidth-on-Demand (BACP/BAP) adapte le nombre de canaux actifs à la charge.",
+          "promptVariants": [
+            "Quelles fonctions caractérisent le RNIS et le mécanisme Bandwidth-on-Demand ? (Plusieurs réponses)",
+            "Parmi ces propositions, lesquelles décrivent le fonctionnement du RNIS et de la bande passante à la demande ? (Plusieurs réponses)"
+          ]
         },
         {
           "id": "res-i13",
@@ -387,7 +495,11 @@
             "Faux"
           ],
           "answerIndex": 1,
-          "explanation": "Faux. L'adresse de boucle (loopback) reste strictement interne à la pile réseau de la machine locale."
+          "explanation": "Faux. L'adresse de boucle (loopback) reste strictement interne à la pile réseau de la machine locale.",
+          "promptVariants": [
+            "Vrai ou Faux : Les paquets envoyés vers l'adresse IPv4 de loopback « 127.0.0.1 » transitent par Internet jusqu'au fournisseur d'accès.",
+            "Vrai ou Faux : L'adresse de bouclage « 127.0.0.1 » fait voyager le trafic réseau sur Internet via le FAI."
+          ]
         },
         {
           "id": "res-i14",
@@ -398,7 +510,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. Le filtre sépare les fréquences vocales (basses) des fréquences de données xDSL."
+          "explanation": "Vrai. Le filtre sépare les fréquences vocales (basses) des fréquences de données xDSL.",
+          "promptVariants": [
+            "Vrai ou Faux : Sur une paire de cuivre partagée, un filtre DSL isole les hautes fréquences xDSL pour ne pas perturber la téléphonie vocale.",
+            "Vrai ou Faux : Le rôle d'un filtre DSL est d'éviter que les signaux haute fréquence ADSL n'interfèrent avec les appels vocaux analogiques."
+          ]
         },
         {
           "id": "res-i15",
@@ -411,15 +527,138 @@
             "Un navigateur web multi-onglets"
           ],
           "answerIndex": 0,
-          "explanation": "La conversation à trois met en relation trois correspondants simultanément sur un appel téléphonique."
+          "explanation": "La conversation à trois met en relation trois correspondants simultanément sur un appel téléphonique.",
+          "promptVariants": [
+            "Que permet le service téléphonique nommé « Conversation à trois » dans le glossaire ?",
+            "Comment définit-on la fonctionnalité « Conversation à trois » en téléphonie ?"
+          ]
+        },
+        {
+          "id": "res-i16",
+          "type": "single",
+          "prompt": "Selon le glossaire réseaux, quel est le rôle du protocole ARP (Address Resolution Protocol) ?",
+          "promptVariants": [
+            "À quoi sert le protocole ARP dans un réseau IP local ?",
+            "Comment le protocole ARP (Address Resolution Protocol) fonctionne-t-il entre adresse IP et adresse physique ?"
+          ],
+          "options": [
+            "Associer dynamiquement une adresse physique (MAC) à une adresse IP sur le réseau local",
+            "Attribuer automatiquement un nom de domaine public à un serveur web",
+            "Chiffrer les courriels échangés entre deux serveurs SMTP",
+            "Compresser les fichiers vidéo avant leur diffusion"
+          ],
+          "answerIndex": 0,
+          "explanation": "ARP résout une adresse IP connue en son adresse matérielle (MAC) correspondante sur le segment local grâce à une diffusion (broadcast)."
+        },
+        {
+          "id": "res-i17",
+          "type": "single",
+          "prompt": "Quelle fonction assure un serveur DNS (Domain Name Server) selon le glossaire ?",
+          "promptVariants": [
+            "À quoi sert le service DNS dans les communications Internet ?",
+            "Quel traitement réalise un serveur DNS lorsqu'un client émet une requête sur le port UDP 53 ?"
+          ],
+          "options": [
+            "Convertir les noms de domaine (ex. www.netopia.fr) en adresses IP (et inversement)",
+            "Filtrer les virus dans les pièces jointes PDF",
+            "Fournir le courant électrique sur les câbles Ethernet",
+            "Gérer la mise en attente des appels téléphoniques analogiques"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le DNS assure la traduction entre noms lisibles par l'humain et adresses IP ; les requêtes standard utilisent notamment le port UDP 53."
+        },
+        {
+          "id": "res-i18",
+          "type": "single",
+          "prompt": "Que permet le protocole DHCP (Dynamic Host Configuration Protocol) décrit dans le glossaire ?",
+          "promptVariants": [
+            "Quel est l'objectif principal du protocole DHCP sur un réseau IP ?",
+            "Quels paramètres un serveur DHCP fournit-il dynamiquement à un poste client ?"
+          ],
+          "options": [
+            "Allouer dynamiquement à un client son adresse IP, son masque de sous-réseau, sa passerelle par défaut et ses serveurs DNS",
+            "Mesurer la température interne des commutateurs réseau",
+            "Remplacer le connecteur RJ45 par une liaison infrarouge",
+            "Convertir une image bitmap en document HTML"
+          ],
+          "answerIndex": 0,
+          "explanation": "Évolution de BOOTP, DHCP automatise la configuration IP complète des postes clients lors de leur connexion au réseau."
+        },
+        {
+          "id": "res-i19",
+          "type": "single",
+          "prompt": "Dans le glossaire réseaux, comment fonctionne un Hub (concentrateur) de base dans un réseau en étoile ?",
+          "promptVariants": [
+            "Quel est le comportement d'un concentrateur (Hub) lorsqu'il reçoit un signal sur un port ?",
+            "Comment un Hub interconnecte-t-il les différentes branches d'un réseau Ethernet en étoile ?"
+          ],
+          "options": [
+            "Il propage (répète) les signaux reçus sur une branche vers toutes les autres branches de l'étoile",
+            "Il chiffre chaque trame Ethernet avec une clé AES 256 bits",
+            "Il attribue des noms de domaine à chaque poste connecté",
+            "Il route les paquets entre plusieurs Systèmes Autonomes sur Internet"
+          ],
+          "answerIndex": 0,
+          "explanation": "Contrairement au commutateur (Switch) qui cible le port de destination via l'adresse MAC, le Hub répète simplement le signal électrique sur tous les autres ports."
+        },
+        {
+          "id": "res-i20",
+          "type": "multiple",
+          "prompt": "Parmi ces affirmations sur les protocoles TCP et UDP, lesquelles sont exactes ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles caractéristiques distinguent ou décrivent TCP et UDP selon le glossaire ? (Plusieurs réponses)",
+            "Sélectionnez les assertions vraies concernant les protocoles de transport TCP et UDP. (Plusieurs réponses)"
+          ],
+          "options": [
+            "TCP intègre un mécanisme de gestion et de retransmission des paquets en cas d'erreur",
+            "UDP assure un transport non sécurisé de datagrammes où la gestion d'erreurs revient à la couche applicative",
+            "TCP et UDP appartiennent à la suite de protocoles TCP/IP utilisée sur Internet",
+            "UDP garantit systématiquement la retransmission automatique de tout paquet perdu"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "TCP (RFC 793) est fiable avec retransmission en cas d'erreur ; UDP est léger et sans garantie de livraison, laissant le contrôle à l'application."
+        },
+        {
+          "id": "res-i21",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Une liaison en mode Full Duplex permet la transmission simultanée des données dans les deux sens.",
+          "promptVariants": [
+            "Vrai ou Faux : Le mode Full Duplex autorise l'envoi et la réception de données en même temps sur un même lien.",
+            "Vrai ou Faux : En Full Duplex, les communications bidirectionnelles s'effectuent simultanément."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le Full Duplex permet d'émettre et de recevoir simultanément, contrairement au Half Duplex où chaque sens alterne."
+        },
+        {
+          "id": "res-i22",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le protocole ICMP (RFC 792) sert uniquement à chiffrer les mots de passe d'administration des routeurs.",
+          "promptVariants": [
+            "Vrai ou Faux : La seule fonction d'ICMP est le chiffrement des identifiants d'accès aux équipements réseau.",
+            "Vrai ou Faux : ICMP est exclusivement dédié au chiffrement des mots de passe administrateurs."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. ICMP (Internet Control Message Protocol) sert à signaler les erreurs réseau (ex. destination inaccessible) et à tester la connectivité (ICMP Echo / PING)."
         }
       ],
-      "drawCount": 10
+      "drawCount": 15
     },
     "avance": {
       "label": "Avancé",
       "passThreshold": 80,
-      "durationHint": "15 min",
+      "durationHint": "30 min",
       "questions": [
         {
           "id": "res-a1",
@@ -432,7 +671,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Dans un tunnel L2TP, le LAC initie ou concentre le tunnel côté accès, tandis que le LNS termine le tunnel et gère la session PPP de l'utilisateur.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Dans un VPN basé sur L2TP, quelle responsabilité incombe au LNS (L2TP Network Server) ?",
+            "Quel rôle joue l'équipement LNS dans l'architecture d'un tunnel L2TP ?"
+          ]
         },
         {
           "id": "res-a2",
@@ -445,7 +688,11 @@
           ],
           "answerIndex": 0,
           "explanation": "L2TP encapsule les trames PPP dans un tunnel UDP, mais c'est IPsec qui protège le trafic contre l'écoute et l'altération.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Pour quelle raison déploie-t-on quasi systématiquement L2TP conjointement avec IPsec (L2TP/IPsec) ?",
+            "Pourquoi associe-t-on IPsec au protocole L2TP dans les déploiements VPN en production ?"
+          ]
         },
         {
           "id": "res-a3",
@@ -458,7 +705,11 @@
           ],
           "answerIndex": 0,
           "explanation": "La segmentation par VLAN limite la propagation latérale au sein du LAN ; placer un pare-feu au point de routage inter-VLAN applique la politique de sécurité entre zones.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel intérêt présente l'association de VLAN sur commutateurs avec un pare-feu dans un réseau d'entreprise ?",
+            "Pourquoi combine-t-on la segmentation par VLAN et le filtrage par pare-feu en entreprise ?"
+          ]
         },
         {
           "id": "res-a4",
@@ -471,7 +722,11 @@
           ],
           "answerIndex": 0,
           "explanation": "La commutation de circuits garantit un débit fixe mais sous-utilise la ligne lors des silences ; la commutation de paquets optimise le partage statistique des liens IP.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle opposition fondamentale existe entre la commutation de circuits (RTC/RNIS) et la commutation de paquets (IP) ?",
+            "En quoi le principe de la commutation de circuits diffère-t-il de la commutation de paquets ?"
+          ]
         },
         {
           "id": "res-a5",
@@ -484,7 +739,11 @@
           ],
           "answerIndex": 0,
           "explanation": "La voix et la vidéo temps réel exigent une latence stable et prévisible (AAL1), contrairement aux transferts de paquets informatiques (AAL5).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Pour quelle raison technique privilégie-t-on AAL1 plutôt qu'AAL5 pour transporter la voix temps réel sur ATM ?",
+            "Pourquoi le profil AAL1 est-il adapté aux flux vocaux temps réel sur ATM contrairement à AAL5 ?"
+          ]
         },
         {
           "id": "res-a6",
@@ -497,7 +756,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Tester le loopback (127.0.0.1) permet d'isoler la couche applicative locale d'un problème de pare-feu, de configuration d'écoute (bind IP) ou de réseau externe.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Que permet de conclure un test où un service web répond sur « 127.0.0.1 » mais reste inaccessible depuis l'extérieur ?",
+            "Si un service local répond via le loopback « 127.0.0.1 » mais pas depuis le réseau externe, quel diagnostic s'impose ?"
+          ]
         },
         {
           "id": "res-a7",
@@ -510,7 +773,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Les technologies obsolètes cumulent des failles publiques connues et l'absence de mécanismes modernes d'isolation ou de chiffrement.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "En sécurité réseau, pourquoi le maintien de composants obsolètes (ActiveX, protocoles en clair) représente-t-il un risque majeur ?",
+            "Pourquoi l'utilisation de technologies anciennes non maintenues expose-t-elle gravement un système d'information ?"
+          ]
         },
         {
           "id": "res-a8",
@@ -523,7 +790,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Les paires torsadées (UTP/STP) annulent mutuellement les perturbations électromagnétiques, autorisant des débits Gigabit stables jusqu'à 100 mètres.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Pourquoi les câbles Ethernet RJ45 utilisent-ils 4 paires torsadées plutôt que des conducteurs parallèles ?",
+            "Quel bénéfice technique apporte la torsion des paires dans un câble réseau terminé en RJ45 ?"
+          ]
         },
         {
           "id": "res-a9",
@@ -536,7 +807,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Les standards FIPS (ex. AES via FIPS 197, validation de modules via FIPS 140) évitent le recours à des algorithmes faibles ou propriétaires non éprouvés.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel but poursuit une organisation qui vérifie sa conformité cryptographique selon les standards FIPS du NIST ?",
+            "Pourquoi s'appuyer sur les normes FIPS du NIST lors d'un audit de sécurité cryptographique ?"
+          ]
         },
         {
           "id": "res-a10",
@@ -549,7 +824,11 @@
           ],
           "answerIndex": 0,
           "explanation": "De bout en bout, la connectivité combine l'accès local (RJ45/LAN), le filtrage de périmètre (pare-feu) et l'agrégation haut débit côté opérateur (BAS).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel est le cheminement logique entre un poste client RJ45, un pare-feu d'entreprise et un BAS opérateur ?",
+            "Comment interagissent l'interface RJ45 d'un poste, le pare-feu local et le BAS de l'opérateur dans un accès haut débit ?"
+          ]
         },
         {
           "id": "res-a11",
@@ -566,7 +845,11 @@
             1,
             2
           ],
-          "explanation": "L2TP/L2F gèrent le tunneling de couche 2 et le LNS termine la session ; le chiffrement fort nécessite l'ajout d'IPsec."
+          "explanation": "L2TP/L2F gèrent le tunneling de couche 2 et le LNS termine la session ; le chiffrement fort nécessite l'ajout d'IPsec.",
+          "promptVariants": [
+            "Cochez les assertions exactes concernant les protocoles de tunneling L2F, L2TP et le composant LNS. (Plusieurs réponses)",
+            "Parmi ces affirmations sur L2TP, L2F et le LNS, lesquelles sont correctes ? (Plusieurs réponses)"
+          ]
         },
         {
           "id": "res-a12",
@@ -583,7 +866,11 @@
             1,
             2
           ],
-          "explanation": "Pare-feu de périmètre, segmentation VLAN et contrôle des interfaces d'écoute réduisent la surface d'exposition réseau."
+          "explanation": "Pare-feu de périmètre, segmentation VLAN et contrôle des interfaces d'écoute réduisent la surface d'exposition réseau.",
+          "promptVariants": [
+            "Quelles pratiques relèvent d'une bonne segmentation réseau et d'un contrôle rigoureux du périmètre ? (Plusieurs réponses)",
+            "Sélectionnez les mesures de sécurité réseau fondées sur l'isolation des zones et le filtrage. (Plusieurs réponses)"
+          ]
         },
         {
           "id": "res-a13",
@@ -594,7 +881,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. AAL5 simplifie l'en-tête et le contrôle pour transporter efficacement les trames de données IP/Frame sur ATM."
+          "explanation": "Vrai. AAL5 simplifie l'en-tête et le contrôle pour transporter efficacement les trames de données IP/Frame sur ATM.",
+          "promptVariants": [
+            "Vrai ou Faux : Au sein des couches d'adaptation ATM (AAL), AAL5 constitue une version simplifiée d'AAL3/4 pour les données à débit variable.",
+            "Vrai ou Faux : Le profil AAL5 simplifie AAL3/4 afin de transporter des flux de données à débit variable sur ATM."
+          ]
         },
         {
           "id": "res-a14",
@@ -605,7 +896,11 @@
             "Faux"
           ],
           "answerIndex": 1,
-          "explanation": "Faux. LMI (Local Management Interface) gère la signalisation et l'état de la liaison locale entre routeur/FRAD et commutateur WAN."
+          "explanation": "Faux. LMI (Local Management Interface) gère la signalisation et l'état de la liaison locale entre routeur/FRAD et commutateur WAN.",
+          "promptVariants": [
+            "Vrai ou Faux : Sur une liaison Frame Relay ou ATM, la fonction unique du protocole LMI est de chiffrer les mots de passe web.",
+            "Vrai ou Faux : Le protocole LMI sert exclusivement au chiffrement des identifiants des utilisateurs sur le Web."
+          ]
         },
         {
           "id": "res-a15",
@@ -618,10 +913,377 @@
             "Pearson VUE"
           ],
           "answerIndex": 0,
-          "explanation": "Les FIPS (Federal Information Processing Standards) sont publiés par une division du NIST américain."
+          "explanation": "Les FIPS (Federal Information Processing Standards) sont publiés par une division du NIST américain.",
+          "promptVariants": [
+            "Quel institut est à l'origine de la publication des standards FIPS mentionnés dans le glossaire ?",
+            "Par quel organisme américain les normes FIPS citées dans le glossaire réseaux sont-elles publiées ?"
+          ]
+        },
+        {
+          "id": "res-a16",
+          "type": "single",
+          "prompt": "Selon le glossaire (RFC 1631), quelle différence distingue le NAT simple du NAPT (ou PAT) ?",
+          "promptVariants": [
+            "En quoi le mécanisme NAPT / PAT se différencie-t-il du NAT classique ?",
+            "Comment le glossaire distingue-t-il la traduction NAT de la traduction NAPT / PAT ?"
+          ],
+          "options": [
+            "Le NAT ne modifie que les adresses IP source/destination dans l'en-tête, tandis que le NAPT/PAT traduit aussi les numéros de ports TCP/UDP",
+            "Le NAT fonctionne uniquement sur fibre optique et le PAT uniquement sur Bluetooth",
+            "Le NAPT supprime totalement l'adresse IP du paquet avant routage",
+            "Le NAT chiffre les données applicatives alors que le PAT les compresse"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le NAT traduit uniquement les adresses IP ; le NAPT (Network Address and Port Translation) ou PAT traduit également les ports, permettant à plusieurs hôtes privés de partager une même IP publique."
+        },
+        {
+          "id": "res-a17",
+          "type": "single",
+          "prompt": "Dans la suite IPsec, quelle différence majeure sépare les protocoles AH (Authentication Header) et ESP (Encapsulating Security Payload) ?",
+          "promptVariants": [
+            "Comment distingue-t-on le rôle d'AH de celui d'ESP au sein d'IPsec ?",
+            "Quelle capacité offre ESP par rapport à AH dans une architecture IPsec ?"
+          ],
+          "options": [
+            "AH authentifie la source et garantit l'intégrité sans chiffrer les données, tandis qu'ESP assure en plus la confidentialité par chiffrement",
+            "AH chiffre les données et ESP sert uniquement à attribuer les adresses MAC",
+            "AH est réservé aux réseaux Wi-Fi et ESP aux imprimantes USB",
+            "AH et ESP remplacent tous deux le protocole DNS"
+          ],
+          "answerIndex": 0,
+          "explanation": "Selon les RFC 2402/2406, AH protège l'intégrité et l'authenticité sans chiffrement, alors qu'ESP chiffre la charge utile pour garantir la confidentialité."
+        },
+        {
+          "id": "res-a18",
+          "type": "single",
+          "prompt": "Quel est le rôle du protocole IKE (Internet Key Exchange) dans un déploiement IPsec ?",
+          "promptVariants": [
+            "Pourquoi utilise-t-on IKE avec IPsec plutôt que des clés manuelles fixes ?",
+            "Quelle fonction remplit IKE (combinant ISAKMP, Oakley et SKEME) pour IPsec ?"
+          ],
+          "options": [
+            "Négocier et renouveler dynamiquement les clés de chiffrement à intervalles réguliers afin de renforcer la confidentialité",
+            "Remplacer le commutateur de couche 2 par un concentrateur Hub",
+            "Convertir les adresses IPv6 en noms de domaine",
+            "Mesurer le débit maximal d'un câble RJ11"
+          ],
+          "answerIndex": 0,
+          "explanation": "IKE automatise l'échange et la rotation périodique des clés cryptographiques IPsec, offrant une sécurité bien supérieure aux clés statiques manuelles."
+        },
+        {
+          "id": "res-a19",
+          "type": "single",
+          "prompt": "À quoi sert le protocole GRE (Generic Routing Encapsulation, RFC 1701/2784) ?",
+          "promptVariants": [
+            "Quel est le principe de fonctionnement du protocole d'encapsulation GRE ?",
+            "Dans quel but déploie-t-on un tunnel GRE entre deux routeurs ?"
+          ],
+          "options": [
+            "Encapsuler un protocole quelconque dans un autre protocole réseau (par exemple transporter des paquets PPP ou IP dans IP)",
+            "Séparer les fréquences vocales et ADSL sur une paire de cuivre",
+            "Compresser les images bitmap en JPEG",
+            "Attribuer des adresses MAC aléatoires aux cartes réseau"
+          ],
+          "answerIndex": 0,
+          "explanation": "GRE crée un tunnel virtuel point à point capable d'encapsuler divers protocoles de couche réseau ou liaison au-dessus d'un réseau IP."
+        },
+        {
+          "id": "res-a20",
+          "type": "single",
+          "prompt": "Comment le mécanisme MPLS (MultiProtocol Label Switching) achemine-t-il les paquets dans un cœur de réseau ?",
+          "promptVariants": [
+            "Sur quel principe repose la commutation de paquets dans une architecture MPLS ?",
+            "En quoi MPLS se distingue-t-il d'un routage IP classique à chaque saut ?"
+          ],
+          "options": [
+            "Il commute les paquets à l'aide d'un label court (information de niveau 2) attribué à l'entrée du réseau plutôt que d'analyser l'en-tête IP complet à chaque nœud",
+            "Il envoie chaque paquet en broadcast sur tous les ports du réseau mondial",
+            "Il impose une liaison RNIS analogique entre chaque routeur",
+            "Il chiffre obligatoirement chaque trame avec MD5"
+          ],
+          "answerIndex": 0,
+          "explanation": "MPLS associe un label aux paquets à l'entrée du réseau ; les équipements intermédiaires commutent rapidement selon ce label sans ré-analyser l'en-tête IP de couche 3."
+        },
+        {
+          "id": "res-a21",
+          "type": "single",
+          "prompt": "Quel rôle joue un DSLAM (Digital Subscriber Line Access Multiplexer) dans l'architecture d'un opérateur xDSL ?",
+          "promptVariants": [
+            "Comment s'intègre un DSLAM entre les lignes d'abonnés cuivre et le cœur de réseau opérateur ?",
+            "Quelle opération effectue le DSLAM sur les connexions xDSL des utilisateurs ?"
+          ],
+          "options": [
+            "Concentrer les modems attachés aux paires de cuivre des abonnés et consolider le trafic vers des liens ATM/IP haut débit reliés au BAS",
+            "Gérer les feuilles de style CSS des sites web hébergés",
+            "Remplacer le navigateur web sur le poste de l'abonné",
+            "Fournir les certificats FIPS aux postes Windows"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le DSLAM agrège de nombreuses lignes d'abonnés xDSL sur des liaisons haut débit vers les commutateurs ATM et le BAS de l'opérateur."
+        },
+        {
+          "id": "res-a22",
+          "type": "single",
+          "prompt": "Quelle distinction fait le glossaire entre la MTU (Maximum Transmit Unit) et la MRU (Maximum Receive Unit) ?",
+          "promptVariants": [
+            "Comment différencier les paramètres MTU et MRU sur une interface réseau ?",
+            "Que représentent respectivement la MTU et la MRU lors de la transmission de trames ?"
+          ],
+          "options": [
+            "La MTU correspond à la taille maximale d'une trame transmissible sur le lien, tandis que la MRU est la taille maximale de trame pouvant être traitée en réception par l'interface",
+            "La MTU mesure le débit en Mbps et la MRU mesure la latence en millisecondes",
+            "La MTU concerne uniquement le Wi-Fi et la MRU uniquement les imprimantes",
+            "La MTU et la MRU désignent deux modèles de câbles coaxiaux"
+          ],
+          "answerIndex": 0,
+          "explanation": "La MTU borne la taille des unités émises sur le lien (au-delà, une fragmentation est nécessaire), tandis que la MRU fixe la limite acceptable en réception."
+        },
+        {
+          "id": "res-a23",
+          "type": "single",
+          "prompt": "Quelles caractéristiques définissent le protocole de routage dynamique OSPF (Open Shortest Path First, RFC 1583) ?",
+          "promptVariants": [
+            "Comment OSPF organise-t-il le routage et les mises à jour de topologie dans un réseau IP ?",
+            "Quels mécanismes distinguent OSPF selon le glossaire réseaux ?"
+          ],
+          "options": [
+            "Il hiérarchise le réseau en aires (backbone, secondaires, terminales), ne diffuse que les entrées modifiées, intègre une authentification et tient compte du débit",
+            "Il diffuse l'intégralité de la table de routage en clair toutes les secondes sans notion d'aire",
+            "Il fonctionne uniquement sur des liaisons Bluetooth courte portée",
+            "Il remplace le protocole HTTP pour l'affichage des pages web"
+          ],
+          "answerIndex": 0,
+          "explanation": "OSPF est un protocole à état de liens structuré en aires hiérarchiques, qui optimise les échanges en ne transmettant que les changements et calcule le meilleur chemin selon le débit."
+        },
+        {
+          "id": "res-a24",
+          "type": "single",
+          "prompt": "Dans quel contexte réseau utilise-t-on le protocole BGP (Border Gateway Protocol) ?",
+          "promptVariants": [
+            "À quel type d'architecture et d'organisation est adapté le protocole de routage BGP ?",
+            "Comment le protocole BGP structure-t-il les échanges de routes sur Internet ?"
+          ],
+          "options": [
+            "Pour le routage sur des réseaux complexes à topologie maillée entre routeurs regroupés au sein de Systèmes Autonomes (AS)",
+            "Pour connecter une souris sans fil à un ordinateur portable",
+            "Pour séparer les fréquences vocales sur une prise RJ11",
+            "Pour compresser des archives ZIP en local"
+          ],
+          "answerIndex": 0,
+          "explanation": "BGP (version 4) est le protocole de routage inter-domaines qui échange les chemins possibles entre Systèmes Autonomes (AS) administrés indépendamment."
+        },
+        {
+          "id": "res-a25",
+          "type": "single",
+          "prompt": "Pourquoi préfère-t-on CHAP ou MS-CHAP à PAP pour authentifier une connexion PPP ?",
+          "promptVariants": [
+            "Quel défaut de sécurité du protocole PAP est corrigé par CHAP et MS-CHAP ?",
+            "En quoi l'authentification CHAP / MS-CHAP est-elle plus sûre que PAP sur PPP ?"
+          ],
+          "options": [
+            "PAP envoie le nom d'utilisateur et le mot de passe en clair sur la liaison, alors que CHAP utilise un défi (challenge) pour chiffrer/hacher la réponse",
+            "PAP ne fonctionne que sur des ordinateurs éteints",
+            "CHAP supprime le besoin de tout identifiant utilisateur",
+            "PAP consomme trop de mémoire vidéo sur la carte graphique"
+          ],
+          "answerIndex": 0,
+          "explanation": "PAP transmet les identifiants en clair, vulnérables à l'écoute ; CHAP (et son extension MS-CHAP) s'appuie sur un mécanisme de challenge-réponse sans exposer le secret en clair."
+        },
+        {
+          "id": "res-a26",
+          "type": "single",
+          "prompt": "Quel rôle joue HMAC (Keyed-Hash Message Authentication Code) lorsqu'il est combiné à un algorithme comme MD5 ou SHA-1 ?",
+          "promptVariants": [
+            "À quoi sert une fonction HMAC basée sur une clé secrète et un condensé (MD5/SHA-1) ?",
+            "Quelle garantie apporte HMAC par rapport à un simple hachage sans clé ?"
+          ],
+          "options": [
+            "Produire une signature cryptographique à l'aide d'une clé secrète afin de garantir l'intégrité et l'authenticité des données",
+            "Accélérer la vitesse d'impression des documents PDF",
+            "Attribuer automatiquement des adresses IP aux postes clients",
+            "Remplacer le câblage en fibre optique par du cuivre"
+          ],
+          "answerIndex": 0,
+          "explanation": "Alors qu'un hachage simple (ex. MD5 sur 128 bits) ne prouve pas l'origine, HMAC intègre une clé secrète partagée pour authentifier le message et vérifier qu'il n'a pas été altéré."
+        },
+        {
+          "id": "res-a27",
+          "type": "single",
+          "prompt": "À quoi sert le protocole IGMP (Internet Group Management Protocol) entre une station et un routeur ?",
+          "promptVariants": [
+            "Quel est le rôle d'IGMP dans la diffusion Multicast sur un réseau IP ?",
+            "Comment une machine informe-t-elle son routeur local qu'elle veut rejoindre un flux multicast ?"
+          ],
+          "options": [
+            "Permettre à une station d'avertir son routeur local qu'elle souhaite recevoir les transmissions adressées à un groupe multicast donné",
+            "Chiffrer les sessions SSH des administrateurs système",
+            "Convertir les signaux analogiques en cellules ATM AAL1",
+            "Bloquer l'accès Internet en dehors des heures de bureau"
+          ],
+          "answerIndex": 0,
+          "explanation": "IGMP gère l'abonnement des hôtes aux groupes multicast auprès des routeurs voisins afin de n'acheminer les flux multicast que vers les segments intéressés."
+        },
+        {
+          "id": "res-a28",
+          "type": "single",
+          "prompt": "Dans le glossaire télécoms, que désigne la « gigue » (Jitter) et pourquoi est-elle critique pour la QoS ?",
+          "promptVariants": [
+            "À quoi correspond le phénomène de « gigue » (Jitter) sur un réseau de télécommunications ?",
+            "Pourquoi surveille-t-on particulièrement la gigue (Jitter) pour les flux voix et vidéo ?"
+          ],
+          "options": [
+            "La variation du délai de transmission entre deux points, qui dégrade fortement la qualité des communications temps réel (voix, vidéo)",
+            "La perte totale de l'alimentation électrique d'un datagramme",
+            "Le nombre maximal de caractères d'une adresse e-mail",
+            "La capacité de stockage d'un disque Blu-ray"
+          ],
+          "answerIndex": 0,
+          "explanation": "Une gigue élevée provoque des coupures ou des distorsions audio/vidéo ; les mécanismes de QoS visent à limiter le taux de perte, le délai et sa variation (gigue)."
+        },
+        {
+          "id": "res-a29",
+          "type": "single",
+          "prompt": "Quel service rend le protocole NTP (Network Time Protocol, RFC 1305) dans une infrastructure réseau ?",
+          "promptVariants": [
+            "À quoi sert le protocole NTP sur des serveurs et équipements IP ?",
+            "Quelle fonction assure NTP (RFC 1305) selon le glossaire réseaux ?"
+          ],
+          "options": [
+            "Synchroniser l'horloge d'un système client avec une horloge de référence sur un serveur via IP",
+            "Traduire les adresses IP privées en adresses publiques",
+            "Encapsuler des trames Ethernet dans des cellules ATM",
+            "Gérer la mise en attente d'un double appel téléphonique"
+          ],
+          "answerIndex": 0,
+          "explanation": "NTP maintient la cohérence horaire entre équipements (indispensable pour les journaux d'audit, certificats et protocoles d'authentification)."
+        },
+        {
+          "id": "res-a30",
+          "type": "single",
+          "prompt": "Selon le glossaire, quelle est la composition d'un accès de base RNIS appelé BRI (Basic Rate Interface) ?",
+          "promptVariants": [
+            "Quels canaux constituent une interface RNIS de type BRI (Accès de Base) ?",
+            "Quel débit utile offrent les canaux d'un accès BRI en RNIS sur une paire de cuivre ?"
+          ],
+          "options": [
+            "2 canaux B à 64 Kbps et 1 canal D à 16 Kbps (soit 144 Kbps utiles sur un débit brut de 192 Kbps)",
+            "4 paires de fibre optique à 10 Gbps chacune",
+            "Un seul canal analogique limité à 9,6 Kbps",
+            "8 canaux Wi-Fi sur la bande des 5 GHz"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'accès de base BRI (2B+D) transporte deux canaux B (voix/données à 64 Kbps chacun) et un canal D de signalisation à 16 Kbps."
+        },
+        {
+          "id": "res-a31",
+          "type": "multiple",
+          "prompt": "Quelles affirmations concernant les protocoles de routage RIP, OSPF et BGP sont exactes ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Parmi ces propositions sur les protocoles de routage dynamique, lesquelles sont vraies ? (Plusieurs réponses)",
+            "Cochez les caractéristiques exactes associées à RIP, OSPF et BGP. (Plusieurs réponses)"
+          ],
+          "options": [
+            "RIP (RFC 1723) permet aux routeurs d'échanger leurs tables de routage pour s'avertir des routes connues",
+            "OSPF découpe le réseau en aires (backbone, secondaires, terminales) et prend en compte le débit",
+            "BGP regroupe les routeurs au sein de Systèmes Autonomes (AS) pour des topologies maillées",
+            "RIP, OSPF et BGP servent uniquement à compresser des fichiers sur disque dur"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "RIP, OSPF et BGP sont trois protocoles de routage dynamique répondant à des échelles et critères distincts (distance/sauts, état de liens/aires, inter-AS)."
+        },
+        {
+          "id": "res-a32",
+          "type": "multiple",
+          "prompt": "Dans une architecture IPsec complète, quels rôles jouent AH, ESP, IKE et HMAC ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Sélectionnez les assertions correctes sur les composants de sécurité d'IPsec. (Plusieurs réponses)",
+            "Quelles fonctions assurent respectivement ESP, AH, IKE et HMAC dans IPsec ? (Plusieurs réponses)"
+          ],
+          "options": [
+            "ESP assure la confidentialité des données par chiffrement",
+            "AH authentifie la source et garantit l'intégrité sans chiffrer la charge utile",
+            "IKE négocie et renouvelle dynamiquement les clés de chiffrement",
+            "HMAC permet d'envoyer les mots de passe en clair sur Internet"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "ESP chiffre, AH authentifie/protège l'intégrité sans chiffrement, IKE gère l'échange dynamique de clés et HMAC signe les données avec une clé secrète."
+        },
+        {
+          "id": "res-a33",
+          "type": "multiple",
+          "prompt": "Quelles assertions concernant la Qualité de Service (QoS) et les réseaux ATM sont exactes ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Parmi ces éléments relatifs à la QoS et à l'ATM, lesquels sont vrais ? (Plusieurs réponses)",
+            "Cochez les affirmations exactes sur la QoS, les profils ATM et la gigue. (Plusieurs réponses)"
+          ],
+          "options": [
+            "La QoS sur un circuit virtuel définit les taux de perte de cellules, le délai et la variation de délai (gigue)",
+            "Sur ATM, les profils de QoS incluent notamment CBR, VBR, GFR, UBR et ABR",
+            "La gigue correspond à la variation du délai de transmission entre deux points",
+            "La QoS consiste à débrancher le câble RJ45 toutes les 10 minutes"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "La QoS encadre perte, délai et gigue via des classes de service dédiées (CBR, VBR, GFR, UBR, ABR en ATM)."
+        },
+        {
+          "id": "res-a34",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le protocole BOOTP permettait à un client de demander son adresse IP à un serveur, et son évolution a donné naissance à DHCP.",
+          "promptVariants": [
+            "Vrai ou Faux : DHCP est issu de l'évolution du protocole BOOTP, qui servait déjà à obtenir une adresse IP depuis un serveur.",
+            "Vrai ou Faux : BOOTP est l'ancêtre de DHCP pour l'attribution d'adresse IP à un client par un serveur."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le glossaire précise que BOOTP (Bootstrap Protocol) permettait déjà de demander une IP à un serveur et que son évolution a défini DHCP."
+        },
+        {
+          "id": "res-a35",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Sur une connexion PPP, le protocole PAP chiffre systématiquement les mots de passe avec une clé secrète avant leur envoi.",
+          "promptVariants": [
+            "Vrai ou Faux : Le protocole PAP protège les mots de passe PPP par chiffrement fort avant transmission.",
+            "Vrai ou Faux : Avec PAP, l'identifiant et le mot de passe PPP sont chiffrés grâce à un challenge serveur."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. PAP (Password Authentication Protocol) transmet le nom d'utilisateur et le mot de passe en clair ; c'est CHAP qui utilise un mécanisme de challenge chiffré."
+        },
+        {
+          "id": "res-a36",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Une attaque par déni de service (DoS) vise à paralyser ou ralentir un service afin d'empêcher les utilisateurs autorisés de l'exploiter.",
+          "promptVariants": [
+            "Vrai ou Faux : L'objectif d'une attaque DoS (Denial of Service) est de rendre un service indisponible ou fortement ralenti pour ses utilisateurs légitimes.",
+            "Vrai ou Faux : Un déni de service (DoS) cherche à saturer ou bloquer un serveur (FTP, SMTP, web) au détriment des accès autorisés."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Une attaque DoS sature ou bloque un service (FTP, SMTP, web, etc.), pouvant aller jusqu'à l'arrêt complet du serveur."
         }
       ],
-      "drawCount": 10
+      "drawCount": 30
     }
   }
 }
