@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'naomie_exam_progress_v1';
 
 export const LEVEL_ORDER = ['debutant', 'intermediaire', 'avance'];
+export const RETRY_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 
 function createEmptyProgress() {
   return {
@@ -48,8 +49,35 @@ export function getLevelState(progress, topicId, levelKey) {
     passed: false,
     bestScore: null,
     attempts: 0,
-    lastAttemptAt: null
+    lastAttemptAt: null,
+    retryAvailableAt: null
   };
+}
+
+export function getRetryCooldown(progress, topicId, levelKey) {
+  const state = getLevelState(progress, topicId, levelKey);
+  if (state.passed || !state.retryAvailableAt) {
+    return { active: false, remainingMs: 0, availableAt: null };
+  }
+  const availableMs = new Date(state.retryAvailableAt).getTime();
+  if (!Number.isFinite(availableMs)) {
+    return { active: false, remainingMs: 0, availableAt: null };
+  }
+  const remainingMs = availableMs - Date.now();
+  if (remainingMs <= 0) {
+    return { active: false, remainingMs: 0, availableAt: null };
+  }
+  return { active: true, remainingMs, availableAt: new Date(availableMs) };
+}
+
+export function formatCooldownRemaining(remainingMs) {
+  const totalMinutes = Math.max(1, Math.ceil(remainingMs / 60000));
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours > 0) {
+    return minutes > 0 ? `${hours} h ${String(minutes).padStart(2, '0')} min` : `${hours} h`;
+  }
+  return `${minutes} min`;
 }
 
 export function isLevelUnlocked(progress, topicId, levelKey) {
@@ -92,11 +120,13 @@ export function recordAttempt(progress, topicId, levelKey, scorePercent, passThr
   const wasPassed = Boolean(prev.passed);
   const passedNow = scorePercent >= passThreshold;
 
+  const nowMs = Date.now();
   progress.results[topicId][levelKey] = {
     passed: wasPassed || passedNow,
     bestScore: prev.bestScore === null ? scorePercent : Math.max(prev.bestScore, scorePercent),
     attempts: (prev.attempts || 0) + 1,
-    lastAttemptAt: new Date().toISOString()
+    lastAttemptAt: new Date(nowMs).toISOString(),
+    retryAvailableAt: (wasPassed || passedNow) ? null : new Date(nowMs + RETRY_COOLDOWN_MS).toISOString()
   };
 
   saveProgress(progress);

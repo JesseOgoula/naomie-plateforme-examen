@@ -1,6 +1,8 @@
 import {
   LEVEL_ORDER,
   getLevelState,
+  getRetryCooldown,
+  formatCooldownRemaining,
   isLevelUnlocked,
   isTransversalUnlocked,
   getTransversalProgress,
@@ -83,8 +85,13 @@ export function renderDashboard(root, topics, progress, handlers) {
         pillClass = 'locked';
         pillText = 'Verrouillé';
         metaText = getLockHint(levelKey);
-      } else if (state.bestScore !== null) {
-        metaText = `Meilleur score : ${state.bestScore} % (requis : ${level.passThreshold} %) · ${drawCount} questions`;
+      } else {
+        const cooldown = getRetryCooldown(progress, topic.id, levelKey);
+        if (cooldown.active) {
+          metaText = `Meilleur score : ${state.bestScore} % (requis : ${level.passThreshold} %) · Nouvelle tentative dans ${formatCooldownRemaining(cooldown.remainingMs)}`;
+        } else if (state.bestScore !== null) {
+          metaText = `Meilleur score : ${state.bestScore} % (requis : ${level.passThreshold} %) · ${drawCount} questions`;
+        }
       }
 
       if (unlocked) {
@@ -155,11 +162,16 @@ export function renderDashboard(root, topics, progress, handlers) {
     transMeta = `40 questions transversales mélangées · Seuil 75 % · 1 h 00`;
     transBtn = `<button type="button" class="btn btn-outline btn-sm" data-action="start-transversal">Repasser</button>`;
   } else {
+    const transCooldown = getRetryCooldown(progress, 'transversal', 'transversal');
     transPillClass = 'available';
     transPillText = 'Disponible';
-    transMeta = transState.bestScore !== null
-      ? `Meilleur score : ${transState.bestScore} % (requis : 75 %) · 40 questions · 1 h 00`
-      : '40 questions aléatoires réparties sur toutes les thématiques · Seuil 75 % · 1 h 00';
+    if (transCooldown.active) {
+      transMeta = `Meilleur score : ${transState.bestScore} % (requis : 75 %) · Nouvelle tentative dans ${formatCooldownRemaining(transCooldown.remainingMs)}`;
+    } else {
+      transMeta = transState.bestScore !== null
+        ? `Meilleur score : ${transState.bestScore} % (requis : 75 %) · 40 questions · 1 h 00`
+        : '40 questions aléatoires réparties sur toutes les thématiques · Seuil 75 % · 1 h 00';
+    }
     transBtn = `<button type="button" class="btn btn-primary btn-sm" data-action="start-transversal">${transState.attempts > 0 ? 'Réessayer' : 'Commencer'}</button>`;
   }
 

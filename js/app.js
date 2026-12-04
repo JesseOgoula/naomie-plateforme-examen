@@ -2,6 +2,8 @@ import {
   loadProgress,
   resetProgress,
   setExamMode,
+  getRetryCooldown,
+  formatCooldownRemaining,
   isLevelUnlocked,
   isTransversalUnlocked,
   recordAttempt,
@@ -31,6 +33,11 @@ const modalTitle = document.getElementById('modal-title');
 const modalText = document.getElementById('modal-text');
 const modalCancel = document.getElementById('modal-cancel');
 const modalConfirm = document.getElementById('modal-confirm');
+
+const infoModal = document.getElementById('info-modal');
+const infoModalTitle = document.getElementById('info-modal-title');
+const infoModalText = document.getElementById('info-modal-text');
+const infoModalClose = document.getElementById('info-modal-close');
 
 const authModal = document.getElementById('auth-modal');
 const authForm = document.getElementById('auth-form');
@@ -109,6 +116,43 @@ function openConfirmModal(title, text, onConfirm) {
   modalCancel.addEventListener('click', cleanup);
 }
 
+function openInfoModal(title, text) {
+  infoModalTitle.textContent = title;
+  infoModalText.textContent = text;
+  infoModal.classList.remove('hidden');
+}
+
+function closeInfoModal() {
+  infoModal.classList.add('hidden');
+}
+
+infoModalClose.addEventListener('click', closeInfoModal);
+infoModal.addEventListener('click', (e) => {
+  if (e.target === infoModal) closeInfoModal();
+});
+
+function checkRetryCooldownOrNotify(topicId, levelKey) {
+  const cooldown = getRetryCooldown(progress, topicId, levelKey);
+  if (!cooldown.active) return true;
+
+  const remainingText = formatCooldownRemaining(cooldown.remainingMs);
+  const dateStr = cooldown.availableAt.toLocaleDateString('fr-FR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric'
+  });
+  const timeStr = cooldown.availableAt.toLocaleTimeString('fr-FR', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+
+  openInfoModal(
+    'Délai d’attente de 24 heures',
+    `Suite à votre dernière tentative non validée, vous devez attendre 24 heures avant de pouvoir repasser cette épreuve afin de prendre le temps de réviser. Temps restant : ${remainingText} (disponible le ${dateStr} à ${timeStr}).`
+  );
+  return false;
+}
+
 async function loadTopics() {
   const indexRes = await fetch('./data/topics/index.json');
   if (!indexRes.ok) throw new Error('Impossible de charger le registre des thématiques.');
@@ -185,6 +229,7 @@ function startExam(topicId, levelKey) {
   const topic = topics.find((t) => t.id === topicId);
   if (!topic || !topic.levels[levelKey]) return;
   if (!isLevelUnlocked(progress, topicId, levelKey)) return;
+  if (!checkRetryCooldownOrNotify(topicId, levelKey)) return;
 
   const rawLevel = topic.levels[levelKey];
   const drawCount = Math.min(rawLevel.drawCount || 10, rawLevel.questions.length);
@@ -200,6 +245,7 @@ function startExam(topicId, levelKey) {
 
 function startTransversalExam() {
   if (!isTransversalUnlocked(progress, topics)) return;
+  if (!checkRetryCooldownOrNotify('transversal', 'transversal')) return;
 
   const TARGET_QUESTIONS = 40;
   const topicCount = topics.length;
