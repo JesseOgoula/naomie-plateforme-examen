@@ -22,7 +22,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Tout ordinateur reçoit des données (Entrée), les traite selon des instructions (Traitement), les conserve temporairement ou durablement (Stockage) et produit un résultat (Sortie).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Dans quel ordre se déroulent les quatre phases essentielles du fonctionnement d'un ordinateur ?",
+            "Quel enchaînement décrit les quatre étapes de base du cycle de traitement informatique ?"
+          ]
         },
         {
           "id": "pc-d2",
@@ -35,7 +39,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le matériel (hardware) correspond aux composants physiques (CPU, RAM, écran, disque) ; le logiciel (software) regroupe les programmes et instructions (OS, navigateur, outils).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Comment distingue-t-on le matériel (hardware) du logiciel (software) dans un ordinateur ?",
+            "Quelle proposition oppose correctement les composants matériels aux éléments logiciels ?"
+          ]
         },
         {
           "id": "pc-d3",
@@ -48,7 +56,11 @@
           ],
           "answerIndex": 2,
           "explanation": "Un bit est un chiffre binaire (0 ou 1) et un octet est un groupe de 8 bits.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Combien de bits forment exactement un octet ?",
+            "Un octet correspond à un regroupement de combien de bits ?"
+          ]
         },
         {
           "id": "pc-d4",
@@ -61,7 +73,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Le processeur (CPU — Central Processing Unit) lit et exécute les instructions des programmes à très haute vitesse.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Lequel de ces composants internes joue le rôle de « cerveau » chargé d'exécuter les instructions ?",
+            "Quel élément matériel exécute les instructions des programmes au cœur de l'ordinateur ?"
+          ]
         },
         {
           "id": "pc-d5",
@@ -74,7 +90,11 @@
           ],
           "answerIndex": 1,
           "explanation": "La RAM est une mémoire de travail rapide mais temporaire : sans alimentation électrique, toutes les données qu'elle contient sont effacées.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Que signifie le caractère « volatil » de la mémoire vive (RAM) ?",
+            "Pour quelle raison qualifie-t-on la mémoire vive (RAM) de mémoire volatile ?"
+          ]
         },
         {
           "id": "pc-d6",
@@ -87,7 +107,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Le clavier envoie les frappes de l'utilisateur vers l'ordinateur : c'est un périphérique d'entrée. L'écran simple, l'imprimante simple et les haut-parleurs sont des sorties.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Lequel de ces périphériques sert uniquement à envoyer des informations vers l'ordinateur ?",
+            "Parmi ces appareils, lequel est un périphérique d'entrée pur ?"
+          ]
         },
         {
           "id": "pc-d7",
@@ -100,7 +124,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Un écran tactile restitue l'affichage visuel (sortie) tout en recevant les appuis et glissements de l'utilisateur (entrée).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Pour quelle raison un écran tactile appartient-il à la catégorie des périphériques d'entrée-sortie (E/S) ?",
+            "Qu'est-ce qui explique qu'un écran tactile soit à la fois un périphérique d'entrée et de sortie ?"
+          ]
         },
         {
           "id": "pc-d8",
@@ -113,7 +141,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le système d'exploitation (OS) sert de chef d'orchestre entre le matériel, les pilotes, les fichiers, les droits utilisateurs et les applications.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle fonction principale assure un système d'exploitation (OS) tel que Windows, Linux ou macOS ?",
+            "À quoi sert principalement un système d'exploitation sur un ordinateur ?"
+          ]
         },
         {
           "id": "pc-d9",
@@ -126,7 +158,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Ctrl + Z (ou Cmd + Z sur macOS) annule la dernière action effectuée.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel raccourci clavier sous Windows permet de revenir en arrière en annulant la dernière opération ?",
+            "Quelle combinaison de touches Windows annule l'action que l'on vient tout juste d'effectuer ?"
+          ]
         },
         {
           "id": "pc-d10",
@@ -139,7 +175,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Win + L (ou Ctrl + Cmd + Q sur macOS) verrouille instantanément la session pour empêcher un tiers d'accéder à la machine.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Sous Windows, quelle combinaison de touches permet de verrouiller sa session en un instant avant de s'absenter ?",
+            "Quel raccourci clavier Windows faut-il utiliser pour verrouiller rapidement l'écran de son poste ?"
+          ]
         },
         {
           "id": "pc-d11",
@@ -150,7 +190,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. Le SSD est un stockage permanent (non volatil), contrairement à la RAM qui s'efface hors tension."
+          "explanation": "Vrai. Le SSD est un stockage permanent (non volatil), contrairement à la RAM qui s'efface hors tension.",
+          "promptVariants": [
+            "Vrai ou Faux : Les données sauvegardées sur un SSD restent présentes après l'extinction complète du PC.",
+            "Vrai ou Faux : Couper l'alimentation électrique d'un ordinateur n'efface pas les fichiers stockés sur un SSD."
+          ]
         },
         {
           "id": "pc-d12",
@@ -161,7 +205,11 @@
             "Faux"
           ],
           "answerIndex": 1,
-          "explanation": "Faux. Ils envoient des commandes vers l'ordinateur : ce sont des périphériques d'entrée."
+          "explanation": "Faux. Ils envoient des commandes vers l'ordinateur : ce sont des périphériques d'entrée.",
+          "promptVariants": [
+            "Vrai ou Faux : Une souris et un clavier font partie des périphériques de sortie.",
+            "Vrai ou Faux : On classe le clavier et la souris dans la catégorie des périphériques de sortie."
+          ]
         },
         {
           "id": "pc-d13",
@@ -178,7 +226,11 @@
             1,
             2
           ],
-          "explanation": "CPU, RAM et carte mère sont à l'intérieur du boîtier ; l'imprimante est un périphérique externe de sortie (ou E/S si multifonction)."
+          "explanation": "CPU, RAM et carte mère sont à l'intérieur du boîtier ; l'imprimante est un périphérique externe de sortie (ou E/S si multifonction).",
+          "promptVariants": [
+            "Quels éléments parmi les suivants se trouvent à l'intérieur du boîtier d'une unité centrale ? (Plusieurs réponses)",
+            "Sélectionne les composants internes d'une unité centrale parmi cette liste. (Plusieurs réponses)"
+          ]
         },
         {
           "id": "pc-d14",
@@ -191,7 +243,11 @@
             "Alt + F4"
           ],
           "answerIndex": 0,
-          "explanation": "Ctrl + C copie la sélection dans le presse-papiers sans la supprimer."
+          "explanation": "Ctrl + C copie la sélection dans le presse-papiers sans la supprimer.",
+          "promptVariants": [
+            "Sous Windows, quelle combinaison de touches copie l'élément sélectionné dans le presse-papiers ?",
+            "Quel raccourci clavier Windows sert à copier un texte ou un fichier sélectionné ?"
+          ]
         },
         {
           "id": "pc-d15",
@@ -204,7 +260,11 @@
             "Volt"
           ],
           "answerIndex": 0,
-          "explanation": "La fréquence d'un CPU moderne se mesure en gigahertz (GHz), soit des milliards de cycles par seconde."
+          "explanation": "La fréquence d'un CPU moderne se mesure en gigahertz (GHz), soit des milliards de cycles par seconde.",
+          "promptVariants": [
+            "En quelle unité mesure-t-on généralement la fréquence d'horloge d'un processeur actuel ?",
+            "Quelle unité sert à exprimer la cadence de fonctionnement d'un CPU moderne ?"
+          ]
         }
       ],
       "drawCount": 10
@@ -212,7 +272,7 @@
     "intermediaire": {
       "label": "Intermédiaire",
       "passThreshold": 75,
-      "durationHint": "12 min",
+      "durationHint": "15 min",
       "questions": [
         {
           "id": "pc-i1",
@@ -225,7 +285,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Inventé en 1947 aux laboratoires Bell, le transistor (interrupteur microscopique) a remplacé les tubes à vide fragiles et ouvert l'ère des circuits intégrés et microprocesseurs.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel composant électronique inventé en 1947 a succédé aux tubes à vide et rendu possible la miniaturisation informatique ?",
+            "Quelle avancée de 1947 a remplacé les volumineux tubes à vide pour miniaturiser les ordinateurs ?"
+          ]
         },
         {
           "id": "pc-i2",
@@ -238,7 +302,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le SSD utilise de la mémoire flash sans plateaux rotatifs : il offre des vitesses bien supérieures, un silence total et une meilleure résistance aux chocs.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quels sont deux atouts principaux d'un SSD face à un disque dur mécanique (HDD) ?",
+            "En quoi un disque SSD surpasse-t-il principalement un disque dur traditionnel à plateaux (HDD) ?"
+          ]
         },
         {
           "id": "pc-i3",
@@ -251,7 +319,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Le BIOS/UEFI est le micrologiciel de démarrage stocké sur la carte mère : il teste les composants (POST) et amorce le système d'exploitation.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle est la fonction du micrologiciel BIOS ou UEFI présent sur la carte mère ?",
+            "À quoi sert le BIOS ou l'UEFI lors de la mise sous tension d'un ordinateur ?"
+          ]
         },
         {
           "id": "pc-i4",
@@ -264,7 +336,11 @@
           ],
           "answerIndex": 1,
           "explanation": "1 Go commercial vaut 10^9 octets (base 1 000), tandis que Windows affiche en gibioctets (2^30 octets, base 1 024) tout en affichant l'unité « Go ».",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Pourquoi un support de stockage annoncé à « 500 Go » n'affiche-t-il souvent qu'environ 465 Gio sous Windows ?",
+            "Comment expliquer l'écart entre la capacité commerciale de 500 Go et les 465 Gio affichés par Windows ?"
+          ]
         },
         {
           "id": "pc-i5",
@@ -277,7 +353,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le pilote fait le lien logiciel entre le système d'exploitation et un matériel spécifique. Il doit toujours être téléchargé depuis le site officiel du constructeur.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel est le rôle exact d'un pilote (driver) pour le système d'exploitation ?",
+            "À quoi sert un pilote informatique (driver) installé sur un système d'exploitation ?"
+          ]
         },
         {
           "id": "pc-i6",
@@ -290,7 +370,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Plus une mémoire est proche du processeur, plus elle est rapide et coûteuse : Cache CPU (nanosecondes), RAM, SSD, puis disques d'archive ou cloud.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel classement ordonne les types de mémoire de l'ordinateur de la plus rapide à la plus lente ?",
+            "Comment se classent ces mémoires et stockages par vitesse décroissante (du plus rapide au plus lent) ?"
+          ]
         },
         {
           "id": "pc-i7",
@@ -303,7 +387,11 @@
           ],
           "answerIndex": 0,
           "explanation": "La NPU complète le CPU et le GPU en prenant en charge les calculs matriciels liés à l'IA directement sur la machine.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle est la fonction dédiée d'une puce NPU (Neural Processing Unit) dans les machines modernes ?",
+            "À quel type de traitement une puce NPU est-elle spécialement consacrée sur les ordinateurs récents ?"
+          ]
         },
         {
           "id": "pc-i8",
@@ -316,7 +404,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Le connecteur RJ45 est la prise standard des câbles réseau Ethernet (paires torsadées).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "À quoi est destiné le port physique RJ45 présent sur un PC ou un routeur ?",
+            "Quel type de liaison utilise le connecteur RJ45 d'un ordinateur ?"
+          ]
         },
         {
           "id": "pc-i9",
@@ -329,7 +421,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Ctrl + Maj + Échap ouvre immédiatement le Gestionnaire des tâches pour observer la consommation CPU, RAM, disque et les processus actifs.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Sous Windows, quelle combinaison de touches lance directement le Gestionnaire des tâches ?",
+            "Quel raccourci clavier permet d'ouvrir sans détour le Gestionnaire des tâches sous Windows ?"
+          ]
         },
         {
           "id": "pc-i10",
@@ -342,7 +438,11 @@
           ],
           "answerIndex": 1,
           "explanation": "La règle 3-2-1 protège contre la panne matérielle, le vol, l'incendie et le rançongiciel grâce à la redondance et à l'éloignement géographique d'une copie.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "En quoi consiste la stratégie de sauvegarde dite « 3-2-1 » ?",
+            "Que recouvre précisément la règle de sauvegarde « 3-2-1 » ?"
+          ]
         },
         {
           "id": "pc-i11",
@@ -359,7 +459,11 @@
             1,
             3
           ],
-          "explanation": "Cache CPU > RAM > SSD > HDD en vitesse ; la RAM est volatile (elle s'efface hors tension)."
+          "explanation": "Cache CPU > RAM > SSD > HDD en vitesse ; la RAM est volatile (elle s'efface hors tension).",
+          "promptVariants": [
+            "Quelles propositions concernant la mémoire vive et le stockage sont vraies ? (Plusieurs réponses)",
+            "Sélectionne les affirmations correctes au sujet de la mémoire et du stockage. (Plusieurs réponses)"
+          ]
         },
         {
           "id": "pc-i12",
@@ -376,7 +480,11 @@
             1,
             2
           ],
-          "explanation": "HDMI, DisplayPort et USB-C (vidéo) transmettent l'affichage ; RJ45 est dédié au réseau Ethernet."
+          "explanation": "HDMI, DisplayPort et USB-C (vidéo) transmettent l'affichage ; RJ45 est dédié au réseau Ethernet.",
+          "promptVariants": [
+            "Parmi ces connecteurs physiques, lesquels peuvent transmettre un signal vidéo vers un moniteur externe ? (Plusieurs réponses)",
+            "Quelles interfaces physiques servent à brancher un écran externe sur un ordinateur ? (Plusieurs réponses)"
+          ]
         },
         {
           "id": "pc-i13",
@@ -387,7 +495,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. Les sites tiers de téléchargement de pilotes distribuent souvent des logiciels indésirables ou piégés."
+          "explanation": "Vrai. Les sites tiers de téléchargement de pilotes distribuent souvent des logiciels indésirables ou piégés.",
+          "promptVariants": [
+            "Vrai ou Faux : Pour éviter les logiciels piégés, il faut obtenir ses pilotes uniquement via le site du fabricant ou les mises à jour officielles du système.",
+            "Vrai ou Faux : Le téléchargement de pilotes doit se faire exclusivement sur le site officiel du constructeur ou via les mises à jour système."
+          ]
         },
         {
           "id": "pc-i14",
@@ -398,7 +510,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. Ctrl + L (ou Cmd + L sur Mac) place le focus sur la barre d'adresse, facilitant le contrôle d'URL contre le phishing."
+          "explanation": "Vrai. Ctrl + L (ou Cmd + L sur Mac) place le focus sur la barre d'adresse, facilitant le contrôle d'URL contre le phishing.",
+          "promptVariants": [
+            "Vrai ou Faux : Appuyer sur « Ctrl + L » dans un navigateur place directement le curseur dans la barre d'adresse pour contrôler ou taper une URL.",
+            "Vrai ou Faux : Le raccourci clavier « Ctrl + L » permet de sélectionner instantanément la barre d'adresse d'un navigateur web."
+          ]
         },
         {
           "id": "pc-i15",
@@ -411,15 +527,144 @@
             "F12"
           ],
           "answerIndex": 0,
-          "explanation": "Win + Maj + S (ou Cmd + Shift + 4 sur Mac) permet de capturer une zone précise de l'écran."
+          "explanation": "Win + Maj + S (ou Cmd + Shift + 4 sur Mac) permet de capturer une zone précise de l'écran.",
+          "promptVariants": [
+            "Sous Windows, quelle combinaison de touches permet de capturer une zone précise de l'écran ?",
+            "Quel raccourci clavier Windows lance la capture d'une portion d'écran ?"
+          ]
+        },
+        {
+          "id": "ord-i16",
+          "type": "single",
+          "prompt": "Qui a rédigé en 1843 le premier algorithme destiné à une machine (la machine analytique de Charles Babbage) ?",
+          "promptVariants": [
+            "Quelle pionnière de l'informatique a écrit en 1843 le premier algorithme conçu pour la machine analytique ?",
+            "À qui doit-on le premier programme algorithmique destiné à une machine, rédigé en 1843 ?"
+          ],
+          "options": [
+            "Ada Lovelace",
+            "Blaise Pascal",
+            "Alan Turing",
+            "Linus Torvalds"
+          ],
+          "answerIndex": 0,
+          "explanation": "En 1843, Ada Lovelace rédige le premier algorithme destiné à la machine analytique de Babbage et pressent que la machine pourra manipuler des symboles au-delà des nombres."
+        },
+        {
+          "id": "ord-i17",
+          "type": "single",
+          "prompt": "Quel composant commercialisé par Intel en 1971 est le premier microprocesseur complet gravé sur une seule puce ?",
+          "promptVariants": [
+            "En 1971, quel modèle d'Intel a inauguré l'ère du microprocesseur sur une unique puce de silicium ?",
+            "Comment s'appelle le premier microprocesseur commercial complet sur une seule puce, lancé en 1971 ?"
+          ],
+          "options": [
+            "Intel 4004",
+            "ENIAC",
+            "Apple M1",
+            "Z3"
+          ],
+          "answerIndex": 0,
+          "explanation": "En 1971, Intel commercialise l'Intel 4004, premier microprocesseur complet intégré sur une seule puce."
+        },
+        {
+          "id": "ord-i18",
+          "type": "single",
+          "prompt": "Dans la typologie des ordinateurs, quel appareil est spécifiquement conçu pour fournir des services réseau en continu (24h/24) dans un datacenter ?",
+          "promptVariants": [
+            "Quel type d'ordinateur a pour rôle principal d'offrir des services réseau sans interruption (24h/24) ?",
+            "Parmi ces catégories d'ordinateurs, laquelle désigne les machines de datacenter assurant des services en continu ?"
+          ],
+          "options": [
+            "Un serveur",
+            "Un ordinateur monocarte",
+            "Une tablette tactile",
+            "Une machine mécanique"
+          ],
+          "answerIndex": 0,
+          "explanation": "Un serveur est conçu pour fournir des services réseau en continu (24h/24), notamment dans les datacenters."
+        },
+        {
+          "id": "ord-i19",
+          "type": "multiple",
+          "prompt": "Parmi ces équipements, lesquels sont des périphériques d'entrée-sortie (E/S) communiquant dans les deux sens ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Sélectionne les périphériques d'entrée-sortie (I/O) capables à la fois d'envoyer et de recevoir des données. (Plusieurs réponses)",
+            "Quels appareils de cette liste appartiennent à la famille des périphériques bidirectionnels (entrée-sortie) ? (Plusieurs réponses)"
+          ],
+          "options": [
+            "Écran tactile",
+            "Clé USB",
+            "Imprimante multifonction",
+            "Haut-parleur simple"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "L'écran tactile, la clé USB et l'imprimante multifonction échangent des données dans les deux sens (E/S), alors que le haut-parleur simple est uniquement un périphérique de sortie."
+        },
+        {
+          "id": "ord-i20",
+          "type": "multiple",
+          "prompt": "Parmi ces affirmations sur les systèmes d'exploitation présentés dans le guide, lesquelles sont exactes ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles propositions décrivent fidèlement les systèmes d'exploitation selon le guide ? (Plusieurs réponses)",
+            "Sélectionne les affirmations vraies concernant Windows, Linux, Android et iOS. (Plusieurs réponses)"
+          ],
+          "options": [
+            "Linux est un système libre et gratuit, incontournable sur les serveurs et en cybersécurité",
+            "Android est fondé sur un noyau Linux",
+            "iOS est un système libre installable sur n'importe quel PC de bureau",
+            "Windows est très répandu et constitue une cible fréquente des malwares"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Linux est libre et central en cybersécurité, Android repose sur un noyau Linux et Windows est très ciblé par les malwares. En revanche, iOS est un écosystème fermé contrôlé par Apple."
+        },
+        {
+          "id": "ord-i21",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Une connexion réseau filaire par câble Ethernet (RJ45) est plus stable et fiable qu'une liaison Wi-Fi.",
+          "promptVariants": [
+            "Vrai ou Faux : Le câble Ethernet (RJ45) assure généralement une connexion réseau plus fiable et plus stable que le Wi-Fi.",
+            "Vrai ou Faux : Comparé au Wi-Fi, le réseau filaire Ethernet (RJ45) offre une meilleure stabilité."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le guide précise que la connexion Ethernet (RJ45) est plus stable et plus fiable que le Wi-Fi."
+        },
+        {
+          "id": "ord-i22",
+          "type": "single",
+          "prompt": "Dans un navigateur web, quel raccourci clavier permet de rouvrir immédiatement le dernier onglet fermé ?",
+          "promptVariants": [
+            "Quelle combinaison de touches restaure le dernier onglet que tu viens de fermer dans un navigateur ?",
+            "Comment rouvrir instantanément au clavier un onglet fermé par erreur dans un navigateur web ?"
+          ],
+          "options": [
+            "Ctrl + Maj + T (Windows) / Cmd + Maj + T (Mac)",
+            "Ctrl + W (Windows) / Cmd + W (Mac)",
+            "Ctrl + D (Windows) / Cmd + D (Mac)",
+            "Ctrl + N (Windows) / Cmd + N (Mac)"
+          ],
+          "answerIndex": 0,
+          "explanation": "Ctrl + Maj + T (ou Cmd + Shift + T sur Mac) rouvre le dernier onglet fermé, tandis que Ctrl + W ferme l'onglet actif."
         }
       ],
-      "drawCount": 10
+      "drawCount": 15
     },
     "avance": {
       "label": "Avancé",
       "passThreshold": 80,
-      "durationHint": "15 min",
+      "durationHint": "30 min",
       "questions": [
         {
           "id": "pc-a1",
@@ -432,7 +677,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Une clé BadUSB modifie son micrologiciel pour s'identifier comme périphérique d'entrée (HID/clavier) et exécuter automatiquement des commandes système malveillantes.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Pour quelle raison faut-il proscrire le branchement d'une clé USB trouvée ou d'origine inconnue sur un ordinateur ?",
+            "Quel danger majeur présente le fait de connecter une clé USB inconnue à son poste de travail ?"
+          ]
         },
         {
           "id": "pc-a2",
@@ -445,7 +694,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Un keylogger matériel capture physiquement les signaux du clavier entre la prise et la carte mère, indépendamment du système d'exploitation.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Tu repères un petit adaptateur suspect branché entre le câble d'un clavier et le port USB d'un PC partagé. Quelle attaque matérielle dois-tu soupçonner ?",
+            "Un petit boîtier inconnu est inséré entre la prise USB d'un poste public et le câble du clavier. De quel type de menace s'agit-il probablement ?"
+          ]
         },
         {
           "id": "pc-a3",
@@ -458,7 +711,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Sans chiffrement intégral du disque, un voleur peut brancher le SSD sur un autre PC et lire les fichiers. Le chiffrement rend les données illisibles sans la clé de déchiffrement.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Si un ordinateur portable est dérobé, quelle protection empêche un attaquant de lire les données en démontant le SSD ?",
+            "Quelle mesure garantit l'illisibilité des fichiers d'un SSD en cas de vol physique de l'ordinateur portable ?"
+          ]
         },
         {
           "id": "pc-a4",
@@ -471,7 +728,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Un système en fin de support reste vulnérable aux failles connues et nouvellement publiées, car aucun patch de sécurité n'est plus distribué.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel risque critique court-on en utilisant un PC d'occasion dont le système d'exploitation a atteint sa fin de support (par exemple Windows 10 après octobre 2025 sans support étendu) ?",
+            "Pourquoi un système d'exploitation en fin de support représente-t-il une vulnérabilité majeure sur un ordinateur d'occasion ?"
+          ]
         },
         {
           "id": "pc-a5",
@@ -484,7 +745,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Lorsque la RAM est saturée, l'OS utilise du stockage secondaire (swap/pagefile), dont la latence est très supérieure à celle de la RAM, provoquant des ralentissements sévères.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Que se passe-t-il en interne lorsqu'un PC doté de 4 Go de RAM ralentit fortement à l'ouverture simultanée de plusieurs logiciels ?",
+            "Quel mécanisme explique l'effondrement des performances quand la RAM de 4 Go d'un ordinateur est saturée ?"
+          ]
         },
         {
           "id": "pc-a6",
@@ -497,7 +762,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Les variations de tension et coupures soudaines endommagent les blocs d'alimentation et corrompent les données en cours d'écriture sur disque.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel est l'intérêt principal d'installer un onduleur sur un ordinateur de bureau au Gabon ?",
+            "Pourquoi recommande-t-on fortement un onduleur pour protéger un poste fixe au Gabon ?"
+          ]
         },
         {
           "id": "pc-a7",
@@ -510,7 +779,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Exécuter un programme en administrateur lui donne accès à l'ensemble du système. Il faut impérativement vérifier l'authenticité de l'outil avant toute élévation de privilèges.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Sous Windows, quel raccourci exécute un programme recherché avec les droits administrateur, et quelle précaution impose-t-il ?",
+            "Quelle combinaison de touches lance une application en mode administrateur depuis la recherche Windows, et pourquoi demande-t-elle prudence ?"
+          ]
         },
         {
           "id": "pc-a8",
@@ -523,7 +796,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le socle matériel est initialisé par le BIOS/UEFI, contrôlé via les pilotes par le système d'exploitation, sur lequel s'exécutent enfin les applications.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Dans quel ordre s'empilent les 5 couches d'un ordinateur, du niveau physique jusqu'aux logiciels utilisés ?",
+            "Quelle progression décrit correctement les 5 couches d'une machine, du matériel jusqu'à l'utilisatrice ?"
+          ]
         },
         {
           "id": "pc-a9",
@@ -536,7 +813,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Ctrl + Maj + Suppr permet d'effacer historique, cache et cookies de session après usage d'un ordinateur public (en complément de la navigation privée).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Sur un ordinateur public ou en cybercafé, quel raccourci clavier ouvre directement la fenêtre de suppression de l'historique et des cookies du navigateur ?",
+            "Quelle combinaison de touches permet d'accéder rapidement à l'effacement des données de navigation (historique, cookies) après usage d'un PC partagé ?"
+          ]
         },
         {
           "id": "pc-a10",
@@ -549,7 +830,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le collage en texte brut évite d'importer des balises HTML, polices ou caractères de formatage indésirables lors de la copie de commandes ou de journaux.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle est l'utilité du raccourci « Ctrl + Maj + V » (ou Cmd + Option + Shift + V sur macOS) dans un éditeur de texte ou un terminal ?",
+            "Que réalise la combinaison « Ctrl + Maj + V » lors d'un collage dans un éditeur ou un terminal ?"
+          ]
         },
         {
           "id": "pc-a11",
@@ -566,7 +851,11 @@
             1,
             2
           ],
-          "explanation": "Le chiffrement disque protège contre le vol, Win + L contre l'accès physique immédiat, et la méfiance envers les clés inconnues contre BadUSB et les malwares."
+          "explanation": "Le chiffrement disque protège contre le vol, Win + L contre l'accès physique immédiat, et la méfiance envers les clés inconnues contre BadUSB et les malwares.",
+          "promptVariants": [
+            "Quelles actions contribuent efficacement à limiter les risques matériels et physiques sur un ordinateur portable ? (Plusieurs réponses)",
+            "Parmi ces mesures, lesquelles renforcent la sécurité physique et matérielle d'un PC portable ? (Plusieurs réponses)"
+          ]
         },
         {
           "id": "pc-a12",
@@ -583,7 +872,11 @@
             1,
             2
           ],
-          "explanation": "Navigation privée, refus de mémorisation des mots de passe et inspection physique des ports protègent les identifiants sur machine partagée."
+          "explanation": "Navigation privée, refus de mémorisation des mots de passe et inspection physique des ports protègent les identifiants sur machine partagée.",
+          "promptVariants": [
+            "Quelles habitudes d'hygiène numérique faut-il adopter sur un poste partagé en cybercafé ou en salle informatique ? (Plusieurs réponses)",
+            "Parmi ces comportements, lesquels protègent vos comptes lors de l'utilisation d'un ordinateur public ? (Plusieurs réponses)"
+          ]
         },
         {
           "id": "pc-a13",
@@ -594,7 +887,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. Placé physiquement entre le clavier et la carte mère, il intercepte les signaux électriques sans exécuter de logiciel sur l'OS."
+          "explanation": "Vrai. Placé physiquement entre le clavier et la carte mère, il intercepte les signaux électriques sans exécuter de logiciel sur l'OS.",
+          "promptVariants": [
+            "Vrai ou Faux : Un enregistreur de frappe (keylogger) matériel intercalé sur le câble clavier peut capturer des mots de passe malgré un antivirus à jour.",
+            "Vrai ou Faux : Un antivirus parfaitement à jour n'empêche pas un keylogger matériel branché sur le clavier d'intercepter les frappes."
+          ]
         },
         {
           "id": "pc-a14",
@@ -605,7 +902,11 @@
             "Faux"
           ],
           "answerIndex": 1,
-          "explanation": "Faux. BitLocker/FileVault/LUKS chiffrent le disque au repos ; une fois la session ouverte et le fichier lu, il faut un chiffrement en transit ou du fichier lui-même pour le partage."
+          "explanation": "Faux. BitLocker/FileVault/LUKS chiffrent le disque au repos ; une fois la session ouverte et le fichier lu, il faut un chiffrement en transit ou du fichier lui-même pour le partage.",
+          "promptVariants": [
+            "Vrai ou Faux : Le chiffrement de disque BitLocker ou LUKS continue de protéger un fichier après son envoi par e-mail à un correspondant.",
+            "Vrai ou Faux : Un fichier extrait d'un disque chiffré avec BitLocker ou LUKS reste automatiquement chiffré lorsqu'on l'envoie par courrier électronique."
+          ]
         },
         {
           "id": "pc-a15",
@@ -618,10 +919,383 @@
             "L'onduleur"
           ],
           "answerIndex": 0,
-          "explanation": "La touche F12 (ou Cmd + Option + I sur Mac) ouvre les DevTools pour inspecter le HTML, le CSS, les appels réseau et la console JavaScript."
+          "explanation": "La touche F12 (ou Cmd + Option + I sur Mac) ouvre les DevTools pour inspecter le HTML, le CSS, les appels réseau et la console JavaScript.",
+          "promptVariants": [
+            "Quelle fonctionnalité intégrée au navigateur (accessible via F12) sert à examiner le DOM HTML, le trafic réseau et les scripts d'une page ?",
+            "Quel ensemble d'outils du navigateur, ouvert par la touche F12, permet d'inspecter le code HTML, les requêtes réseau et les scripts ?"
+          ]
+        },
+        {
+          "id": "ord-a16",
+          "type": "single",
+          "prompt": "En 1936, quel scientifique a formalisé le modèle mathématique du calculateur universel programmable ?",
+          "promptVariants": [
+            "Qui a posé en 1936 les bases mathématiques du calculateur universel programmable ?",
+            "À quel mathématicien doit-on la formalisation théorique du calculateur universel programmable en 1936 ?"
+          ],
+          "options": [
+            "Alan Turing",
+            "Konrad Zuse",
+            "Douglas Engelbart",
+            "Blaise Pascal"
+          ],
+          "answerIndex": 0,
+          "explanation": "En 1936, Alan Turing formalise le modèle mathématique du calculateur universel programmable."
+        },
+        {
+          "id": "ord-a17",
+          "type": "single",
+          "prompt": "Quel calculateur achevé en 1941 par Konrad Zuse est reconnu comme le premier calculateur électromécanique programmable fonctionnel ?",
+          "promptVariants": [
+            "Comment s'appelle la machine de Konrad Zuse (1941), premier calculateur électromécanique programmable opérationnel ?",
+            "Quel système construit par Konrad Zuse en 1941 constitue le premier calculateur programmable fonctionnel ?"
+          ],
+          "options": [
+            "Le Z3",
+            "La Pascaline",
+            "L'ENIAC",
+            "L'Apple I"
+          ],
+          "answerIndex": 0,
+          "explanation": "Konrad Zuse achève le Z3 en 1941 ; c'est le premier calculateur électromécanique programmable fonctionnel, avant l'ENIAC électronique de 1945-1946."
+        },
+        {
+          "id": "ord-a18",
+          "type": "single",
+          "prompt": "Quelle différence fondamentale oppose une interface graphique (GUI) à une ligne de commande (CLI) ?",
+          "promptVariants": [
+            "Comment distingue-t-on une GUI d'une CLI dans le pilotage d'un ordinateur ?",
+            "Qu'est-ce qui caractérise respectivement l'interface graphique (GUI) et la ligne de commande (CLI) ?"
+          ],
+          "options": [
+            "La GUI repose sur des fenêtres, icônes et la souris, tandis que la CLI s'appuie sur des instructions textuelles.",
+            "La GUI fonctionne uniquement sur les serveurs Linux et la CLI uniquement sur macOS.",
+            "La CLI est réservée aux écrans tactiles et la GUI aux cartes perforées.",
+            "La GUI supprime le système d'exploitation alors que la CLI remplace la carte mère."
+          ],
+          "answerIndex": 0,
+          "explanation": "La GUI permet un pilotage visuel (fenêtres, icônes, souris), alors que la CLI s'utilise par instructions textuelles et reste un outil quotidien en cybersécurité."
+        },
+        {
+          "id": "ord-a19",
+          "type": "single",
+          "prompt": "Que fait automatiquement un processeur (CPU) lorsqu'il chauffe excessivement faute de refroidissement efficace ?",
+          "promptVariants": [
+            "Quelle réaction de protection déclenche un CPU lorsque sa température devient trop élevée ?",
+            "Comment réagit matériellement un processeur en cas de surchauffe due à un mauvais refroidissement ?"
+          ],
+          "options": [
+            "Il réduit automatiquement sa cadence (fréquence) ou coupe la machine.",
+            "Il double sa fréquence GHz pour refroidir plus vite.",
+            "Il transfère le système d'exploitation sur la carte réseau.",
+            "Il convertit la mémoire vive en stockage flash permanent."
+          ],
+          "answerIndex": 0,
+          "explanation": "Un processeur trop chaud réduit automatiquement sa fréquence ou provoque un arrêt thermique pour éviter d'endommager les composants."
+        },
+        {
+          "id": "ord-a20",
+          "type": "single",
+          "prompt": "Lors de l'ouverture d'un navigateur web, à quelle étape le programme est-il copié du stockage (SSD/HDD) vers la mémoire vive (RAM) ?",
+          "promptVariants": [
+            "Dans la coopération entre composants à l'ouverture d'un navigateur, quand intervient le chargement en RAM ?",
+            "À quel moment précis le programme du navigateur quitte-t-il le disque pour être placé en RAM ?"
+          ],
+          "options": [
+            "Après la réception de l'ordre du clic par le CPU, et juste avant son exécution par le CPU et le rendu par le GPU.",
+            "Uniquement après que l'écran a déjà affiché la fenêtre complète.",
+            "Avant même que l'utilisateur clique ou allume l'alimentation.",
+            "À la place de l'initialisation BIOS/UEFI au démarrage."
+          ],
+          "answerIndex": 0,
+          "explanation": "La séquence est : (1) clic souris -> (2) le CPU reçoit l'ordre -> (3) le programme est copié du stockage vers la RAM -> (4) le CPU l'exécute et le GPU dessine la fenêtre -> (5) l'écran affiche le résultat."
+        },
+        {
+          "id": "ord-a21",
+          "type": "single",
+          "prompt": "Dans un navigateur web, quel raccourci clavier permet d'afficher le code source de la page ?",
+          "promptVariants": [
+            "Quelle combinaison de touches ouvre directement le code source HTML d'une page web dans le navigateur ?",
+            "Quel raccourci clavier sert à consulter le code source d'une page web ?"
+          ],
+          "options": [
+            "Ctrl + U (Windows) / Cmd + Option + U (Mac)",
+            "Ctrl + D (Windows) / Cmd + D (Mac)",
+            "Win + D",
+            "Ctrl + P (Windows) / Cmd + P (Mac)"
+          ],
+          "answerIndex": 0,
+          "explanation": "Ctrl + U (ou Cmd + Option + U sur macOS) affiche le code source de la page web courante."
+        },
+        {
+          "id": "ord-a22",
+          "type": "single",
+          "prompt": "Sous Windows, quel raccourci clavier ouvre directement la boîte « Exécuter » pour lancer un programme ou une commande ?",
+          "promptVariants": [
+            "Quelle combinaison de touches sous Windows affiche la fenêtre « Exécuter » ?",
+            "Quel raccourci Windows permet d'ouvrir rapidement la boîte de dialogue « Exécuter » ?"
+          ],
+          "options": [
+            "Win + R",
+            "Win + I",
+            "Win + P",
+            "Win + E"
+          ],
+          "answerIndex": 0,
+          "explanation": "Win + R ouvre la boîte Exécuter sous Windows (Win + I ouvre les paramètres, Win + P gère le second écran, Win + E ouvre l'explorateur)."
+        },
+        {
+          "id": "ord-a23",
+          "type": "single",
+          "prompt": "Sous Windows, quel raccourci clavier ouvre le menu rapide donnant accès aux outils système avancés ?",
+          "promptVariants": [
+            "Quelle combinaison de touches Windows affiche le menu contextuel rapide des outils d'administration système ?",
+            "Quel raccourci permet d'accéder directement au menu des outils système avancés sous Windows ?"
+          ],
+          "options": [
+            "Win + X",
+            "Win + V",
+            "Ctrl + A",
+            "Alt + Tab"
+          ],
+          "answerIndex": 0,
+          "explanation": "Win + X ouvre le menu rapide des outils système avancés sous Windows."
+        },
+        {
+          "id": "ord-a24",
+          "type": "single",
+          "prompt": "Quel raccourci clavier ouvre une fenêtre de navigation privée sous Chrome/Edge (Windows), et quelle variante s'applique sous Firefox ?",
+          "promptVariants": [
+            "Comment lancer une fenêtre de navigation privée au clavier sous Windows selon que l'on utilise Chrome/Edge ou Firefox ?",
+            "Quelle combinaison de touches ouvre le mode privé dans Chrome/Edge et son équivalent dans Firefox sous Windows ?"
+          ],
+          "options": [
+            "Ctrl + Maj + N (et Ctrl + Maj + P sur Firefox)",
+            "Ctrl + T (et Ctrl + W sur Firefox)",
+            "Ctrl + L (et F5 sur Firefox)",
+            "Ctrl + R (et Ctrl + U sur Firefox)"
+          ],
+          "answerIndex": 0,
+          "explanation": "Ctrl + Maj + N ouvre une fenêtre de navigation privée sous Chrome/Edge (et Cmd + Maj + N sur Mac), tandis que Firefox utilise Ctrl + Maj + P."
+        },
+        {
+          "id": "ord-a25",
+          "type": "single",
+          "prompt": "Selon le guide (citant DataReportal Digital 2026 : Gabon), pourquoi comptait-on environ 3,27 millions de connexions mobiles fin 2025 pour 2,61 millions d'habitants ?",
+          "promptVariants": [
+            "Comment s'explique le fait que les connexions mobiles au Gabon (3,27 millions) dépassent le nombre d'habitants (2,61 millions) selon le guide ?",
+            "Que mesure exactement l'indicateur de 3,27 millions de connexions mobiles au Gabon cité dans le guide ?"
+          ],
+          "options": [
+            "Cet indicateur comptabilise les cartes SIM et connexions actives, et non des individus uniques.",
+            "Chaque habitant possède obligatoirement deux ordinateurs fixes connectés par câble RJ45.",
+            "Le chiffre inclut uniquement les serveurs de datacenters étrangers.",
+            "Il s'agit du nombre de processeurs vendus au Gabon en 2025."
+          ],
+          "answerIndex": 0,
+          "explanation": "Le guide précise que les chiffres DataReportal mesurent le nombre de cartes SIM et connexions actives, et non des personnes uniques."
+        },
+        {
+          "id": "ord-a26",
+          "type": "single",
+          "prompt": "Quelle bonne pratique de sécurité concerne directement la webcam, le microphone et le Bluetooth d'un ordinateur ?",
+          "promptVariants": [
+            "Quelles précautions matérielles et logicielles faut-il appliquer vis-à-vis de la webcam, du micro et du Bluetooth ?",
+            "Comment réduire les risques liés à la webcam, au microphone et à l'interface Bluetooth sur son poste ?"
+          ],
+          "options": [
+            "Couvrir la webcam hors usage, contrôler les permissions micro/caméra et désactiver le Bluetooth inutilisé.",
+            "Laisser le Bluetooth actif en permanence pour accélérer le SSD.",
+            "Brancher un câble HDMI sur la prise Jack audio.",
+            "Supprimer le BIOS pour bloquer les périphériques."
+          ],
+          "answerIndex": 0,
+          "explanation": "Le guide recommande de cacher la webcam hors usage, de vérifier les permissions accordées au micro et à la caméra, et de couper le Bluetooth lorsqu'il n'est pas utilisé."
+        },
+        {
+          "id": "ord-a27",
+          "type": "single",
+          "prompt": "Sous Windows, quelle combinaison historique ouvre l'écran de sécurité permettant notamment de verrouiller le poste ou d'accéder aux options de session ?",
+          "promptVariants": [
+            "Quel raccourci clavier Windows affiche l'écran de sécurité système (verrouillage, gestion de session) ?",
+            "Quelle combinaison de trois touches sous Windows donne accès à l'écran de sécurité ?"
+          ],
+          "options": [
+            "Ctrl + Alt + Suppr",
+            "Ctrl + Maj + Échap",
+            "Win + Tab",
+            "Alt + F4"
+          ],
+          "answerIndex": 0,
+          "explanation": "Ctrl + Alt + Suppr ouvre l'écran de sécurité Windows (verrouiller, session, etc.), tandis que Ctrl + Maj + Échap ouvre directement le Gestionnaire des tâches."
+        },
+        {
+          "id": "ord-a28",
+          "type": "multiple",
+          "prompt": "Au Gabon, l'échange de clés USB reste fréquent pour partager cours et fichiers. Quelles précautions de sécurité faut-il adopter ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels réflexes de cybersécurité doit-on appliquer face aux clés USB dans un contexte d'échange courant de fichiers ? (Plusieurs réponses)",
+            "Parmi ces mesures, lesquelles protègent efficacement contre les menaces liées aux clés USB ? (Plusieurs réponses)"
+          ],
+          "options": [
+            "Analyser systématiquement la clé avec un antivirus avant d'ouvrir un fichier",
+            "Chiffrer ses données sensibles stockées sur support amovible",
+            "Ne jamais brancher une clé USB trouvée ou d'origine inconnue (risque BadUSB)",
+            "Désactiver les mises à jour de l'OS pour éviter que la clé ne soit détectée"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Le guide conseille d'analyser toute clé à l'antivirus avant ouverture, de chiffrer les données sensibles et de ne jamais brancher de clé trouvée ou inconnue."
+        },
+        {
+          "id": "ord-a29",
+          "type": "multiple",
+          "prompt": "Parmi ces associations entre composant matériel et signe de panne courant, lesquelles sont exactes selon le guide ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels couples composant / symptôme de panne correspondent correctement au tableau récapitulatif du guide ? (Plusieurs réponses)",
+            "Sélectionne les correspondances valides entre un composant interne et son signe de défaillance habituel. (Plusieurs réponses)"
+          ],
+          "options": [
+            "Carte graphique (GPU) : artefacts graphiques ou écran noir",
+            "Alimentation (PSU) : extinction brutale de la machine",
+            "Refroidissement : bruit fort et arrêts thermiques",
+            "Mémoire vive (RAM) : cliquetis mécaniques des plateaux"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Les artefacts/écran noir concernent le GPU, l'extinction brutale l'alimentation, et les arrêts thermiques le refroidissement. Les cliquetis mécaniques sont propres aux disques durs HDD, pas à la RAM."
+        },
+        {
+          "id": "ord-a30",
+          "type": "multiple",
+          "prompt": "Quels sont les trois réflexes clavier prioritaires mis en avant dans la section « Côté sécurité » des raccourcis du guide ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Sélectionne les trois raccourcis de sécurité essentiels recommandés par le guide au quotidien. (Plusieurs réponses)",
+            "Parmi ces raccourcis, lesquels correspondent aux trois réflexes clés de cybersécurité cités dans le guide ? (Plusieurs réponses)"
+          ],
+          "options": [
+            "Win + L dès que l'on quitte son poste",
+            "Ctrl + L pour vérifier l'URL réelle avant de saisir un mot de passe",
+            "Ctrl + Maj + Suppr (ou navigation privée) après usage d'un PC partagé",
+            "Ctrl + B pour chiffrer un texte en gras"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Les trois réflexes cités dans le guide sont Win + L (verrouillage), Ctrl + L (contrôle d'URL) et Ctrl + Maj + Suppr (nettoyage après poste partagé)."
+        },
+        {
+          "id": "ord-a31",
+          "type": "multiple",
+          "prompt": "Quelles associations entre périodes de l'histoire informatique et types de menaces sont exactes selon le guide ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Parmi ces correspondances entre époques technologiques et menaces cyber, lesquelles figurent dans le guide ? (Plusieurs réponses)",
+            "Sélectionne les paires correctes reliant une génération d'ordinateurs à ses risques de sécurité associés. (Plusieurs réponses)"
+          ],
+          "options": [
+            "Années 1980 (PC et disquettes) : premiers virus",
+            "Années 1990-2000 (Internet) : vers et phishing",
+            "Ère des smartphones : applications piégées",
+            "Années 1940 (ENIAC) : hameçonnage assisté par IA générative"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Le guide relie les premiers virus aux PC/disquettes (années 1980), les vers et le phishing à Internet (1990-2000), les applications piégées aux smartphones, et l'hameçonnage assisté par IA à la période actuelle."
+        },
+        {
+          "id": "ord-a32",
+          "type": "multiple",
+          "prompt": "Selon le tableau des unités de mesure en base décimale (base 1 000) du guide, quelles équivalences sont exactes ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles égalités d'unités informatiques respectent le tableau des mesures du guide ? (Plusieurs réponses)",
+            "Sélectionne les conversions correctes issues du tableau des unités de mesure. (Plusieurs réponses)"
+          ],
+          "options": [
+            "1 octet = 8 bits",
+            "1 Ko = 1 000 octets",
+            "1 Go = 1 000 Mo",
+            "1 To = 1 000 Mo"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "1 octet vaut 8 bits, 1 Ko vaut 1 000 octets, 1 Go vaut 1 000 Mo et 1 To vaut 1 000 Go (et non 1 000 Mo)."
+        },
+        {
+          "id": "ord-a33",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le terme français « ordinateur » a été proposé en 1955 pour traduire l'anglais « computer ».",
+          "promptVariants": [
+            "Vrai ou Faux : C'est en 1955 que le mot « ordinateur » a été proposé en français pour traduire « computer ».",
+            "Vrai ou Faux : Le mot français « ordinateur » date de 1955 et traduit le terme anglais « computer »."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le guide indique que le terme « ordinateur » a été proposé en 1955 pour traduire l'anglais computer (« celui qui calcule »)."
+        },
+        {
+          "id": "ord-a34",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Les raccourcis clavier sous macOS et sur clavier AZERTY sont toujours rigoureusement identiques quelle que soit la version de l'OS ou du navigateur.",
+          "promptVariants": [
+            "Vrai ou Faux : Aucun raccourci clavier ne varie jamais selon le système d'exploitation, le navigateur ou la disposition AZERTY/QWERTY.",
+            "Vrai ou Faux : Tous les raccourcis clavier fonctionnent exactement de la même manière sur toutes les versions de macOS, Windows et navigateurs."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Le guide précise explicitement que certains raccourcis (notamment sous macOS, les raccourcis système 48 à 50 et certains caractères sur AZERTY) varient selon la version de l'OS, le navigateur et la disposition du clavier."
+        },
+        {
+          "id": "ord-a35",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le principe « Plug and play » désigne la reconnaissance et l'installation automatiques d'un périphérique dès son branchement.",
+          "promptVariants": [
+            "Vrai ou Faux : Grâce au « Plug and play », un périphérique est automatiquement reconnu et configuré dès qu'on le connecte.",
+            "Vrai ou Faux : L'expression « Plug and play » signifie qu'un ordinateur détecte et installe un périphérique automatiquement au branchement."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Plug and play désigne la reconnaissance et l'installation automatiques d'un périphérique dès qu'il est branché."
+        },
+        {
+          "id": "ord-a36",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : La carte mère relie les principaux composants internes et héberge également la puce du micrologiciel de démarrage (BIOS/UEFI).",
+          "promptVariants": [
+            "Vrai ou Faux : En plus d'interconnecter CPU, RAM et stockage, la carte mère abrite la puce contenant le BIOS ou l'UEFI.",
+            "Vrai ou Faux : La puce du micrologiciel de démarrage (BIOS/UEFI) est située sur la carte mère, qui relie aussi les composants internes."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. La carte mère interconnecte CPU, RAM, stockage, GPU, NIC et alimentation, tout en abritant la puce BIOS/UEFI."
         }
       ],
-      "drawCount": 10
+      "drawCount": 30
     }
   }
 }

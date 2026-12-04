@@ -22,7 +22,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Internet est l'infrastructure réseau mondiale (câbles, routeurs, IP) sur laquelle circulent plusieurs services : e-mails, messagerie, transferts de fichiers et le Web (pages consultées via HTTP/HTTPS).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Comment distingue-t-on Internet du World Wide Web ?",
+            "En quoi Internet et le Web sont-ils deux notions différentes ?"
+          ]
         },
         {
           "id": "web-d2",
@@ -35,7 +39,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Tim Berners-Lee a conçu le Web au CERN en 1989 (avec HTML, HTTP et les URL) pour permettre aux chercheurs de partager des documents reliés par des liens hypertextes.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel chercheur du CERN est à l'origine du World Wide Web en 1989 ?",
+            "À qui doit-on l'invention du Web (WWW) au CERN en 1989 ?"
+          ]
         },
         {
           "id": "web-d3",
@@ -48,7 +56,11 @@
           ],
           "answerIndex": 1,
           "explanation": "HTML (HyperText Markup Language) définit la structure et le sens du contenu d'une page web (balises de titres, textes, listes, liens et formulaires).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "À quoi sert principalement le HTML lors de la création d'une page web ?",
+            "Quelle fonction remplit le langage HTML sur une page web ?"
+          ]
         },
         {
           "id": "web-d4",
@@ -61,7 +73,11 @@
           ],
           "answerIndex": 0,
           "explanation": "CSS (Cascading Style Sheets) gère la présentation visuelle : couleurs, typographie, marges, grilles et adaptation aux écrans mobiles.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel est le rôle du langage CSS dans une page web ?",
+            "Pourquoi utilise-t-on des feuilles de style CSS sur un site web ?"
+          ]
         },
         {
           "id": "web-d5",
@@ -74,7 +90,11 @@
           ],
           "answerIndex": 1,
           "explanation": "JavaScript est le langage client natif des navigateurs web : il permet de réagir aux clics, valider un formulaire ou mettre à jour l'interface sans recharger toute la page.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel langage côté client permet d'ajouter de l'interactivité directement dans le navigateur ?",
+            "Parmi ces langages, lequel est interprété par le navigateur pour animer et rendre interactive une page web ?"
+          ]
         },
         {
           "id": "web-d6",
@@ -87,7 +107,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Le client est l'appareil et le navigateur qui formulent une demande (requête) au serveur et affichent le résultat reçu.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Lorsque tu ouvres un site web, quel élément joue le rôle du « client » ?",
+            "Dans le modèle client-serveur, que désigne le terme « client » lors de la navigation ?"
+          ]
         },
         {
           "id": "web-d7",
@@ -100,7 +124,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Une URL (Uniform Resource Locator) est l'adresse complète permettant de localiser une ressource précise sur le Web (protocole, domaine, chemin).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "À quoi correspond le sigle URL sur le Web ?",
+            "Quelle est la signification exacte de l'acronyme URL ?"
+          ]
         },
         {
           "id": "web-d8",
@@ -113,7 +141,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Le DNS (Domain Name System) joue le rôle d'annuaire d'Internet : il associe des noms de domaine mémorisables par l'humain aux adresses IP utilisées par les machines.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle est la fonction essentielle du DNS sur Internet ?",
+            "Quel rôle joue le Domain Name System (DNS) lors de l'accès à un site ?"
+          ]
         },
         {
           "id": "web-d9",
@@ -126,7 +158,11 @@
           ],
           "answerIndex": 1,
           "explanation": "HTTPS ajoute une couche de chiffrement TLS (Transport Layer Security) au protocole HTTP, protégeant la confidentialité et l'intégrité des données en transit.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle protection supplémentaire apporte le « S » de HTTPS face à HTTP ?",
+            "En quoi le protocole HTTPS se distingue-t-il du protocole HTTP simple ?"
+          ]
         },
         {
           "id": "web-d10",
@@ -139,7 +175,11 @@
           ],
           "answerIndex": 1,
           "explanation": "La base de données conserve de manière structurée et persistante les données métier d'un site (comptes, contenus, historiques), généralement interrogées via SQL ou des API.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "À quoi sert une base de données au sein d'un site ou d'une application web ?",
+            "Quelle fonction assure la base de données dans le fonctionnement d'une application web ?"
+          ]
         },
         {
           "id": "web-d11",
@@ -150,7 +190,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. CSS (via les media queries, Flexbox et Grid) adapte la mise en page à la largeur de chaque écran."
+          "explanation": "Vrai. CSS (via les media queries, Flexbox et Grid) adapte la mise en page à la largeur de chaque écran.",
+          "promptVariants": [
+            "Vrai ou Faux : Grâce au CSS, un site web peut ajuster automatiquement sa mise en page selon la taille de l'écran (smartphone, tablette, PC).",
+            "Vrai ou Faux : Le responsive design s'appuie sur le langage CSS pour rendre un site lisible sur mobile comme sur ordinateur."
+          ]
         },
         {
           "id": "web-d12",
@@ -161,7 +205,11 @@
             "Faux"
           ],
           "answerIndex": 1,
-          "explanation": "Faux. Le navigateur est le client qui envoie les requêtes ; le serveur web est la machine distante qui héberge et renvoie les pages."
+          "explanation": "Faux. Le navigateur est le client qui envoie les requêtes ; le serveur web est la machine distante qui héberge et renvoie les pages.",
+          "promptVariants": [
+            "Vrai ou Faux : Chrome ou Firefox sont des serveurs web chargés d'héberger les sites.",
+            "Vrai ou Faux : Dans l'architecture du Web, un navigateur comme Firefox joue le rôle de serveur."
+          ]
         },
         {
           "id": "web-d13",
@@ -178,7 +226,11 @@
             1,
             2
           ],
-          "explanation": "HTML (structure), CSS (style) et JavaScript (interactivité) constituent le trio exécuté par le navigateur. SQL s'exécute côté base de données/serveur."
+          "explanation": "HTML (structure), CSS (style) et JavaScript (interactivité) constituent le trio exécuté par le navigateur. SQL s'exécute côté base de données/serveur.",
+          "promptVariants": [
+            "Quels langages sont lus et exécutés directement par le navigateur de l'utilisateur ? (Plusieurs réponses)",
+            "Sélectionnez les langages dits « frontend » qui fonctionnent côté client dans le navigateur : (Plusieurs réponses)"
+          ]
         },
         {
           "id": "web-d14",
@@ -191,7 +243,11 @@
             "BIOS"
           ],
           "answerIndex": 0,
-          "explanation": "HTTP (HyperText Transfer Protocol) et sa version chiffrée HTTPS assurent le dialogue entre le navigateur et le serveur web."
+          "explanation": "HTTP (HyperText Transfer Protocol) et sa version chiffrée HTTPS assurent le dialogue entre le navigateur et le serveur web.",
+          "promptVariants": [
+            "Quel protocole assure l'échange des pages web entre le navigateur client et le serveur ?",
+            "Par quel protocole transitent les pages web demandées par un navigateur à un serveur ?"
+          ]
         },
         {
           "id": "web-d15",
@@ -204,7 +260,11 @@
             "Le nom du navigateur"
           ],
           "answerIndex": 0,
-          "explanation": "«.ga » est le domaine de premier niveau national (ccTLD) attribué au Gabon."
+          "explanation": "«.ga » est le domaine de premier niveau national (ccTLD) attribué au Gabon.",
+          "promptVariants": [
+            "Que désigne le suffixe « .ga » à la fin du nom de domaine « https://www.exemple.ga » ?",
+            "Dans l'adresse « https://www.exemple.ga », à quoi correspond la terminaison « .ga » ?"
+          ]
         }
       ],
       "drawCount": 10
@@ -212,7 +272,7 @@
     "intermediaire": {
       "label": "Intermédiaire",
       "passThreshold": 75,
-      "durationHint": "12 min",
+      "durationHint": "15 min",
       "questions": [
         {
           "id": "web-i1",
@@ -225,7 +285,11 @@
           ],
           "answerIndex": 2,
           "explanation": "Dans une URL, « https » est le protocole, « ecole.ga » le nom de domaine, « 443 » le port, « /cours/intro » le chemin de la ressource et « ?module=2 » la chaîne de requête (query string).",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Parmi les segments de l'URL « https://ecole.ga:443/cours/intro?module=2 », lequel correspond au chemin (path) ?",
+            "Dans l'adresse « https://ecole.ga:443/cours/intro?module=2 », quelle partie indique le chemin de la ressource ?"
+          ]
         },
         {
           "id": "web-i2",
@@ -238,7 +302,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Un site statique sert des fichiers pré-construits identiques pour chaque visiteur ; un site dynamique assemble la réponse à la demande selon l'utilisateur, ses droits ou les données en base.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Comment différencie-t-on un site statique d'un site dynamique ?",
+            "En quoi le fonctionnement d'un site web dynamique diffère-t-il de celui d'un site statique ?"
+          ]
         },
         {
           "id": "web-i3",
@@ -251,7 +319,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Les codes 2xx indiquent un succès (200 OK), 3xx une redirection, 4xx une erreur côté client (404 Not Found = page introuvable, 403 Forbidden = accès interdit) et 5xx une erreur côté serveur.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "À quelle situation correspond la réponse HTTP 404 envoyée par un serveur web ?",
+            "Que veut dire un serveur lorsqu'il renvoie le code HTTP 404 ?"
+          ]
         },
         {
           "id": "web-i4",
@@ -264,7 +336,11 @@
           ],
           "answerIndex": 0,
           "explanation": "GET récupère une ressource sans modifier l'état du serveur (paramètres en URL) ; POST transmet des données dans le corps (body) pour créer ou soumettre une action.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "En quoi une méthode HTTP GET se distingue-t-elle d'une méthode HTTP POST ?",
+            "Comment différencier l'usage d'une requête GET et celui d'une requête POST en HTTP ?"
+          ]
         },
         {
           "id": "web-i5",
@@ -277,7 +353,11 @@
           ],
           "answerIndex": 0,
           "explanation": "TCP découpe les messages en paquets numérotés, gère les accusés de réception et réexpédie les paquets perdus, garantissant la fiabilité au-dessus d'IP.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel protocole garantit le découpage en paquets et la remise fiable des données lors du chargement d'une page web ?",
+            "Sur quel protocole de transport fiable repose le Web pour découper les données et vérifier leur réception ?"
+          ]
         },
         {
           "id": "web-i6",
@@ -290,7 +370,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Tout code client (HTML, CSS, JavaScript) est téléchargé et inspectable dans les DevTools du navigateur. La logique sensible (contrôle d'accès, secrets, requêtes SQL) doit donc rester côté serveur.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Pour quelle raison la logique sensible doit-elle être codée côté serveur plutôt qu'en JavaScript dans le navigateur ?",
+            "Qu'est-ce qui rend les langages backend plus adaptés que le JavaScript client pour protéger la logique métier ?"
+          ]
         },
         {
           "id": "web-i7",
@@ -303,7 +387,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Une API expose des points d'accès normalisés permettant à des clients (navigateurs, applications mobiles, services tiers) d'échanger des données structurées avec un serveur.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quel est le rôle principal d'une API dans le développement web actuel ?",
+            "Pourquoi utilise-t-on une API entre deux logiciels ou entre une application et un serveur ?"
+          ]
         },
         {
           "id": "web-i8",
@@ -316,7 +404,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le front-end couvre tout ce qui s'exécute et s'affiche côté utilisateur ; le back-end orchestre les traitements, l'authentification, les API et la persistance côté serveur.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Comment se répartissent les missions entre un développeur front-end et un développeur back-end ?",
+            "Qu'est-ce qui distingue le travail du développeur front-end de celui du développeur back-end ?"
+          ]
         },
         {
           "id": "web-i9",
@@ -329,7 +421,11 @@
           ],
           "answerIndex": 0,
           "explanation": "L'UX (User Experience) optimise la facilité d'usage et l'architecture des parcours ; l'UI (User Interface) donne forme visuelle et graphique à ces écrans.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Comment distingue-t-on les responsabilités de l'UX Designer et celles de l'UI Designer ?",
+            "Quelle différence de mission existe-t-il entre un UX Designer et un UI Designer ?"
+          ]
         },
         {
           "id": "web-i10",
@@ -342,7 +438,11 @@
           ],
           "answerIndex": 1,
           "explanation": "HTTP étant sans état (stateless), les cookies permettent au navigateur de renvoyer un jeton ou une préférence à chaque requête vers un même domaine.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "À quoi correspond un cookie déposé par un site web dans votre navigateur ?",
+            "Quelle est la définition et l'utilité d'un cookie HTTP ?"
+          ]
         },
         {
           "id": "web-i11",
@@ -359,7 +459,11 @@
             1,
             2
           ],
-          "explanation": "HTTPS utilise TLS sur le port 443 pour chiffrer les échanges et authentifier le domaine via un certificat ; il ne garantit pas l'absence de bugs applicatifs."
+          "explanation": "HTTPS utilise TLS sur le port 443 pour chiffrer les échanges et authentifier le domaine via un certificat ; il ne garantit pas l'absence de bugs applicatifs.",
+          "promptVariants": [
+            "Parmi ces propositions, lesquelles décrivent exactement le fonctionnement de HTTPS ? (Plusieurs réponses)",
+            "Sélectionnez les propriétés vraies concernant le protocole HTTPS : (Plusieurs réponses)"
+          ]
         },
         {
           "id": "web-i12",
@@ -376,7 +480,11 @@
             2,
             3
           ],
-          "explanation": "Les codes 4xx (403, 404) indiquent une erreur côté client et 5xx (500) une erreur côté serveur. 200 OK indique un succès."
+          "explanation": "Les codes 4xx (403, 404) indiquent une erreur côté client et 5xx (500) une erreur côté serveur. 200 OK indique un succès.",
+          "promptVariants": [
+            "Quels codes de réponse HTTP indiquent qu'une erreur s'est produite côté client ou côté serveur ? (Plusieurs réponses)",
+            "Identifiez les codes de statut HTTP correspondant à des situations d'erreur : (Plusieurs réponses)"
+          ]
         },
         {
           "id": "web-i13",
@@ -387,7 +495,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. Les paramètres d'une requête GET apparaissent dans la barre d'adresse, l'historique et les journaux serveur ; on utilise POST dans le corps chiffré HTTPS."
+          "explanation": "Vrai. Les paramètres d'une requête GET apparaissent dans la barre d'adresse, l'historique et les journaux serveur ; on utilise POST dans le corps chiffré HTTPS.",
+          "promptVariants": [
+            "Vrai ou Faux : Comme une requête GET place ses paramètres dans l'URL, il est déconseillé de l'utiliser pour transmettre un mot de passe.",
+            "Vrai ou Faux : Envoyer un mot de passe via une requête HTTP GET est une mauvaise pratique car les paramètres apparaissent dans l'URL."
+          ]
         },
         {
           "id": "web-i14",
@@ -398,7 +510,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. JSON (JavaScript Object Notation) est léger, lisible et universellement supporté par les navigateurs et serveurs."
+          "explanation": "Vrai. JSON (JavaScript Object Notation) est léger, lisible et universellement supporté par les navigateurs et serveurs.",
+          "promptVariants": [
+            "Vrai ou Faux : Les API web modernes s'appuient très fréquemment sur le format JSON pour transmettre des données structurées.",
+            "Vrai ou Faux : JSON figure parmi les standards les plus répandus pour l'échange de données dans les API web."
+          ]
         },
         {
           "id": "web-i15",
@@ -411,15 +527,142 @@
             "53"
           ],
           "answerIndex": 0,
-          "explanation": "HTTP utilise par défaut le port 80, HTTPS le port 443, SSH le port 22 et DNS le port 53."
+          "explanation": "HTTP utilise par défaut le port 80, HTTPS le port 443, SSH le port 22 et DNS le port 53.",
+          "promptVariants": [
+            "Sur quel port TCP par défaut fonctionne le protocole HTTP sans chiffrement ?",
+            "Quel port réseau est attribué de manière standard au protocole HTTP en clair ?"
+          ]
+        },
+        {
+          "id": "web-i16",
+          "type": "single",
+          "prompt": "Dans une architecture web à trois niveaux, quels sont les trois étages qui la composent ?",
+          "promptVariants": [
+            "Comment s'organise une architecture web classique à trois niveaux ?",
+            "Quels sont les trois composants d'une architecture à trois niveaux sur le Web ?"
+          ],
+          "options": [
+            "Présentation (client/navigateur), Traitement (serveur d'application) et Données (serveur de base de données)",
+            "Câble sous-marin, Routeur domestique et Imprimante réseau",
+            "HTML, CSS et Fichier image PNG",
+            "Navigateur Chrome, Moteur de recherche Google et Extension PDF"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'architecture à trois niveaux sépare l'affichage côté client (présentation), la logique métier (serveur d'application) et le stockage persistant (base de données)."
+        },
+        {
+          "id": "web-i17",
+          "type": "single",
+          "prompt": "Au Gabon, quel est le rôle du point d'échange Internet GABIX ?",
+          "promptVariants": [
+            "À quoi sert l'infrastructure GABIX dans l'écosystème numérique gabonais ?",
+            "Quelle fonction remplit le point d'échange Internet (IXP) GABIX pour les opérateurs au Gabon ?"
+          ],
+          "options": [
+            "Permettre aux opérateurs gabonais d'échanger directement leur trafic local sans passer par l'étranger",
+            "Fabriquer des smartphones et des cartes mères à Libreville",
+            "Remplacer tous les navigateurs web par un logiciel unique",
+            "Supprimer le besoin de chiffrement HTTPS sur les sites publics"
+          ],
+          "answerIndex": 0,
+          "explanation": "Un IXP comme GABIX (relancé en 2026 entre Gabon Telecom et Airtel Gabon) permet d'échanger le trafic national localement, réduisant la latence et les coûts internationaux."
+        },
+        {
+          "id": "web-i18",
+          "type": "single",
+          "prompt": "Qu'est-ce qui caractérise un logiciel en mode SaaS (Software as a Service) ?",
+          "promptVariants": [
+            "Comment définit-on une application SaaS dans le cloud ?",
+            "Quel est le principe d'un service SaaS utilisé au quotidien ?"
+          ],
+          "options": [
+            "Un logiciel utilisé directement dans le navigateur via Internet, sans installation locale sur l'ordinateur",
+            "Un programme qui ne fonctionne que sur un câble USB sans connexion réseau",
+            "Un composant matériel installé dans le processeur",
+            "Un éditeur de texte brut fonctionnant uniquement hors ligne"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le SaaS (Software as a Service) désigne des logiciels hébergés dans le cloud (ex. Gmail, Google Drive, Slack) et accessibles directement depuis un navigateur web."
+        },
+        {
+          "id": "web-i19",
+          "type": "multiple",
+          "prompt": "Parmi ces langages ou environnements, lesquels s'exécutent côté serveur (backend) ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels langages parmi cette liste permettent de programmer la logique backend sur un serveur web ? (Plusieurs réponses)",
+            "Sélectionnez les technologies exécutées côté serveur et invisibles pour le navigateur client : (Plusieurs réponses)"
+          ],
+          "options": [
+            "PHP",
+            "Python",
+            "Node.js",
+            "HTML"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "PHP, Python et Node.js s'exécutent côté serveur pour traiter la logique métier et interroger la base de données ; HTML est interprété côté client par le navigateur."
+        },
+        {
+          "id": "web-i20",
+          "type": "multiple",
+          "prompt": "Quels sont les trois piliers de la triade CID en cybersécurité ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Que désigne l'acronyme CID (CIA en anglais) représentant les trois objectifs fondamentaux de la sécurité ? (Plusieurs réponses)",
+            "Sélectionnez les trois propriétés essentielles protégées par la triade CID : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Confidentialité",
+            "Intégrité",
+            "Disponibilité",
+            "Décentralisation"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "La triade CID regroupe la Confidentialité (accès réservé aux personnes autorisées), l'Intégrité (données non altérées) et la Disponibilité (service accessible quand on en a besoin)."
+        },
+        {
+          "id": "web-i21",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : La présence du cadenas HTTPS dans la barre d'adresse garantit qu'un site web est forcément honnête et sans danger.",
+          "promptVariants": [
+            "Vrai ou Faux : Dès qu'un site affiche un cadenas HTTPS, on peut être certain qu'il ne s'agit pas d'un site frauduleux.",
+            "Vrai ou Faux : Le cadenas HTTPS prouve à lui seul la légitimité et l'honnêteté commerciale d'un site web."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Le cadenas indique que la connexion est chiffrée via TLS et liée à un certificat pour ce domaine, mais un site de phishing peut aussi obtenir un certificat HTTPS. Il faut toujours vérifier le nom de domaine complet."
+        },
+        {
+          "id": "web-i22",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le format IPv4 étant aujourd'hui saturé avec environ 4,3 milliards d'adresses, IPv6 a été conçu pour absorber la croissance mondiale des appareils connectés.",
+          "promptVariants": [
+            "Vrai ou Faux : L'épuisement des adresses IPv4 a motivé le déploiement d'IPv6, qui offre un nombre quasi illimité d'adresses.",
+            "Vrai ou Faux : IPv6 remplace progressivement IPv4 parce que les 4,3 milliards d'adresses IPv4 ne suffisent plus."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. IPv4 ne permet qu'environ 4,3 milliards d'adresses, alors qu'IPv6 (codé sur 128 bits en groupes hexadécimaux) offre environ 3,4 x 10^38 adresses."
         }
       ],
-      "drawCount": 10
+      "drawCount": 15
     },
     "avance": {
       "label": "Avancé",
       "passThreshold": 80,
-      "durationHint": "15 min",
+      "durationHint": "30 min",
       "questions": [
         {
           "id": "web-a1",
@@ -432,7 +675,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Le navigateur doit d'abord obtenir l'IP via DNS, établir la connexion TCP (port 443), négocier la session chiffrée TLS (vérification du certificat) puis échanger les requêtes et réponses HTTP.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Lorsqu'on accède à « https://banque-exemple.ga », quelle séquence d'étapes réseau se déroule dans le bon ordre ?",
+            "Dans quel ordre chronologique s'enchaînent les opérations réseau quand un navigateur charge « https://banque-exemple.ga » ?"
+          ]
         },
         {
           "id": "web-a2",
@@ -445,7 +692,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Tout contrôle effectué uniquement côté client peut être contourné. Le serveur doit toujours recalculer les prix, vérifier les droits et valider les entrées reçues.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Si une boutique en ligne vérifie le montant à payer uniquement en JavaScript côté navigateur avant l'envoi au serveur, quelle vulnérabilité majeure apparaît ?",
+            "Quel danger présente un site marchand qui délègue le contrôle du prix final au seul code JavaScript exécuté chez le client ?"
+          ]
         },
         {
           "id": "web-a3",
@@ -458,7 +709,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Lorsque l'application concatène directement une saisie utilisateur dans une requête SQL sans requête préparée, un attaquant peut lire, modifier ou supprimer des données en base.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "En quoi consiste une vulnérabilité de type injection SQL (SQLi) ?",
+            "Comment fonctionne une attaque par injection SQL ciblant une application web ?"
+          ]
         },
         {
           "id": "web-a4",
@@ -471,7 +726,11 @@
           ],
           "answerIndex": 0,
           "explanation": "Une vulnérabilité XSS permet d'injecter du JavaScript exécuté dans le contexte du navigateur de la victime, exposant ses cookies de session ou ses actions sur le site.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Comment se caractérise une attaque XSS (Cross-Site Scripting) sur un site web ?",
+            "Quel est le principe technique d'une vulnérabilité Cross-Site Scripting (XSS) ?"
+          ]
         },
         {
           "id": "web-a5",
@@ -484,7 +743,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Le certificat TLS lie cryptographiquement une clé publique à un nom de domaine. Une incohérence signale soit une erreur de configuration grave, soit une interception/usurpation.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Face à une alerte du navigateur signalant un certificat TLS invalide pour le domaine d'une banque, quelle est l'hypothèse prioritaire ?",
+            "Que révèle en premier lieu un message d'erreur indiquant que le certificat TLS d'un site sensible ne correspond pas à son adresse ?"
+          ]
         },
         {
           "id": "web-a6",
@@ -497,7 +760,11 @@
           ],
           "answerIndex": 1,
           "explanation": "HttpOnly protège le jeton de session contre la lecture via `document.cookie` (en cas de XSS), tandis que Secure empêche sa fuite en clair sur du HTTP non chiffré.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Quelle protection apportent respectivement les drapeaux « HttpOnly » et « Secure » sur un cookie d'authentification ?",
+            "Dans quel but sécuritaire configure-t-on un cookie de session avec les options « HttpOnly » et « Secure » ?"
+          ]
         },
         {
           "id": "web-a7",
@@ -510,7 +777,11 @@
           ],
           "answerIndex": 2,
           "explanation": "Un nom de domaine se lit de droite à gauche avant le premier slash : « login-gov-ga » n'est ici qu'un sous-domaine créé par le propriétaire de « secure-verify-account.com ».",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Dans l'adresse suspecte « https://login-gov-ga.secure-verify-account.com », quel domaine principal appartient réellement au pirate ?",
+            "En analysant l'URL « https://login-gov-ga.secure-verify-account.com », quel est le vrai nom de domaine racine contrôlé par l'auteur du phishing ?"
+          ]
         },
         {
           "id": "web-a8",
@@ -523,7 +794,11 @@
           ],
           "answerIndex": 1,
           "explanation": "L'OWASP (Open Worldwide Application Security Project) fournit des standards de référence (Top 10, ASVS, guides de test) utilisés par les développeurs et auditeurs de sécurité web.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "À quoi sert l'organisation OWASP et son classement dans le domaine de la sécurité web ?",
+            "Que représente l'OWASP pour les équipes de développement et les auditeurs en cybersécurité ?"
+          ]
         },
         {
           "id": "web-a9",
@@ -536,7 +811,11 @@
           ],
           "answerIndex": 0,
           "explanation": "En production, un reverse proxy (Nginx, Apache, Caddy) expose le port 443, gère les certificats TLS, filtre certaines requêtes et transmet les appels dynamiques au backend applicatif.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Comment se distinguent les rôles d'un reverse proxy (Nginx/Apache) et d'un serveur applicatif (Node/Django) en production ?",
+            "Dans une architecture web, quelle fonction remplit un reverse proxy par rapport au serveur applicatif ?"
+          ]
         },
         {
           "id": "web-a10",
@@ -549,7 +828,11 @@
           ],
           "answerIndex": 1,
           "explanation": "Le chiffrement HTTPS reste indispensable même sur connexion lente ; sur poste partagé, la vérification de l'URL et la fermeture/effacement de session protègent contre le vol de compte.",
-          "type": "single"
+          "type": "single",
+          "promptVariants": [
+            "Sur un ordinateur partagé ou une connexion limitée, quelle habitude concilie efficacité et protection des comptes ?",
+            "Quelle conduite adopter sur un poste public avec un débit réduit pour préserver à la fois l'accès au service et la sécurité ?"
+          ]
         },
         {
           "id": "web-a11",
@@ -566,7 +849,11 @@
             1,
             2
           ],
-          "explanation": "Les requêtes préparées séparent le code SQL des données utilisateur ; la validation serveur et le moindre privilège en base réduisent l'impact résiduel."
+          "explanation": "Les requêtes préparées séparent le code SQL des données utilisateur ; la validation serveur et le moindre privilège en base réduisent l'impact résiduel.",
+          "promptVariants": [
+            "Parmi ces pratiques, lesquelles permettent de prévenir ou limiter les attaques par injection SQL ? (Plusieurs réponses)",
+            "Sélectionnez les défenses efficaces face aux vulnérabilités d'injection SQL : (Plusieurs réponses)"
+          ]
         },
         {
           "id": "web-a12",
@@ -583,7 +870,11 @@
             1,
             2
           ],
-          "explanation": "HttpOnly, Secure, SameSite et HTTPS protègent le jeton de session ; stocker des secrets en clair dans localStorage expose aux failles XSS."
+          "explanation": "HttpOnly, Secure, SameSite et HTTPS protègent le jeton de session ; stocker des secrets en clair dans localStorage expose aux failles XSS.",
+          "promptVariants": [
+            "Quelles bonnes pratiques réduisent le risque de détournement de session utilisateur ? (Plusieurs réponses)",
+            "Parmi ces mesures, lesquelles renforcent la sécurité des sessions web contre le vol ? (Plusieurs réponses)"
+          ]
         },
         {
           "id": "web-a13",
@@ -594,7 +885,11 @@
             "Faux"
           ],
           "answerIndex": 1,
-          "explanation": "Faux. Un attaquant peut contourner le navigateur ou modifier les requêtes HTTP ; toute validation doit impérativement être refaite côté serveur."
+          "explanation": "Faux. Un attaquant peut contourner le navigateur ou modifier les requêtes HTTP ; toute validation doit impérativement être refaite côté serveur.",
+          "promptVariants": [
+            "Vrai ou Faux : Si un formulaire est déjà vérifié par du JavaScript côté client, le serveur n'a plus besoin de contrôler les données envoyées.",
+            "Vrai ou Faux : Un contrôle de saisie en JavaScript dans le navigateur rend toute validation côté serveur superflue."
+          ]
         },
         {
           "id": "web-a14",
@@ -605,7 +900,11 @@
             "Faux"
           ],
           "answerIndex": 0,
-          "explanation": "Vrai. L'échappement empêche l'interprétation de balises injectées et la CSP restreint l'origine des scripts exécutables par le navigateur."
+          "explanation": "Vrai. L'échappement empêche l'interprétation de balises injectées et la CSP restreint l'origine des scripts exécutables par le navigateur.",
+          "promptVariants": [
+            "Vrai ou Faux : Pour réduire l'impact des failles XSS, on combine l'échappement des données affichées en HTML avec une politique Content-Security-Policy (CSP).",
+            "Vrai ou Faux : L'utilisation d'une CSP et l'échappement des sorties HTML sont des mesures reconnues contre le Cross-Site Scripting (XSS)."
+          ]
         },
         {
           "id": "web-a15",
@@ -618,10 +917,387 @@
             "Overclocking"
           ],
           "answerIndex": 0,
-          "explanation": "La faille CSRF exploite l'envoi automatique des cookies par le navigateur ; on s'en protège avec des jetons anti-CSRF et l'attribut SameSite."
+          "explanation": "La faille CSRF exploite l'envoi automatique des cookies par le navigateur ; on s'en protège avec des jetons anti-CSRF et l'attribut SameSite.",
+          "promptVariants": [
+            "Comment nomme-t-on l'attaque qui exploite une session ouverte pour faire exécuter une requête non voulue par le navigateur de la victime ?",
+            "Quel type de vulnérabilité amène le navigateur d'un utilisateur connecté à déclencher à son insu une action sur un site tiers ?"
+          ]
+        },
+        {
+          "id": "web-a16",
+          "type": "single",
+          "prompt": "Dans le classement OWASP Top 10 (édition 2025), quelle famille de vulnérabilités occupe la première place ?",
+          "promptVariants": [
+            "Quel risque applicatif figure au rang 1 de l'OWASP Top 10:2025 ?",
+            "Selon l'édition 2025 de l'OWASP Top 10, quelle est la vulnérabilité web la plus critique en tête de classement ?"
+          ],
+          "options": [
+            "Broken Access Control (Contrôle d'accès défaillant)",
+            "Mishandling of Exceptional Conditions (Mauvaise gestion des erreurs)",
+            "Security Logging & Alerting Failures (Défaillances de journalisation)",
+            "Insecure Design (Conception non sécurisée)"
+          ],
+          "answerIndex": 0,
+          "explanation": "Broken Access Control (contrôle d'accès défaillant) est numéro 1 dans l'OWASP Top 10:2025 : il permet à un utilisateur d'accéder à des données ou actions qui devraient lui être interdites."
+        },
+        {
+          "id": "web-a17",
+          "type": "single",
+          "prompt": "Dans l'OWASP Top 10:2025, que recouvre le risque classé au 3e rang intitulé « Software Supply Chain Failures » ?",
+          "promptVariants": [
+            "À quoi correspond la catégorie « Software Supply Chain Failures » (failles de la chaîne logicielle) dans l'OWASP Top 10:2025 ?",
+            "Quel type de menace désigne « Software Supply Chain Failures » au rang 3 de l'OWASP Top 10:2025 ?"
+          ],
+          "options": [
+            "La compromission d'une bibliothèque, dépendance tierce ou brique intégrée dans l'application",
+            "Une panne de climatisation dans un datacenter local",
+            "L'oubli du câble d'alimentation d'un routeur Wi-Fi",
+            "L'utilisation d'une police de caractères non libre en CSS"
+          ],
+          "answerIndex": 0,
+          "explanation": "Les failles de la chaîne logicielle (Software Supply Chain Failures) surviennent lorsqu'une dépendance, un paquet ou un composant tiers utilisé par l'application est compromis ou vulnérable."
+        },
+        {
+          "id": "web-a18",
+          "type": "single",
+          "prompt": "En septembre 2026, suite à l'annonce de plus de 900 000 alertes de cybersécurité visant l'État gabonais, quelle distinction essentielle l'ANINF a-t-elle rappelée ?",
+          "promptVariants": [
+            "Quelle différence fondamentale distingue une « alerte » d'une « intrusion », comme l'a rappelé l'ANINF en septembre 2026 ?",
+            "Pourquoi l'ANINF précise-t-elle qu'« une alerte n'est pas une intrusion » lors de la surveillance des systèmes ?"
+          ],
+          "options": [
+            "Une alerte est un signal de détection (scan, tentative) émis par une sonde, tandis qu'une intrusion est une compromission réussie",
+            "Une alerte signifie que le serveur est définitivement détruit, alors qu'une intrusion est une simple mise à jour",
+            "Une alerte concerne uniquement le matériel électrique et une intrusion concerne uniquement le CSS",
+            "Il n'y a aucune différence : chaque alerte correspond à un vol effectif de base de données"
+          ],
+          "answerIndex": 0,
+          "explanation": "Une alerte est un signal d'activité suspecte détecté par un outil de surveillance ; une intrusion désigne un accès non autorisé effectivement réussi."
+        },
+        {
+          "id": "web-a19",
+          "type": "single",
+          "prompt": "Comment se répartissent les missions entre un SOC (Security Operations Center) et un CSIRT ?",
+          "promptVariants": [
+            "Quelle différence de rôle sépare un SOC d'une équipe CSIRT en cybersécurité ?",
+            "Dans la gestion des cybermenaces, quelles sont les responsabilités respectives du SOC et du CSIRT ?"
+          ],
+          "options": [
+            "Le SOC surveille les alertes en continu et qualifie les signaux ; le CSIRT intervient pour contenir les incidents confirmés et restaurer les services",
+            "Le SOC rédige le HTML du site et le CSIRT choisit les couleurs CSS",
+            "Le CSIRT vend les noms de domaine tandis que le SOC fabrique les câbles sous-marins",
+            "Le SOC remplace les mots de passe des utilisateurs et le CSIRT désactive le pare-feu"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le SOC assure la détection et la surveillance continue des alertes, tandis que le CSIRT (Computer Security Incident Response Team) gère la réponse aux incidents confirmés."
+        },
+        {
+          "id": "web-a20",
+          "type": "single",
+          "prompt": "Quel double avantage stratégique apporte l'hébergement d'un service public gabonais au Data Center national souverain de Nkok (certifié Tier III) relié à GABIX ?",
+          "promptVariants": [
+            "Pourquoi héberger des données publiques au Data Center de Nkok via GABIX améliore-t-il à la fois la performance et la gouvernance ?",
+            "Quels bénéfices techniques et juridiques offre le Data Center souverain de Nkok couplé au point d'échange GABIX ?"
+          ],
+          "options": [
+            "Une latence fortement réduite (souvent moins de 15 ms contre plus de 120 ms vers l'Europe) et la souveraineté des données sous juridiction gabonaise",
+            "La suppression totale des mots de passe et du protocole HTTPS",
+            "L'exécution automatique du code SQL directement dans le navigateur client",
+            "La transformation des adresses IPv6 en adresses MAC"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le Data Center national de Nkok (inauguré en juillet 2026) couplé à GABIX réduit la latence réseau locale et garantit que les données stratégiques restent sur le territoire et sous la loi gabonaise."
+        },
+        {
+          "id": "web-a21",
+          "type": "single",
+          "prompt": "À quoi sert le dispositif SecBOM (Security Bill of Materials) déployé par l'ANINF au Gabon depuis juin 2025 ?",
+          "promptVariants": [
+            "Quel est l'objectif principal du SecBOM mis en place par l'ANINF ?",
+            "Dans le dispositif gabonais de cybersécurité, quelle fonction remplit le SecBOM ?"
+          ],
+          "options": [
+            "Inventorier les actifs numériques critiques de l'État et leurs composants pour mieux gérer les risques et la conformité",
+            "Remplacer le protocole TCP/IP par du FTP non chiffré",
+            "Générer automatiquement des sites WordPress sans base de données",
+            "Bloquer l'accès aux moteurs de recherche sur les smartphones"
+          ],
+          "answerIndex": 0,
+          "explanation": "SecBOM permet de dresser un inventaire structuré des actifs numériques critiques de l'État afin d'identifier les composants exposés et d'appliquer les référentiels (ISO 27001, NIST, CIS Controls)."
+        },
+        {
+          "id": "web-a22",
+          "type": "single",
+          "prompt": "Selon le principe de défense en profondeur dans une architecture à trois niveaux, pourquoi la base de données ne doit-elle jamais être exposée directement sur Internet ?",
+          "promptVariants": [
+            "Pourquoi isole-t-on le serveur de base de données d'Internet dans une architecture web à trois niveaux ?",
+            "Quel principe de sécurité justifie que seul le serveur d'application puisse interroger la base de données ?"
+          ],
+          "options": [
+            "Pour réduire la surface d'attaque et empêcher des requêtes directes depuis l'extérieur en cas de compromission d'une couche frontale",
+            "Parce que le langage SQL ne fonctionne pas sur des câbles en fibre optique",
+            "Pour obliger les visiteurs à utiliser le port 21 en FTP",
+            "Parce qu'une base de données ne peut pas stocker plus de 100 lignes si elle est en ligne"
+          ],
+          "answerIndex": 0,
+          "explanation": "Empiler les barrières (défense en profondeur) évite qu'un attaquant puisse atteindre directement les données critiques depuis Internet sans franchir le serveur web et le serveur applicatif."
+        },
+        {
+          "id": "web-a23",
+          "type": "single",
+          "prompt": "Pourquoi les mots de passe des utilisateurs doivent-ils être stockés en base de données sous forme de hachage cryptographique et jamais en clair ?",
+          "promptVariants": [
+            "Quel avantage sécuritaire offre le hachage cryptographique des mots de passe en base de données ?",
+            "Pour quelle raison transforme-t-on un mot de passe par hachage irréversible avant de l'enregistrer côté serveur ?"
+          ],
+          "options": [
+            "Le hachage étant irréversible, une fuite de la base de données ne révèle pas directement les mots de passe en clair",
+            "Le hachage permet au navigateur d'afficher le mot de passe en couleur dans le CSS",
+            "Le hachage supprime le besoin de certificat TLS pour le protocole HTTPS",
+            "Le hachage réduit la taille des images PNG stockées sur le serveur"
+          ],
+          "answerIndex": 0,
+          "explanation": "Un hachage cryptographique produit une empreinte irréversible : lors d'une fuite de base de données, les attaquants ne récupèrent pas immédiatement les mots de passe en clair."
+        },
+        {
+          "id": "web-a24",
+          "type": "single",
+          "prompt": "Comment doit-on gérer les secrets applicatifs (clés API, identifiants de base de données) lorsqu'on utilise un dépôt Git / GitHub ?",
+          "promptVariants": [
+            "Quelle bonne pratique évite d'exposer des mots de passe ou clés API lors du partage de code sur Git / GitHub ?",
+            "Où faut-il isoler les secrets d'une application web pour ne pas les publier dans le code source sur Git ?"
+          ],
+          "options": [
+            "Les placer dans des variables d'environnement (ex. un fichier .env exclu du dépôt Git)",
+            "Les écrire en commentaires dans le fichier HTML envoyé au navigateur",
+            "Les enregistrer dans un dépôt public avec le nom « secrets.txt »",
+            "Les intégrer directement dans le code JavaScript côté client"
+          ],
+          "answerIndex": 0,
+          "explanation": "Les secrets doivent être stockés dans des variables d'environnement (fichier .env ignoré par Git) afin de ne jamais apparaître dans l'historique du dépôt ni dans le code client."
+        },
+        {
+          "id": "web-a25",
+          "type": "single",
+          "prompt": "Dans quels cas privilégie-t-on le protocole de transport UDP plutôt que TCP ?",
+          "promptVariants": [
+            "Pour quels types d'usages réseau choisit-on UDP à la place de TCP ?",
+            "Quand le protocole UDP est-il plus adapté que TCP malgré l'absence d'accusé de réception ?"
+          ],
+          "options": [
+            "Pour les appels vidéo, jeux en ligne, streaming ou requêtes DNS où la rapidité prime sur la réémission de paquets perdus",
+            "Pour transférer des fichiers bancaires chiffrés en SFTP",
+            "Pour afficher des pages HTML statiques nécessitant un ordre strict sans aucune perte",
+            "Pour remplacer le certificat TLS d'un serveur web"
+          ],
+          "answerIndex": 0,
+          "explanation": "UDP envoie les paquets rapidement sans attendre d'accusé de réception, ce qui convient au temps réel (appels vidéo, streaming, jeux) et aux courtes requêtes DNS."
+        },
+        {
+          "id": "web-a26",
+          "type": "single",
+          "prompt": "Quelle différence distingue la mission d'un testeur d'intrusion (pentester) de celle d'un profil DevSecOps ?",
+          "promptVariants": [
+            "Comment se différencient les rôles d'un pentester et d'un ingénieur DevSecOps ?",
+            "En cybersécurité applicative, quel est le périmètre propre au testeur d'intrusion par rapport au DevSecOps ?"
+          ],
+          "options": [
+            "Le pentester audite légalement une application pour y découvrir des failles ; le DevSecOps intègre la sécurité dès l'écriture et le déploiement du code",
+            "Le pentester agit sans autorisation écrite alors que le DevSecOps répare les câbles sous-marins",
+            "Le DevSecOps gère uniquement les réseaux Wi-Fi domestiques et le pentester dessine les interfaces UI",
+            "Il s'agit exactement du même métier dédié uniquement au support utilisateur"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le pentester réalise des audits d'intrusion autorisés par écrit pour identifier les faiblesses, tandis que le DevSecOps automatise et intègre la sécurité tout au long du cycle de développement."
+        },
+        {
+          "id": "web-a27",
+          "type": "multiple",
+          "prompt": "Que recommande précisément la règle de sauvegarde 3-2-1 ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels principes composent la stratégie de sauvegarde 3-2-1 pour garantir la disponibilité des données ? (Plusieurs réponses)",
+            "Cochez les éléments exacts correspondant à la règle de sauvegarde 3-2-1 : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Conserver au moins 3 copies des données",
+            "Utiliser au moins 2 supports de stockage différents",
+            "Stocker au moins 1 copie hors site (à distance)",
+            "Publier 1 copie en clair sur GitHub"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "La règle 3-2-1 impose 3 copies des données, sur 2 types de supports distincts, dont 1 copie conservée hors site pour résister aux pannes, incendies ou rançongiciels."
+        },
+        {
+          "id": "web-a28",
+          "type": "multiple",
+          "prompt": "Parmi ces protocoles et ports standards, lesquels échangent leurs données en clair par défaut et exposent donc les identifiants ou contenus sur un réseau non fiable ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels protocoles de cette liste fonctionnent sans chiffrement par défaut ? (Plusieurs réponses)",
+            "Identifiez les protocoles qui transmettent les informations en clair lorsqu'ils sont utilisés dans leur version standard non sécurisée : (Plusieurs réponses)"
+          ],
+          "options": [
+            "HTTP (port 80)",
+            "FTP (port 21)",
+            "DNS classique (port 53)",
+            "HTTPS (port 443)"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "HTTP (80), FTP (21) et DNS classique (53) circulent en clair par défaut (d'où le recours à HTTPS, SFTP et DoH/DoT). HTTPS (443) chiffre les échanges via TLS."
+        },
+        {
+          "id": "web-a29",
+          "type": "multiple",
+          "prompt": "Parmi ces comportements, lesquels font partie des huit principes fondamentaux de protection décrits dans le guide ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles bonnes pratiques figurent parmi les huit règles essentielles de cybersécurité du guide ? (Plusieurs réponses)",
+            "Sélectionnez les réflexes recommandés dans les huit principes fondamentaux de protection : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Utiliser des mots de passe longs et uniques par site dans un gestionnaire",
+            "Activer l'authentification à deux facteurs (2FA), en priorité sur la messagerie",
+            "Alerter immédiatement un responsable en cas d'incident ou de doute",
+            "Installer un maximum d'extensions navigateur depuis des sites inconnus"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Les bonnes pratiques incluent des mots de passe uniques en gestionnaire, la 2FA, le signalement rapide des incidents et la limitation des extensions aux sources officielles."
+        },
+        {
+          "id": "web-a30",
+          "type": "multiple",
+          "prompt": "Dans un réseau domestique relié à Internet via une box, quelles affirmations sont exactes concernant l'adressage IP et le DHCP ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Comment fonctionnent les adresses IP et le protocole DHCP au sein d'un foyer connecté ? (Plusieurs réponses)",
+            "Sélectionnez les propositions vraies sur le rôle de la box et du DHCP dans l'attribution des adresses IP : (Plusieurs réponses)"
+          ],
+          "options": [
+            "La box possède une adresse IP publique visible depuis Internet",
+            "Les téléphones et ordinateurs reçoivent des adresses IP privées (souvent 192.168.x.x)",
+            "Le serveur DHCP de la box attribue automatiquement ces adresses locales (ports 67 et 68)",
+            "Chaque smartphone du foyer utilise directement une adresse IPv4 publique dédiée sans passer par la box"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "La box porte l'IP publique côté Internet et son serveur DHCP (ports 67/68) distribue automatiquement des adresses privées (ex. 192.168.x.x) aux équipements du réseau local."
+        },
+        {
+          "id": "web-a31",
+          "type": "multiple",
+          "prompt": "Dans les métiers de la production web, quelles affirmations décrivent correctement le Product Owner (PO), le Product Manager (PM) et l'équipe QA ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles missions correspondent respectivement au Product Owner, au Product Manager et à la QA ? (Plusieurs réponses)",
+            "Parmi ces descriptions des métiers de la production web, lesquelles sont exactes ? (Plusieurs réponses)"
+          ],
+          "options": [
+            "Le Product Owner rédige et priorise les user stories et valide les livrables au quotidien (« quoi et comment »)",
+            "Le Product Manager porte la vision stratégique, la feuille de route et la rentabilité (« pourquoi et vers où »)",
+            "L'équipe QA garantit la fiabilité du produit grâce à des tests manuels et automatisés",
+            "Le Product Manager configure exclusivement les pare-feu Linux en datacenter"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Le PO pilote l'exécution produit au quotidien, le PM définit la stratégie et la feuille de route, et l'équipe QA vérifie la qualité par des plans de test et de l'automatisation."
+        },
+        {
+          "id": "web-a32",
+          "type": "multiple",
+          "prompt": "Parmi ces intitulés, lesquels font partie du classement OWASP Top 10 (édition 2025) ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles catégories de vulnérabilités figurent dans l'OWASP Top 10:2025 ? (Plusieurs réponses)",
+            "Sélectionnez les risques applicatifs officiellement présents dans l'OWASP Top 10:2025 : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Security Misconfiguration (Mauvaise configuration de sécurité)",
+            "Cryptographic Failures (Défaillances cryptographiques)",
+            "Security Logging & Alerting Failures (Défaillances de journalisation et d'alerte)",
+            "Hardware Overclocking Failures (Surcadencement processeur)"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Security Misconfiguration (#2), Cryptographic Failures (#4) et Security Logging & Alerting Failures (#9) font partie de l'OWASP Top 10:2025."
+        },
+        {
+          "id": "web-a33",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un VPN masque l'adresse IP publique et chiffre le trafic sur un Wi-Fi public, mais il ne garantit pas un anonymat complet sur Internet.",
+          "promptVariants": [
+            "Vrai ou Faux : Bien qu'il chiffre les échanges et cache l'adresse IP publique sur un réseau non fiable, un VPN ne rend pas totalement anonyme.",
+            "Vrai ou Faux : Utiliser un VPN protège le trafic contre l'écoute locale sur un Wi-Fi public sans pour autant assurer un anonymat absolu."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le VPN protège le tunnel réseau contre l'interception locale et masque l'IP publique, mais le fournisseur VPN, les cookies ou les comptes connectés peuvent toujours identifier l'utilisateur."
+        },
+        {
+          "id": "web-a34",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Héberger un site dans un datacenter certifié Tier III suffit à le protéger contre les failles logicielles comme l'injection SQL ou le XSS.",
+          "promptVariants": [
+            "Vrai ou Faux : La sécurité physique d'un datacenter Tier III dispense de corriger les vulnérabilités logicielles de l'application web.",
+            "Vrai ou Faux : Un bâtiment datacenter hautement sécurisé empêche automatiquement les attaques applicatives telles que l'injection SQL."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Un datacenter protège contre les intrusions physiques, les incendies et les coupures électriques, mais la sécurité logicielle (mises à jour, code sûr, pare-feu) reste indispensable."
+        },
+        {
+          "id": "web-a35",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Une limite connue de l'architecture client-serveur est le risque de point unique de défaillance si le serveur central tombe en panne ou sature.",
+          "promptVariants": [
+            "Vrai ou Faux : Dans un modèle client-serveur, l'indisponibilité ou la saturation du serveur central affecte l'ensemble des clients.",
+            "Vrai ou Faux : L'un des points faibles de l'architecture client-serveur réside dans la dépendance à un serveur qui peut devenir un point unique de défaillance."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Si le serveur central tombe ou subit une attaque DDoS sans redondance, aucun client ne peut accéder au service."
+        },
+        {
+          "id": "web-a36",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le protocole SFTP s'appuie sur SSH (port 22) pour chiffrer les transferts de fichiers, contrairement au FTP classique (port 21) qui transmet tout en clair.",
+          "promptVariants": [
+            "Vrai ou Faux : Contrairement à FTP sur le port 21 qui expose les mots de passe en clair, SFTP chiffre les échanges de fichiers via SSH sur le port 22.",
+            "Vrai ou Faux : Pour sécuriser un transfert de fichiers, SFTP remplace FTP en passant par un canal SSH chiffré sur le port 22."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. FTP (port 21) envoie identifiants et fichiers en clair, tandis que SFTP (port 22) chiffre l'ensemble de la session via SSH."
         }
       ],
-      "drawCount": 10
+      "drawCount": 30
     }
   }
 }
