@@ -13,6 +13,59 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 const LOCK_ICON_SVG = `<svg class="lock-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
 
+const CHEVRON_ICON_SVG = `<svg class="custom-select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+
+let customSelectListenersBound = false;
+
+function closeAllCustomSelects(exceptEl = null) {
+  document.querySelectorAll('.custom-select.open').forEach((el) => {
+    if (el === exceptEl) return;
+    el.classList.remove('open');
+    const trigger = el.querySelector('.custom-select-trigger');
+    const menu = el.querySelector('.custom-select-menu');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    if (menu) menu.hidden = true;
+  });
+}
+
+function ensureCustomSelectGlobalListeners() {
+  if (customSelectListenersBound) return;
+  customSelectListenersBound = true;
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.custom-select')) {
+      closeAllCustomSelects();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllCustomSelects();
+    }
+  });
+}
+
+function renderCustomSelect(id, ariaLabel, options, selectedValue) {
+  const current = options.find((opt) => opt.value === selectedValue) || options[0];
+  return `
+    <div class="custom-select" id="${escapeHtml(id)}">
+      <button type="button" class="custom-select-trigger" aria-label="${escapeHtml(ariaLabel)}" aria-haspopup="listbox" aria-expanded="false">
+        <span class="custom-select-value">${escapeHtml(current ? current.label : '')}</span>
+        ${CHEVRON_ICON_SVG}
+      </button>
+      <div class="custom-select-menu" role="listbox" aria-label="${escapeHtml(ariaLabel)}" hidden>
+        ${options.map((opt) => {
+          const isSelected = opt.value === (current ? current.value : '');
+          return `
+            <button type="button" class="custom-select-option ${isSelected ? 'selected' : ''}" role="option" aria-selected="${isSelected ? 'true' : 'false'}" data-value="${escapeHtml(opt.value)}">
+              <span>${escapeHtml(opt.label)}</span>
+              ${isSelected ? '<span aria-hidden="true">&#10003;</span>' : ''}
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
 export function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -511,6 +564,17 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
   const topTopic = Object.entries(topicCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '—';
 
   const topicOptions = [...new Map(attempts.map((a) => [a.topic_id, a.topic_title])).entries()];
+  const topicSelectOptions = [
+    { value: 'all', label: 'Toutes les thématiques' },
+    ...topicOptions.map(([id, title]) => ({ value: id, label: title }))
+  ];
+  const levelSelectOptions = [
+    { value: 'all', label: 'Tous les niveaux' },
+    { value: 'debutant', label: 'Débutant' },
+    { value: 'intermediaire', label: 'Intermédiaire' },
+    { value: 'avance', label: 'Avancé' },
+    { value: 'transversal', label: 'Transversal' }
+  ];
 
   const rowsHtml = filtered.length === 0
     ? `<tr><td colspan="8" style="text-align:center; color:#64748B; padding:24px;">Aucune tentative enregistrée pour ces critères.</td></tr>`
@@ -581,17 +645,8 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
       </div>
 
       <div class="filter-bar">
-        <select class="select-input" id="filter-topic" aria-label="Filtrer par thématique">
-          <option value="all">Toutes les thématiques</option>
-          ${topicOptions.map(([id, title]) => `<option value="${escapeHtml(id)}" ${filters.topicId === id ? 'selected' : ''}>${escapeHtml(title)}</option>`).join('')}
-        </select>
-        <select class="select-input" id="filter-level" aria-label="Filtrer par niveau">
-          <option value="all">Tous les niveaux</option>
-          <option value="debutant" ${filters.levelKey === 'debutant' ? 'selected' : ''}>Débutant</option>
-          <option value="intermediaire" ${filters.levelKey === 'intermediaire' ? 'selected' : ''}>Intermédiaire</option>
-          <option value="avance" ${filters.levelKey === 'avance' ? 'selected' : ''}>Avancé</option>
-          <option value="transversal" ${filters.levelKey === 'transversal' ? 'selected' : ''}>Transversal</option>
-        </select>
+        ${renderCustomSelect('filter-topic', 'Filtrer par thématique', topicSelectOptions, filters.topicId)}
+        ${renderCustomSelect('filter-level', 'Filtrer par niveau', levelSelectOptions, filters.levelKey)}
       </div>
 
       <div class="table-wrap">
@@ -620,10 +675,35 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
   root.querySelector('[data-action="tutor-csv"]').addEventListener('click', () => handlers.onExportCsv(filtered));
   root.querySelector('[data-action="tutor-logout"]').addEventListener('click', handlers.onLogout);
 
-  root.querySelector('#filter-topic').addEventListener('change', (e) => {
-    handlers.onFilterChange({ ...filters, topicId: e.target.value });
+  ensureCustomSelectGlobalListeners();
+
+  const wireCustomSelect = (selector, onSelect) => {
+    const el = root.querySelector(selector);
+    if (!el) return;
+    const trigger = el.querySelector('.custom-select-trigger');
+    const menu = el.querySelector('.custom-select-menu');
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !el.classList.contains('open');
+      closeAllCustomSelects(el);
+      el.classList.toggle('open', willOpen);
+      trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      menu.hidden = !willOpen;
+    });
+
+    el.querySelectorAll('.custom-select-option').forEach((optBtn) => {
+      optBtn.addEventListener('click', () => {
+        closeAllCustomSelects();
+        onSelect(optBtn.dataset.value);
+      });
+    });
+  };
+
+  wireCustomSelect('#filter-topic', (val) => {
+    handlers.onFilterChange({ ...filters, topicId: val });
   });
-  root.querySelector('#filter-level').addEventListener('change', (e) => {
-    handlers.onFilterChange({ ...filters, levelKey: e.target.value });
+  wireCustomSelect('#filter-level', (val) => {
+    handlers.onFilterChange({ ...filters, levelKey: val });
   });
 }

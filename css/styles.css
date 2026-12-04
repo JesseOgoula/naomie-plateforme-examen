@@ -182,7 +182,6 @@ html, body {
 .overview-panel {
   background-color: var(--bg);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--navy);
   border-radius: var(--radius);
   padding: 18px 20px;
   margin-bottom: 20px;
@@ -341,7 +340,6 @@ html, body {
 
 .topic-card.transversal-card {
   margin-top: 20px;
-  border-top: 3px solid var(--navy);
 }
 
 .topic-card-header {
@@ -468,7 +466,6 @@ html, body {
 .exam-shell {
   background-color: var(--bg);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--navy);
   border-radius: var(--radius);
   padding: 22px 24px;
 }
@@ -782,7 +779,6 @@ html, body {
 .kpi-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-top: 2.5px solid var(--navy);
   border-radius: var(--radius);
   padding: 12px 14px;
 }
@@ -846,6 +842,104 @@ html, body {
   outline: none;
   border-color: var(--navy);
   box-shadow: 0 0 0 2px rgba(11, 37, 69, 0.14);
+}
+
+.custom-select {
+  position: relative;
+  min-width: 210px;
+}
+
+.custom-select-trigger {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  color: var(--navy);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.custom-select-trigger:hover,
+.custom-select.open .custom-select-trigger {
+  border-color: var(--navy);
+  background-color: var(--surface);
+}
+
+.custom-select-trigger:focus-visible {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 2px rgba(11, 37, 69, 0.14);
+}
+
+.custom-select-chevron {
+  flex-shrink: 0;
+  color: var(--navy);
+  transition: transform 0.15s ease;
+}
+
+.custom-select.open .custom-select-chevron {
+  transform: rotate(180deg);
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  min-width: 100%;
+  max-height: 260px;
+  overflow-y: auto;
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(11, 37, 69, 0.08);
+  padding: 4px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.custom-select-menu[hidden] {
+  display: none;
+}
+
+.custom-select-option {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.custom-select-option:hover {
+  background-color: var(--surface-alt);
+  color: var(--navy);
+}
+
+.custom-select-option.selected {
+  background-color: var(--surface);
+  color: var(--navy);
+  font-weight: 700;
 }
 
 .lock-icon {
@@ -955,7 +1049,6 @@ html, body {
 .modal-card {
   background-color: var(--bg);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--navy);
   border-radius: var(--radius);
   max-width: 440px;
   width: 100%;
