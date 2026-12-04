@@ -15,6 +15,10 @@ const LOCK_ICON_SVG = `<svg class="lock-icon" width="13" height="13" viewBox="0 
 
 const CHEVRON_ICON_SVG = `<svg class="custom-select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
 
+const EYE_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+
+const EYE_OFF_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+
 let customSelectListenersBound = false;
 
 function closeAllCustomSelects(exceptEl = null) {
@@ -139,7 +143,12 @@ export function renderAuthView(root, initialTab = 'login', errorMessage = '', ha
             </div>
             <div class="form-group">
               <label class="form-label" for="learner-password">Mot de passe</label>
-              <input type="password" id="learner-password" class="text-input" placeholder="${isRegister ? 'Minimum 4 caractères' : 'Votre mot de passe'}" minlength="4" maxlength="128" autocomplete="${isRegister ? 'new-password' : 'current-password'}" required>
+              <div class="password-field">
+                <input type="password" id="learner-password" class="text-input" placeholder="${isRegister ? 'Minimum 4 caractères' : 'Votre mot de passe'}" minlength="4" maxlength="128" autocomplete="${isRegister ? 'new-password' : 'current-password'}" required>
+                <button type="button" class="password-toggle" id="toggle-learner-password" aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe">
+                  ${EYE_ICON_SVG}
+                </button>
+              </div>
             </div>
             <p class="auth-error ${errText ? '' : 'hidden'}" id="learner-auth-error">${escapeHtml(errText)}</p>
             <div style="margin-top: 16px;">
@@ -162,6 +171,18 @@ export function renderAuthView(root, initialTab = 'login', errorMessage = '', ha
     const form = root.querySelector('#learner-auth-form');
     const errEl = root.querySelector('#learner-auth-error');
     const submitBtn = root.querySelector('#learner-auth-submit');
+    const passwordInput = root.querySelector('#learner-password');
+    const togglePasswordBtn = root.querySelector('#toggle-learner-password');
+
+    togglePasswordBtn.addEventListener('click', () => {
+      const show = passwordInput.type === 'password';
+      passwordInput.type = show ? 'text' : 'password';
+      togglePasswordBtn.innerHTML = show ? EYE_OFF_ICON_SVG : EYE_ICON_SVG;
+      togglePasswordBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      const label = show ? 'Masquer le mot de passe' : 'Afficher le mot de passe';
+      togglePasswordBtn.setAttribute('aria-label', label);
+      togglePasswordBtn.setAttribute('title', label);
+    });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
