@@ -17,6 +17,7 @@
         <p class="site-subtitle">Parcours préparatoire Cybersécurité &amp; Numérique · Déblocage progressif par thématique</p>
       </div>
       <div class="header-actions" id="header-actions">
+        <span class="user-badge hidden" id="header-user-badge"></span>
         <button type="button" class="btn btn-outline btn-sm" id="btn-export-progress" title="Exporter la progression en JSON">
           Exporter
         </button>
@@ -27,9 +28,30 @@
         <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-progress" title="Réinitialiser la progression">
           Réinitialiser
         </button>
+        <button type="button" class="btn btn-outline btn-sm hidden" id="btn-logout-learner" title="Se déconnecter">
+          Déconnexion
+        </button>
       </div>
     </div>
   </header>
+
+  <div class="test-mode-banner hidden" id="test-mode-banner" role="status">
+    <div class="container test-mode-inner">
+      <div class="test-mode-left">
+        <span class="doc-badge">MODE TEST</span>
+        <span>Aucune tentative ni progression n'est enregistrée en base de données.</span>
+      </div>
+      <div class="test-mode-right">
+        <label class="test-mode-toggle">
+          <input type="checkbox" id="test-mode-unlock-all" checked>
+          <span>Tout débloquer (niveaux + délai 24 h)</span>
+        </label>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-exit-test-mode">
+          Quitter le mode test
+        </button>
+      </div>
+    </div>
+  </div>
 
   <main class="container main-content" id="app-root" aria-live="polite">
     <div class="loading-state">

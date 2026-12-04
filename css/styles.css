@@ -98,6 +98,137 @@ html, body {
   flex-wrap: wrap;
 }
 
+.user-badge {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 5px 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Test Mode Banner */
+.test-mode-banner {
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.test-mode-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.test-mode-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+
+.test-mode-left .doc-badge {
+  margin-bottom: 0;
+}
+
+.test-mode-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.test-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.test-mode-toggle input[type="checkbox"] {
+  accent-color: var(--navy);
+}
+
+/* Auth Screen */
+.auth-screen {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 0 32px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.auth-card-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  color: var(--navy);
+  margin: 0 0 6px 0;
+}
+
+.auth-card-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin: 0 0 18px 0;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.auth-tab {
+  border: 0;
+  background-color: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
 /* Main */
 .main-content {
   flex: 1;

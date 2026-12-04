@@ -1,3 +1,5 @@
+const { verifyToken } = require('./_auth-utils');
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -44,7 +46,12 @@ module.exports = async function handler(req, res) {
         }))
       : [];
 
+    const dbTutorSecret = process.env.DB_TUTOR_SECRET;
+    const learner = body.token && dbTutorSecret ? verifyToken(String(body.token), dbTutorSecret) : null;
+
     const record = {
+      learner_id: learner ? learner.id : null,
+      learner_name: learner ? String(learner.username).slice(0, 60) : null,
       topic_id: String(body.topicId).slice(0, 80),
       topic_title: String(body.topicTitle).slice(0, 180),
       level_key: String(body.levelKey).slice(0, 40),

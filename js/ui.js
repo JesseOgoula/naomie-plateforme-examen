@@ -108,7 +108,82 @@ export function isQuestionCorrect(question, answerValue) {
   return answerValue === question.answerIndex;
 }
 
-export function renderDashboard(root, topics, progress, handlers) {
+export function renderAuthView(root, initialTab = 'login', errorMessage = '', handlers = {}) {
+  let activeTab = initialTab === 'register' ? 'register' : 'login';
+
+  const draw = (errText = '') => {
+    const isRegister = activeTab === 'register';
+    root.innerHTML = `
+      <section class="auth-screen">
+        <div class="auth-card">
+          <h2 class="auth-card-title">${isRegister ? 'Créer un compte' : 'Connexion apprenante'}</h2>
+          <p class="auth-card-sub">
+            ${isRegister
+              ? 'Choisissez votre nom et un mot de passe pour sauvegarder votre progression et vos résultats.'
+              : 'Connectez-vous avec votre nom et votre mot de passe pour retrouver votre parcours.'}
+          </p>
+
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab ${!isRegister ? 'active' : ''}" data-tab="login" role="tab" aria-selected="${!isRegister}">
+              Se connecter
+            </button>
+            <button type="button" class="auth-tab ${isRegister ? 'active' : ''}" data-tab="register" role="tab" aria-selected="${isRegister}">
+              Créer un compte
+            </button>
+          </div>
+
+          <form id="learner-auth-form">
+            <div class="form-group">
+              <label class="form-label" for="learner-username">Nom complet ou identifiant</label>
+              <input type="text" id="learner-username" class="text-input" placeholder="Ex. Naomie" minlength="2" maxlength="60" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="learner-password">Mot de passe</label>
+              <input type="password" id="learner-password" class="text-input" placeholder="${isRegister ? 'Minimum 4 caractères' : 'Votre mot de passe'}" minlength="4" maxlength="128" autocomplete="${isRegister ? 'new-password' : 'current-password'}" required>
+            </div>
+            <p class="auth-error ${errText ? '' : 'hidden'}" id="learner-auth-error">${escapeHtml(errText)}</p>
+            <div style="margin-top: 16px;">
+              <button type="submit" class="btn btn-primary" style="width: 100%;" id="learner-auth-submit">
+                ${isRegister ? 'Créer mon compte' : 'Se connecter'}
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    `;
+
+    root.querySelectorAll('.auth-tab').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        activeTab = tabBtn.dataset.tab;
+        draw('');
+      });
+    });
+
+    const form = root.querySelector('#learner-auth-form');
+    const errEl = root.querySelector('#learner-auth-error');
+    const submitBtn = root.querySelector('#learner-auth-submit');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = root.querySelector('#learner-username').value.trim();
+      const password = root.querySelector('#learner-password').value;
+      errEl.classList.add('hidden');
+      submitBtn.disabled = true;
+      try {
+        await handlers.onSubmit(activeTab, username, password);
+      } catch (err) {
+        errEl.textContent = err.message || 'Une erreur est survenue.';
+        errEl.classList.remove('hidden');
+        submitBtn.disabled = false;
+      }
+    });
+  };
+
+  draw(errorMessage);
+}
+
+export function renderDashboard(root, topics, progress, handlers, options = {}) {
+  const unlockAll = Boolean(options.unlockAll);
   const stats = computeGlobalStats(progress, topics);
   const examMode = progress.examMode === 'chronometre' ? 'chronometre' : 'libre';
   const totalBankCount = topics.reduce(
@@ -120,7 +195,7 @@ export function renderDashboard(root, topics, progress, handlers) {
     const levelsHtml = LEVEL_ORDER.map((levelKey) => {
       const level = topic.levels[levelKey];
       const drawCount = level.drawCount || level.questions.length;
-      const unlocked = isLevelUnlocked(progress, topic.id, levelKey);
+      const unlocked = unlockAll || isLevelUnlocked(progress, topic.id, levelKey);
       const state = getLevelState(progress, topic.id, levelKey);
 
       let rowClass = 'level-row';
@@ -139,7 +214,7 @@ export function renderDashboard(root, topics, progress, handlers) {
         pillText = 'Verrouillé';
         metaText = getLockHint(levelKey);
       } else {
-        const cooldown = getRetryCooldown(progress, topic.id, levelKey);
+        const cooldown = unlockAll ? { active: false } : getRetryCooldown(progress, topic.id, levelKey);
         if (cooldown.active) {
           metaText = `Meilleur score : ${state.bestScore} % (requis : ${level.passThreshold} %) · Nouvelle tentative dans ${formatCooldownRemaining(cooldown.remainingMs)}`;
         } else if (state.bestScore !== null) {
@@ -194,7 +269,7 @@ export function renderDashboard(root, topics, progress, handlers) {
     `;
   }).join('');
 
-  const transUnlocked = isTransversalUnlocked(progress, topics);
+  const transUnlocked = unlockAll || isTransversalUnlocked(progress, topics);
   const transProg = getTransversalProgress(progress, topics);
   const transState = getLevelState(progress, 'transversal', 'transversal');
   let transRowClass = 'level-row';
@@ -215,7 +290,7 @@ export function renderDashboard(root, topics, progress, handlers) {
     transMeta = `40 questions transversales mélangées · Seuil 75 % · 1 h 00`;
     transBtn = `<button type="button" class="btn btn-outline btn-sm" data-action="start-transversal">Repasser</button>`;
   } else {
-    const transCooldown = getRetryCooldown(progress, 'transversal', 'transversal');
+    const transCooldown = unlockAll ? { active: false } : getRetryCooldown(progress, 'transversal', 'transversal');
     transPillClass = 'available';
     transPillText = 'Disponible';
     if (transCooldown.active) {
@@ -445,7 +520,8 @@ export function renderResults(root, outcome, handlers) {
     passedNow,
     newlyUnlockedLevel,
     durationSeconds,
-    timedOut
+    timedOut,
+    isTestMode
   } = outcome;
 
   let unlockBanner = '';
@@ -506,7 +582,7 @@ export function renderResults(root, outcome, handlers) {
           <span class="result-score">${scorePercent} % (${correctCount}/${total})</span>
         </div>
         <p style="margin:0; font-size:14px;">
-          Thématique : <strong>${escapeHtml(topic.title)}</strong> · ${escapeHtml(level.label)} (seuil requis : ${level.passThreshold} %) · Durée : ${formatTimer(durationSeconds)}${timedOut ? ' (temps écoulé)' : ''}.
+          Thématique : <strong>${escapeHtml(topic.title)}</strong> · ${escapeHtml(level.label)} (seuil requis : ${level.passThreshold} %) · Durée : ${formatTimer(durationSeconds)}${timedOut ? ' (temps écoulé)' : ''}${isTestMode ? ' · <strong>Mode Test (tentative non enregistrée)</strong>' : ''}.
         </p>
         ${unlockBanner}
       </div>
@@ -543,8 +619,11 @@ export function renderResults(root, outcome, handlers) {
   }
 }
 
-export function renderTutorDashboard(root, attempts, filters, handlers) {
+export function renderTutorDashboard(root, attempts, filters, handlers, options = {}) {
+  const isTestModeActive = Boolean(options.isTestModeActive);
   const filtered = attempts.filter((a) => {
+    const learnerName = a.learner_name || 'Anonyme';
+    if (filters.learnerName && filters.learnerName !== 'all' && learnerName !== filters.learnerName) return false;
     if (filters.topicId !== 'all' && a.topic_id !== filters.topicId) return false;
     if (filters.levelKey !== 'all' && a.level_key !== filters.levelKey) return false;
     return true;
@@ -563,6 +642,12 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
   }
   const topTopic = Object.entries(topicCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '—';
 
+  const learnerNames = [...new Set(attempts.map((a) => a.learner_name || 'Anonyme'))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const learnerSelectOptions = [
+    { value: 'all', label: 'Tous les apprenants' },
+    ...learnerNames.map((name) => ({ value: name, label: name }))
+  ];
+
   const topicOptions = [...new Map(attempts.map((a) => [a.topic_id, a.topic_title])).entries()];
   const topicSelectOptions = [
     { value: 'all', label: 'Toutes les thématiques' },
@@ -577,7 +662,7 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
   ];
 
   const rowsHtml = filtered.length === 0
-    ? `<tr><td colspan="8" style="text-align:center; color:#64748B; padding:24px;">Aucune tentative enregistrée pour ces critères.</td></tr>`
+    ? `<tr><td colspan="9" style="text-align:center; color:#64748B; padding:24px;">Aucune tentative enregistrée pour ces critères.</td></tr>`
     : filtered.map((a) => {
         const dt = new Date(a.created_at);
         const dateStr = dt.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -597,6 +682,7 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
           <tr>
             <td>${escapeHtml(dateStr)}</td>
             <td>${escapeHtml(timeStr)}</td>
+            <td><strong>${escapeHtml(a.learner_name || 'Anonyme')}</strong></td>
             <td><strong>${escapeHtml(a.topic_title)}</strong></td>
             <td>${escapeHtml(a.level_label)}</td>
             <td>${a.exam_mode === 'chronometre' ? 'Chronométré' : 'Libre'} · ${escapeHtml(formatTimer(a.duration_seconds || 0))}</td>
@@ -619,6 +705,9 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
           <p class="exam-sub">Historique complet des tentatives enregistrées en base de données</p>
         </div>
         <div class="exam-topbar-right">
+          <button type="button" class="btn btn-outline btn-sm" data-action="tutor-toggle-test-mode">
+            ${isTestModeActive ? 'Quitter le mode test' : 'Activer le mode test'}
+          </button>
           <button type="button" class="btn btn-outline btn-sm" data-action="tutor-refresh">Actualiser</button>
           <button type="button" class="btn btn-outline btn-sm" data-action="tutor-csv">Exporter CSV</button>
           <button type="button" class="btn btn-primary btn-sm" data-action="tutor-logout">Fermer</button>
@@ -645,6 +734,7 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
       </div>
 
       <div class="filter-bar">
+        ${renderCustomSelect('filter-learner', 'Filtrer par apprenant', learnerSelectOptions, filters.learnerName || 'all')}
         ${renderCustomSelect('filter-topic', 'Filtrer par thématique', topicSelectOptions, filters.topicId)}
         ${renderCustomSelect('filter-level', 'Filtrer par niveau', levelSelectOptions, filters.levelKey)}
       </div>
@@ -655,6 +745,7 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
             <tr>
               <th>Date</th>
               <th>Heure</th>
+              <th>Apprenant</th>
               <th>Thématique</th>
               <th>Niveau</th>
               <th>Mode &amp; Durée</th>
@@ -671,6 +762,7 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
     </section>
   `;
 
+  root.querySelector('[data-action="tutor-toggle-test-mode"]').addEventListener('click', handlers.onToggleTestMode);
   root.querySelector('[data-action="tutor-refresh"]').addEventListener('click', handlers.onRefresh);
   root.querySelector('[data-action="tutor-csv"]').addEventListener('click', () => handlers.onExportCsv(filtered));
   root.querySelector('[data-action="tutor-logout"]').addEventListener('click', handlers.onLogout);
@@ -700,6 +792,9 @@ export function renderTutorDashboard(root, attempts, filters, handlers) {
     });
   };
 
+  wireCustomSelect('#filter-learner', (val) => {
+    handlers.onFilterChange({ ...filters, learnerName: val });
+  });
   wireCustomSelect('#filter-topic', (val) => {
     handlers.onFilterChange({ ...filters, topicId: val });
   });

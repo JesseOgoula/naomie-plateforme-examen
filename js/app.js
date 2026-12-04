@@ -1,7 +1,17 @@
 import {
   loadProgress,
+  createEmptyProgress,
+  normalizeProgress,
+  saveProgress,
   resetProgress,
   setExamMode,
+  setActiveStorageUser,
+  setStoragePersist,
+  saveAuthSession,
+  loadAuthSession,
+  clearAuthSession,
+  loadTestModeState,
+  saveTestModeState,
   getRetryCooldown,
   formatCooldownRemaining,
   isLevelUnlocked,
@@ -11,6 +21,7 @@ import {
   importProgressJson
 } from './storage.js';
 import {
+  renderAuthView,
   renderDashboard,
   renderExam,
   renderResults,
@@ -23,10 +34,16 @@ import {
 
 const appRoot = document.getElementById('app-root');
 const headerActions = document.getElementById('header-actions');
+const headerUserBadge = document.getElementById('header-user-badge');
 const btnExport = document.getElementById('btn-export-progress');
 const inputImport = document.getElementById('input-import-progress');
 const btnReset = document.getElementById('btn-reset-progress');
+const btnLogoutLearner = document.getElementById('btn-logout-learner');
 const btnRestricted = document.getElementById('btn-restricted-access');
+
+const testModeBanner = document.getElementById('test-mode-banner');
+const testModeUnlockCheckbox = document.getElementById('test-mode-unlock-all');
+const btnExitTestMode = document.getElementById('btn-exit-test-mode');
 
 const modal = document.getElementById('confirm-modal');
 const modalTitle = document.getElementById('modal-title');
@@ -53,10 +70,12 @@ const DURATION_BY_LEVEL = {
 };
 
 let topics = [];
-let progress = loadProgress();
+let authSession = null;
+let testMode = loadTestModeState();
+let progress = createEmptyProgress();
 let currentSession = null;
 let timerInterval = null;
-let tutorSession = { password: null, attempts: [], filters: { topicId: 'all', levelKey: 'all' } };
+let tutorSession = { password: null, attempts: [], filters: { learnerName: 'all', topicId: 'all', levelKey: 'all' } };
 
 function shuffleArray(items) {
   const arr = [...items];
@@ -168,17 +187,110 @@ async function loadTopics() {
   );
 }
 
+function updateHeaderUI() {
+  if (testMode.active) {
+    testModeBanner.classList.remove('hidden');
+    testModeUnlockCheckbox.checked = Boolean(testMode.unlockAll);
+    headerUserBadge.textContent = 'Mode Test';
+    headerUserBadge.classList.remove('hidden');
+    btnLogoutLearner.classList.add('hidden');
+  } else {
+    testModeBanner.classList.add('hidden');
+    if (authSession && authSession.user) {
+      headerUserBadge.textContent = authSession.user.username;
+      headerUserBadge.classList.remove('hidden');
+      btnLogoutLearner.classList.remove('hidden');
+    } else {
+      headerUserBadge.classList.add('hidden');
+      btnLogoutLearner.classList.add('hidden');
+    }
+  }
+}
+
+function syncProgressSilently() {
+  if (testMode.active || !authSession || !authSession.token) return;
+  fetch('/api/progress', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token: authSession.token, progress }),
+    keepalive: true
+  }).catch(() => {});
+}
+
+function showAuthScreen(initialTab = 'login', errorMessage = '') {
+  stopTimer();
+  currentSession = null;
+  headerActions.style.display = 'none';
+  updateHeaderUI();
+  renderAuthView(appRoot, initialTab, errorMessage, {
+    onSubmit: async (action, username, password) => {
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, username, password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Échec de l’authentification.');
+      }
+      authSession = { token: data.token, user: data.user };
+      saveAuthSession(data.token, data.user);
+      setActiveStorageUser(data.user.id);
+      setStoragePersist(true);
+      progress = normalizeProgress(data.progress);
+      saveProgress(progress);
+      showDashboard();
+    }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function enterTestMode() {
+  testMode = { active: true, unlockAll: true };
+  saveTestModeState(testMode);
+  setStoragePersist(false);
+  progress = createEmptyProgress();
+  showDashboard();
+}
+
+function exitTestMode() {
+  testMode = { active: false, unlockAll: true };
+  saveTestModeState(testMode);
+  updateHeaderUI();
+  if (authSession && authSession.user) {
+    setActiveStorageUser(authSession.user.id);
+    setStoragePersist(true);
+    progress = loadProgress();
+    showDashboard();
+  } else {
+    const saved = loadAuthSession();
+    if (saved) {
+      init();
+    } else {
+      showAuthScreen();
+    }
+  }
+}
+
 function showDashboard() {
+  if (!testMode.active && (!authSession || !authSession.user)) {
+    showAuthScreen();
+    return;
+  }
   stopTimer();
   currentSession = null;
   headerActions.style.display = 'flex';
+  updateHeaderUI();
   renderDashboard(appRoot, topics, progress, {
     onStartExam: startExam,
     onStartTransversal: startTransversalExam,
     onChangeMode: (mode) => {
       setExamMode(progress, mode);
+      syncProgressSilently();
       showDashboard();
     }
+  }, {
+    unlockAll: testMode.active && testMode.unlockAll
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -228,8 +340,9 @@ function startSession(topicObj, levelKey, levelObj) {
 function startExam(topicId, levelKey) {
   const topic = topics.find((t) => t.id === topicId);
   if (!topic || !topic.levels[levelKey]) return;
-  if (!isLevelUnlocked(progress, topicId, levelKey)) return;
-  if (!checkRetryCooldownOrNotify(topicId, levelKey)) return;
+  const bypassLocks = testMode.active && testMode.unlockAll;
+  if (!bypassLocks && !isLevelUnlocked(progress, topicId, levelKey)) return;
+  if (!bypassLocks && !checkRetryCooldownOrNotify(topicId, levelKey)) return;
 
   const rawLevel = topic.levels[levelKey];
   const drawCount = Math.min(rawLevel.drawCount || 10, rawLevel.questions.length);
@@ -244,8 +357,9 @@ function startExam(topicId, levelKey) {
 }
 
 function startTransversalExam() {
-  if (!isTransversalUnlocked(progress, topics)) return;
-  if (!checkRetryCooldownOrNotify('transversal', 'transversal')) return;
+  const bypassLocks = testMode.active && testMode.unlockAll;
+  if (!bypassLocks && !isTransversalUnlocked(progress, topics)) return;
+  if (!bypassLocks && !checkRetryCooldownOrNotify('transversal', 'transversal')) return;
 
   const TARGET_QUESTIONS = 40;
   const topicCount = topics.length;
@@ -257,7 +371,7 @@ function startTransversalExam() {
   shuffledTopics.forEach((topic, idx) => {
     const quota = baseQuota + (idx < remainder ? 1 : 0);
     const unlockedLevels = ['debutant', 'intermediaire', 'avance'].filter((k) =>
-      isLevelUnlocked(progress, topic.id, k)
+      bypassLocks || isLevelUnlocked(progress, topic.id, k)
     );
     const topicQuestions = unlockedLevels.flatMap((k) =>
       topic.levels[k].questions.map((q) => prepareQuestion(q, topic.shortTitle))
@@ -382,18 +496,22 @@ function submitExam(timedOut = false) {
     currentSession.level.passThreshold
   );
 
-  logAttemptSilently({
-    topicId: currentSession.topic.id,
-    topicTitle: currentSession.topic.title,
-    levelKey: currentSession.levelKey,
-    levelLabel: currentSession.level.label,
-    examMode: currentSession.examMode,
-    durationSeconds,
-    totalQuestions: total,
-    correctCount,
-    passThreshold: currentSession.level.passThreshold,
-    missedQuestions
-  });
+  if (!testMode.active) {
+    logAttemptSilently({
+      token: authSession?.token || null,
+      topicId: currentSession.topic.id,
+      topicTitle: currentSession.topic.title,
+      levelKey: currentSession.levelKey,
+      levelLabel: currentSession.level.label,
+      examMode: currentSession.examMode,
+      durationSeconds,
+      totalQuestions: total,
+      correctCount,
+      passThreshold: currentSession.level.passThreshold,
+      missedQuestions
+    });
+    syncProgressSilently();
+  }
 
   const finishedSession = currentSession;
   currentSession = null;
@@ -412,7 +530,8 @@ function submitExam(timedOut = false) {
       passedNow,
       newlyUnlockedLevel,
       durationSeconds,
-      timedOut
+      timedOut,
+      isTestMode: testMode.active
     },
     {
       onBackHome: showDashboard,
@@ -486,7 +605,7 @@ async function fetchTutorHistory(password) {
 }
 
 function exportTutorCsv(rows) {
-  const headers = ['Date', 'Heure', 'Thematique', 'Niveau', 'Mode', 'Duree_sec', 'Bonnes_pct', 'Mauvaises_pct', 'Statut'];
+  const headers = ['Date', 'Heure', 'Apprenant', 'Thematique', 'Niveau', 'Mode', 'Duree_sec', 'Bonnes_pct', 'Mauvaises_pct', 'Statut'];
   const lines = [headers.join(';')];
   for (const r of rows) {
     const dt = new Date(r.created_at);
@@ -495,6 +614,7 @@ function exportTutorCsv(rows) {
     lines.push([
       dateStr,
       timeStr,
+      `"${String(r.learner_name || 'Anonyme').replaceAll('"', '""')}"`,
       `"${String(r.topic_title).replaceAll('"', '""')}"`,
       `"${String(r.level_label).replaceAll('"', '""')}"`,
       r.exam_mode,
@@ -520,6 +640,13 @@ function drawTutorDashboard() {
   currentSession = null;
   headerActions.style.display = 'none';
   renderTutorDashboard(appRoot, tutorSession.attempts, tutorSession.filters, {
+    onToggleTestMode: () => {
+      if (testMode.active) {
+        exitTestMode();
+      } else {
+        enterTestMode();
+      }
+    },
     onRefresh: async () => {
       try {
         tutorSession.attempts = await fetchTutorHistory(tutorSession.password);
@@ -534,9 +661,15 @@ function drawTutorDashboard() {
       drawTutorDashboard();
     },
     onLogout: () => {
-      tutorSession = { password: null, attempts: [], filters: { topicId: 'all', levelKey: 'all' } };
-      showDashboard();
+      tutorSession = { password: null, attempts: [], filters: { learnerName: 'all', topicId: 'all', levelKey: 'all' } };
+      if (testMode.active || (authSession && authSession.user)) {
+        showDashboard();
+      } else {
+        showAuthScreen();
+      }
     }
+  }, {
+    isTestModeActive: testMode.active
   });
 }
 
@@ -576,6 +709,7 @@ inputImport.addEventListener('change', async (e) => {
   try {
     const text = await file.text();
     progress = importProgressJson(text);
+    syncProgressSilently();
     showDashboard();
   } catch (err) {
     alert(`Erreur d'importation : ${err.message}`);
@@ -590,15 +724,68 @@ btnReset.addEventListener('click', () => {
     'Tous vos scores et niveaux débloqués seront effacés sur cet appareil.',
     () => {
       progress = resetProgress();
+      syncProgressSilently();
       showDashboard();
     }
   );
 });
 
+btnLogoutLearner.addEventListener('click', () => {
+  authSession = null;
+  clearAuthSession();
+  setActiveStorageUser('guest');
+  progress = createEmptyProgress();
+  showAuthScreen();
+});
+
+btnExitTestMode.addEventListener('click', exitTestMode);
+
+testModeUnlockCheckbox.addEventListener('change', (e) => {
+  testMode.unlockAll = Boolean(e.target.checked);
+  saveTestModeState(testMode);
+  if (!currentSession) {
+    showDashboard();
+  }
+});
+
 async function init() {
   try {
     topics = await loadTopics();
-    showDashboard();
+    testMode = loadTestModeState();
+
+    if (testMode.active) {
+      setStoragePersist(false);
+      progress = createEmptyProgress();
+      showDashboard();
+      return;
+    }
+
+    const saved = loadAuthSession();
+    if (saved && saved.token) {
+      try {
+        const res = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'me', token: saved.token })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          authSession = { token: saved.token, user: data.user };
+          saveAuthSession(saved.token, data.user);
+          setActiveStorageUser(data.user.id);
+          setStoragePersist(true);
+          progress = normalizeProgress(data.progress);
+          saveProgress(progress);
+          showDashboard();
+          return;
+        }
+      } catch {
+        // Fallback to auth screen if session check fails
+      }
+      clearAuthSession();
+    }
+
+    showAuthScreen();
   } catch (err) {
     appRoot.innerHTML = `
       <div class="inline-alert" role="alert">
