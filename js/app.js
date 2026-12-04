@@ -64,8 +64,8 @@ const authCancel = document.getElementById('auth-cancel');
 
 const DURATION_BY_LEVEL = {
   debutant: 600,
-  intermediaire: 720,
-  avance: 900,
+  intermediaire: 900,
+  avance: 1800,
   transversal: 3600
 };
 
@@ -88,6 +88,11 @@ function shuffleArray(items) {
 
 function prepareQuestion(rawQ, topicTitle) {
   const q = { ...rawQ, topicTitle: topicTitle || rawQ.topicTitle || '' };
+  if (Array.isArray(rawQ.promptVariants) && rawQ.promptVariants.length > 0) {
+    const candidates = [rawQ.prompt, ...rawQ.promptVariants].filter((p) => typeof p === 'string' && p.trim().length > 0);
+    const uniqueCandidates = [...new Set(candidates)];
+    q.prompt = uniqueCandidates[Math.floor(Math.random() * uniqueCandidates.length)];
+  }
   if (q.type === 'truefalse') {
     return q;
   }

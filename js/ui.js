@@ -583,7 +583,7 @@ export function renderResults(root, outcome, handlers) {
         <p class="review-q-title">${idx + 1}. ${escapeHtml(q.prompt)}</p>
         <p class="review-answer-row">
           <strong>Votre réponse :</strong> ${escapeHtml(userText)}
-          ${isCorrect ? '✓' : '✗'}
+          ${isCorrect ? '<span class="review-mark review-mark-ok" aria-label="Bonne réponse">✓</span>' : '<span class="review-mark review-mark-ko" aria-label="Mauvaise réponse">✗</span>'}
         </p>
         ${!isCorrect ? `<p class="review-answer-row"><strong>Bonne(s) réponse(s) :</strong> ${escapeHtml(correctText)}</p>` : ''}
         <div class="review-explanation">
