@@ -4,11 +4,13 @@ Plateforme web d'évaluation progressive conçue selon la charte graphique des g
 
 ## Fonctionnement pédagogique
 - **Organisation par thématiques** :
-  1. *Comprendre le Web et son fonctionnement* (45 questions)
-  2. *L'ordinateur de A à Z* (45 questions)
-  3. *Diplôme, Certification & Cybersécurité* (45 questions)
-  4. *Réseaux, Télécoms & Lexique Informatique* (45 questions — issu de `ressources/glossaire_fr.pdf` et `ressources/lexique-informatique.pdf`)
-- **3 niveaux progressifs avec déblocage séquentiel strict** (tirage aléatoire de 10 questions par session parmi 15 en banque, mélange aléatoire des options, formats QCU / QCM multi-réponses / Vrai-Faux) :
+  1. *Comprendre le Web et son fonctionnement* (73 questions)
+  2. *L'ordinateur de A à Z* (73 questions)
+  3. *Diplôme, Certification & Cybersécurité* (73 questions)
+  4. *Réseaux, Télécoms & Lexique Informatique* (73 questions — issu de `ressources/glossaire_fr.pdf` et `ressources/lexique-informatique.pdf`)
+  5. *Les métiers de la tech et l'orientation en cybersécurité* (73 questions)
+  6. *La veille technologique et cybersécurité* (73 questions)
+- **3 niveaux progressifs avec déblocage séquentiel strict** (tirage aléatoire de **10 / 15 / 30 questions** selon le niveau parmi 15 / 22 / 36 en banque, reformulations aléatoires `promptVariants`, mélange aléatoire des options, formats QCU / QCM multi-réponses / Vrai-Faux) :
   - **Débutant** : débloqué par défaut (seuil de validation : **70 %**)
   - **Intermédiaire** : débloqué uniquement après validation du niveau Débutant de la même thématique (seuil : **75 %**)
   - **Avancé** : débloqué uniquement après validation du niveau Intermédiaire de la même thématique (seuil : **80 %**)

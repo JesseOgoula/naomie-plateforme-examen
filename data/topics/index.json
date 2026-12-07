@@ -21,6 +21,16 @@
       "id": "reseaux-lexique",
       "file": "./data/topics/reseaux-lexique.json",
       "order": 4
+    },
+    {
+      "id": "metiers-tech",
+      "file": "./data/topics/metiers-tech.json",
+      "order": 5
+    },
+    {
+      "id": "veille-tech",
+      "file": "./data/topics/veille-tech.json",
+      "order": 6
     }
   ]
 }
