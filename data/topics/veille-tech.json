@@ -1,0 +1,1303 @@
+{
+  "id": "veille-tech",
+  "title": "La veille technologique et cybersécurité",
+  "shortTitle": "Veille Technologique",
+  "badge": "THÉMATIQUE 06 · VEILLE & SOURCES",
+  "description": "Méthode de veille active, évaluation critique des sources, portails officiels et médias spécialisés (Cyber, IA, Tech, Gabon & Afrique), RSS, favoris et grille d'analyse.",
+  "sourceRef": "Guide pédagogique « La veille technologique et cybersécurité »",
+  "levels": {
+    "debutant": {
+      "label": "Débutant",
+      "passThreshold": 70,
+      "durationHint": "10 min",
+      "questions": [
+        {
+          "id": "veille-d1",
+          "type": "single",
+          "prompt": "Comment définit-on la veille technologique ?",
+          "promptVariants": [
+            "En quoi consiste précisément l'activité de veille technologique ?",
+            "Quelle définition correspond le mieux à une veille technologique professionnelle ?"
+          ],
+          "options": [
+            "Rechercher, trier, vérifier, analyser et mémoriser de façon régulière et organisée les nouveautés techniques, usages et menaces",
+            "Regarder passivement des vidéos virales sur les réseaux sociaux pendant son temps libre",
+            "Télécharger tous les logiciels gratuits trouvés sur Internet sans lire leur documentation",
+            "Apprendre par cœur un manuel informatique ancien sans jamais consulter l'actualité récente"
+          ],
+          "answerIndex": 0,
+          "explanation": "La veille technologique est une démarche active et méthodique consistant à surveiller, trier, vérifier, analyser et mémoriser régulièrement les évolutions techniques, les risques et les usages d'un secteur."
+        },
+        {
+          "id": "veille-d2",
+          "type": "single",
+          "prompt": "Quelle différence principale distingue une veille structurée du simple défilement sur les réseaux sociaux ?",
+          "promptVariants": [
+            "En quoi une veille technologique organisée diffère-t-elle d'une consommation passive sur un fil d'actualité ?",
+            "Pourquoi faire défiler les réseaux sociaux ne remplace-t-il pas une véritable veille technologique ?"
+          ],
+          "options": [
+            "Sur les réseaux sociaux, l'accès aux articles est toujours payant alors que la veille est gratuite",
+            "Dans une veille structurée, tu choisis et recoupes tes sources fiables au lieu de subir un algorithme conçu pour capter l'émotion",
+            "Les réseaux sociaux ne publient jamais d'informations sur la cybersécurité ou l'intelligence artificielle",
+            "Une veille structurée consiste uniquement à lire des livres imprimés sans utiliser le Web"
+          ],
+          "answerIndex": 1,
+          "explanation": "En consommation passive, un algorithme sélectionne les contenus pour maximiser l'attention et l'émotion ; en veille structurée, l'observateur choisit ses sources, vérifie les faits et garde une trace utile."
+        },
+        {
+          "id": "veille-d3",
+          "type": "single",
+          "prompt": "Que désigne « l'obsolescence des compétences » dans les métiers du numérique ?",
+          "promptVariants": [
+            "À quel phénomène correspond l'obsolescence des compétences en informatique ?",
+            "Que risque un professionnel dont les savoirs techniques ne sont jamais actualisés ?"
+          ],
+          "options": [
+            "La panne physique du disque dur après cinq ans d'utilisation",
+            "La perte progressive de valeur d'un savoir technique lorsqu'il n'est jamais mis à jour",
+            "Le remplacement obligatoire d'un ordinateur de bureau par un smartphone",
+            "La suppression d'un compte utilisateur sur une plateforme de cours"
+          ],
+          "answerIndex": 1,
+          "explanation": "En informatique, les outils, failles et pratiques évoluent vite : sans veille régulière, des connaissances autrefois valides deviennent dépassées et perdent en utilité professionnelle."
+        },
+        {
+          "id": "veille-d4",
+          "type": "single",
+          "prompt": "Qu'est-ce qu'un flux RSS ?",
+          "promptVariants": [
+            "À quoi sert le format standard appelé flux RSS sur un site web ?",
+            "Comment définir simplement un flux RSS (Really Simple Syndication) ?"
+          ],
+          "options": [
+            "Un antivirus intégré au processeur de l'ordinateur",
+            "Un protocole de chiffrement remplaçant HTTPS",
+            "Un petit fichier normalisé publié par un site pour diffuser automatiquement ses derniers articles sans algorithme ni publicité",
+            "Une messagerie instantanée réservée aux administrateurs réseaux"
+          ],
+          "answerIndex": 2,
+          "explanation": "Un flux RSS liste automatiquement les dernières publications d'un site web dans un format standard lisible par un agrégateur, sans filtre publicitaire ni algorithme manipulateur."
+        },
+        {
+          "id": "veille-d5",
+          "type": "single",
+          "prompt": "Sous Windows, quel raccourci clavier affiche ou masque instantanément la barre des favoris dans Chrome, Edge ou Firefox ?",
+          "promptVariants": [
+            "Quelle combinaison de touches permet de faire apparaître rapidement la barre des favoris sous Windows ?",
+            "Quel raccourci clavier facilite l'accès permanent à son dossier de favoris dans un navigateur Windows ?"
+          ],
+          "options": [
+            "Ctrl + Alt + Suppr",
+            "Ctrl + Z",
+            "Ctrl + Maj + B",
+            "Alt + F4"
+          ],
+          "answerIndex": 2,
+          "explanation": "Le raccourci Ctrl + Maj + B affiche ou masque la barre des favoris sous la barre d'adresse, rendant le dossier Veille accessible en un clic dès l'ouverture du navigateur."
+        },
+        {
+          "id": "veille-d6",
+          "type": "single",
+          "prompt": "Pour débuter facilement avec les favoris du navigateur, comment le guide recommande-t-il de les ranger ?",
+          "promptVariants": [
+            "Quelle organisation de favoris est conseillée au niveau 1 pour structurer sa veille dès le premier jour ?",
+            "Comment classer ses premiers sites de veille dans la barre des favoris du navigateur ?"
+          ],
+          "options": [
+            "Mélanger tous les liens de veille en vrac avec ses sites de divertissement personnels",
+            "Créer un dossier racine unique nommé « Veille » divisé en sous-dossiers thématiques (Cybersécurité, Tech & Web, IA, Gabon & Afrique)",
+            "Enregistrer chaque page visitée sur le Bureau Windows sous forme de capture d'écran",
+            "Ne créer aucun dossier et rechercher les adresses manuellement à chaque visite"
+          ],
+          "answerIndex": 1,
+          "explanation": "Regrouper ses sources dans un dossier racine « Veille » structuré en 4 sous-dossiers thématiques évite de les perdre et permet d'ouvrir toute une thématique d'un clic droit."
+        },
+        {
+          "id": "veille-d7",
+          "type": "single",
+          "prompt": "Que signifie le terme « infobésité » ?",
+          "promptVariants": [
+            "À quelle difficulté fait référence la notion d'infobésité en veille technologique ?",
+            "Comment se manifeste l'infobésité lorsqu'on suit trop de sources d'information ?"
+          ],
+          "options": [
+            "La surcharge mentale provoquée par un volume excessif d'informations, qui décourage la lecture et nuit à la compréhension",
+            "Le fait qu'un ordinateur manque de mémoire RAM pour afficher une page HTML",
+            "La compression automatique des images d'un site web pour économiser la bande passante",
+            "L'absence totale d'actualités publiées pendant une semaine"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'infobésité désigne l'excès d'informations reçues simultanément, ce qui sature l'attention, empêche de trier l'essentiel et pousse souvent à abandonner sa veille."
+        },
+        {
+          "id": "veille-d8",
+          "type": "single",
+          "prompt": "Que signifie « la curation » dans le domaine de la veille ?",
+          "promptVariants": [
+            "Quel est le principe de la curation de contenu lors d'une veille technologique ?",
+            "Que fait une personne qui pratique la curation d'informations ?"
+          ],
+          "options": [
+            "Publier automatiquement sans les lire tous les articles trouvés sur Internet",
+            "Sélectionner, trier, vérifier, contextualiser et conserver uniquement les informations les plus pertinentes",
+            "Supprimer l'historique de navigation chaque soir pour libérer le disque dur",
+            "Traduire mot à mot un code source Python en HTML"
+          ],
+          "answerIndex": 1,
+          "explanation": "La curation consiste à filtrer le bruit pour ne retenir, vérifier et organiser que les informations réellement utiles sur un sujet donné."
+        },
+        {
+          "id": "veille-d9",
+          "type": "single",
+          "prompt": "Quel rythme de lecture le guide recommande-t-il pour installer une routine de veille réaliste et durable ?",
+          "promptVariants": [
+            "Quelle fréquence de travail permet de tenir sa veille technologique sur la durée sans se décourager ?",
+            "Combien de temps vaut-il mieux consacrer à sa veille chaque semaine selon le guide ?"
+          ],
+          "options": [
+            "Cinq heures d'affilée une seule fois par trimestre",
+            "Dix à quinze minutes, trois à cinq fois par semaine",
+            "Trois heures chaque nuit sans prendre de notes",
+            "Une seule consultation par an avant les examens"
+          ],
+          "answerIndex": 1,
+          "explanation": "Consacrer 10 à 15 minutes trois à cinq fois par semaine permet de rester régulier dans la durée, contrairement aux longues sessions mensuelles souvent abandonnées."
+        },
+        {
+          "id": "veille-d10",
+          "type": "single",
+          "prompt": "Selon le « test de clarté », à quoi reconnaît-on qu'on a vraiment compris une actualité technique ?",
+          "promptVariants": [
+            "Quel critère simple prouve que l'on maîtrise le fond d'un sujet lu pendant sa veille ?",
+            "En quoi consiste le test de vulgarisation proposé pour vérifier sa compréhension d'une actualité ?"
+          ],
+          "options": [
+            "On est capable de réciter par cœur tous les acronymes anglais de l'article",
+            "On a enregistré l'adresse URL dans dix dossiers différents",
+            "On est capable d'expliquer l'information en moins de deux minutes à quelqu'un qui ne travaille pas dans l'informatique",
+            "On a partagé le lien sur trois réseaux sociaux sans lire la conclusion"
+          ],
+          "answerIndex": 2,
+          "explanation": "Pouvoir expliquer clairement une actualité en moins de deux minutes à un non-spécialiste, sans se cacher derrière du jargon, démontre une compréhension réelle."
+        },
+        {
+          "id": "veille-d11",
+          "type": "single",
+          "prompt": "Sur le plan de la sécurité, à quel danger immédiat s'expose une personne qui ne fait jamais de veille ?",
+          "promptVariants": [
+            "Pourquoi l'absence de veille fragilise-t-elle directement la sécurité des systèmes et des utilisateurs ?",
+            "Quel risque concret court un utilisateur ou technicien qui ignore l'actualité cybersécurité ?"
+          ],
+          "options": [
+            "Son écran risque de perdre ses couleurs CSS",
+            "Rester exposé à une faille connue et corrigée, tomber dans de nouveaux pièges d'hameçonnage ou suivre des tutoriels obsolètes",
+            "Son fournisseur d'accès résilie automatiquement sa ligne fibre",
+            "Les mots de passe deviennent tous identiques côté serveur"
+          ],
+          "answerIndex": 1,
+          "explanation": "Ne pas suivre la veille expose aux failles pourtant dotées de correctifs, aux nouvelles ruses d'ingénierie sociale (comme l'usurpation assistée par IA) et aux mauvaises pratiques dépassées."
+        },
+        {
+          "id": "veille-d12",
+          "type": "single",
+          "prompt": "Pourquoi la veille technologique fait-elle souvent la différence lors d'un entretien d'embauche junior ?",
+          "promptVariants": [
+            "Quel avantage procure une veille régulière lorsqu'on échange avec un recruteur ou un mentor ?",
+            "En quoi la culture numérique issue de la veille distingue-t-elle une candidate lors d'un recrutement ?"
+          ],
+          "options": [
+            "Elle dispense d'apprendre les bases techniques du métier",
+            "Elle montre qu'on sait situer une actualité récente, expliquer son enjeu et son impact concret au lieu de simplement réciter un cours",
+            "Elle permet d'obtenir automatiquement un diplôme universitaire sans épreuve",
+            "Elle prouve uniquement qu'on possède un compte sur chaque réseau social"
+          ],
+          "answerIndex": 1,
+          "explanation": "Les recruteurs repèrent immédiatement la capacité à prendre du recul sur une actualité récente et à en expliquer les impacts concrets plutôt que de réciter uniquement la théorie."
+        },
+        {
+          "id": "veille-d13",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Faire défiler passivement des publications choisies par l'algorithme d'un réseau social suffit à constituer une veille technologique fiable.",
+          "promptVariants": [
+            "Vrai ou Faux : Regarder au hasard les vidéos technologiques recommandées par un réseau social équivaut à une veille méthodique.",
+            "Vrai ou Faux : L'algorithme d'un fil d'actualité grand public suffit à garantir la fiabilité et la complétude d'une veille professionnelle."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Un algorithme optimise le temps d'attention et l'émotion, mêlant souvent rumeurs et contenus sponsorisés, alors qu'une veille structurée repose sur des sources choisies, vérifiées et mémorisées."
+        },
+        {
+          "id": "veille-d14",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un clic droit sur un sous-dossier de favoris « Veille » dans le navigateur permet d'ouvrir d'un coup les 3 ou 4 sites de cette thématique.",
+          "promptVariants": [
+            "Vrai ou Faux : Ranger ses sites de veille par sous-dossiers thématiques dans la barre des favoris permet de lancer plusieurs onglets en une seule action.",
+            "Vrai ou Faux : Classer ses favoris dans des sous-dossiers dédiés accélère la consultation quotidienne grâce à l'ouverture groupée des onglets."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le clic droit sur un dossier de favoris propose d'ouvrir tous ses liens dans de nouveaux onglets, facilitant un balayage rapide en quelques minutes."
+        },
+        {
+          "id": "veille-d15",
+          "type": "multiple",
+          "prompt": "Parmi ces dimensions, lesquelles font partie des quatre angles complémentaires d'une veille équilibrée dans les métiers du numérique ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels domaines complémentaires doit couvrir une veille professionnelle équilibrée selon le guide ? (Plusieurs réponses)",
+            "Sélectionnez les composantes qui appartiennent aux quatre dimensions de la veille technologique : (Plusieurs réponses)"
+          ],
+          "options": [
+            "La veille technologique et produit (outils, langages, cloud, IA)",
+            "La veille cybersécurité (vulnérabilités, menaces, correctifs)",
+            "La veille réglementaire et juridique (données personnelles, lois cyber)",
+            "La veille exclusivement centrée sur les rumeurs de célébrités"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Une veille équilibrée articule quatre dimensions : technologique/produit, cybersécurité (alertes et menaces), réglementaire/juridique et métiers/marché."
+        }
+      ],
+      "drawCount": 10
+    },
+    "intermediaire": {
+      "label": "Intermédiaire",
+      "passThreshold": 75,
+      "durationHint": "15 min",
+      "questions": [
+        {
+          "id": "veille-i1",
+          "type": "single",
+          "prompt": "Combien de sources principales le guide recommande-t-il de réunir dans un socle de départ équilibré avant d'élargir ?",
+          "promptVariants": [
+            "Quel volume optimal de sites principaux faut-il privilégier pour bâtir une veille efficace sans se noyer ?",
+            "Quelle fourchette de sources de confiance constitue un bon socle actif de veille ?"
+          ],
+          "options": [
+            "1 à 2 sites uniquement",
+            "8 à 12 sources principales complémentaires",
+            "Au moins 50 sites dès la première semaine",
+            "Uniquement un moteur de recherche sans favoris"
+          ],
+          "answerIndex": 1,
+          "explanation": "Il vaut mieux suivre régulièrement 8 à 12 sources excellentes et complémentaires que s'abonner à trente comptes redondants qui provoquent l'infobésité."
+        },
+        {
+          "id": "veille-i2",
+          "type": "single",
+          "prompt": "Dans les cinq grandes catégories de sources, quel est le rôle principal des « Organismes officiels & CERT » ?",
+          "promptVariants": [
+            "Quelle fonction remplissent des acteurs comme l'ANSSI, le CERT-FR, la CISA ou l'ANINF dans une veille ?",
+            "Pourquoi la catégorie « Organismes officiels & CERT » constitue-t-elle un socle de vérité en cybersécurité ?"
+          ],
+          "options": [
+            "Publier des avis de vulnérabilités vérifiés, des guides d'hygiène et des cadres légaux ou référentiels officiels",
+            "Vendre des licences de logiciels antivirus grand public",
+            "Diffuser des rumeurs non confirmées pour générer du trafic publicitaire",
+            "Remplacer les documentations de langages comme HTML et CSS"
+          ],
+          "answerIndex": 0,
+          "explanation": "Les organismes officiels et CERT émettent les bulletins factuels de vulnérabilités, les recommandations d'hygiène numérique et les repères réglementaires de référence."
+        },
+        {
+          "id": "veille-i3",
+          "type": "single",
+          "prompt": "Quel avantage spécifique offrent les blogs techniques d'éditeurs et de chercheurs (Cloudflare Blog, Hugging Face, GitHub Blog) ?",
+          "promptVariants": [
+            "Pourquoi consulter les blogs d'ingénierie et de recherche comme Cloudflare Blog ou Google DeepMind Blog ?",
+            "Quelle valeur ajoutée distingue la catégorie « Blogs techniques d'éditeurs & chercheurs » ?"
+          ],
+          "options": [
+            "Ils ne publient que des communiqués publicitaires sans aucun détail technique",
+            "Ils apportent l'expertise directe des équipes qui conçoivent, exploitent ou défendent les systèmes",
+            "Ils traduisent automatiquement toutes les lois gabonaises en anglais",
+            "Ils remplacent le besoin d'utiliser un navigateur web"
+          ],
+          "answerIndex": 1,
+          "explanation": "Ces blogs expliquent en profondeur les incidents, architectures, protocoles (DNS, DDoS, chiffrement) ou nouveaux modèles d'IA directement depuis leurs concepteurs."
+        },
+        {
+          "id": "veille-i4",
+          "type": "single",
+          "prompt": "Que signifie l'expression « remonter à la source primaire » lors de la vérification d'une information ?",
+          "promptVariants": [
+            "Comment applique-t-on le réflexe de recherche de la source primaire ?",
+            "Qu'est-ce qu'une source primaire par opposition à un article de presse qui la commente ?"
+          ],
+          "options": [
+            "Lire uniquement les commentaires anonymes sous une publication",
+            "Retrouver le document ou l'acteur d'origine (communiqué officiel d'éditeur, bulletin CERT, étude) plutôt que de se fier seulement à un résumé secondaire",
+            "Ouvrir le premier résultat sponsorisé d'un moteur de recherche",
+            "Copier le titre d'un blog sans vérifier s'il cite une référence"
+          ],
+          "answerIndex": 1,
+          "explanation": "La source primaire est l'émetteur d'origine du fait (éditeur, CERT, chercheur, institution) ; y remonter évite les déformations ou exagérations des relais médiatiques."
+        },
+        {
+          "id": "veille-i5",
+          "type": "single",
+          "prompt": "Quel organisme officiel francophone publie quotidiennement des bulletins d'alertes et d'avis sur les failles logicielles critiques sur « cert.ssi.gouv.fr » ?",
+          "promptVariants": [
+            "Quelle entité française émet les avis quotidiens de vulnérabilités critiques de référence en langue française ?",
+            "Sur quel portail officiel francophone consulte-t-on les avis et alertes de sécurité logicielle publiés chaque jour ?"
+          ],
+          "options": [
+            "MDN Web Docs",
+            "CERT-FR",
+            "TechCrunch",
+            "Frandroid"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le CERT-FR (rattaché à l'ANSSI, accessible sur cert.ssi.gouv.fr) publie au quotidien des alertes et avis officiels sur les vulnérabilités critiques."
+        },
+        {
+          "id": "veille-i6",
+          "type": "single",
+          "prompt": "Au Gabon, quel portail officiel (« aninf.ga ») relaye les actualités institutionnelles sur les infrastructures numériques nationales et la cybersécurité ?",
+          "promptVariants": [
+            "Quelle agence publique gabonaise constitue une source officielle de référence pour le numérique et la cybersécurité nationale ?",
+            "Quel organisme accessible sur « aninf.ga » informe sur les projets numériques publics et la sécurité informatique au Gabon ?"
+          ],
+          "options": [
+            "L'ANINF (Agence Nationale des Infrastructures Numériques et des Fréquences)",
+            "L'OWASP Foundation",
+            "La CISA",
+            "DeepLearning.AI"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'ANINF (aninf.ga) publie les communications officielles concernant les infrastructures numériques nationales et la cybersécurité au Gabon."
+        },
+        {
+          "id": "veille-i7",
+          "type": "single",
+          "prompt": "À quoi sert le référentiel mondial « MITRE ATT&CK » (« attack.mitre.org ») ?",
+          "promptVariants": [
+            "Que trouve-t-on sur la plateforme de référence MITRE ATT&CK ?",
+            "Pourquoi les analystes SOC consultent-ils régulièrement le site MITRE ATT&CK ?"
+          ],
+          "options": [
+            "Un classement des smartphones les plus vendus en Afrique",
+            "Une cartographie des tactiques et techniques réelles employées par les cyberattaquants",
+            "Un service d'hébergement gratuit de blogs personnels",
+            "Un logiciel de messagerie chiffrée grand public"
+          ],
+          "answerIndex": 1,
+          "explanation": "MITRE ATT&CK recense et structure les techniques et tactiques observées lors de cyberattaques réelles, servant de langage commun aux défenseurs et analystes SOC."
+        },
+        {
+          "id": "veille-i8",
+          "type": "single",
+          "prompt": "Quel organisme américain (« cisa.gov ») tient à jour le catalogue mondialement suivi des vulnérabilités activement exploitées (KEV) ?",
+          "promptVariants": [
+            "Quelle agence publie le catalogue KEV (Known Exploited Vulnerabilities) très consulté en veille cybersécurité ?",
+            "Sur quel portail anglophone de référence trouve-t-on les avis de sécurité majeurs et le catalogue KEV ?"
+          ],
+          "options": [
+            "CISA (Cybersecurity and Infrastructure Security Agency)",
+            "ZATAZ",
+            "GitHub Trending",
+            "Siècle Digital"
+          ],
+          "answerIndex": 0,
+          "explanation": "La CISA (cisa.gov) publie des avis de sécurité majeurs, des guides de défense et le catalogue KEV recensant les failles activement exploitées par des attaquants."
+        },
+        {
+          "id": "veille-i9",
+          "type": "single",
+          "prompt": "Parmi les médias francophones spécialisés en cybersécurité, lequel propose à la fois des actualités sur les correctifs et des tutoriels pratiques Windows, Linux et réseaux ?",
+          "promptVariants": [
+            "Quel site francophone (« it-connect.fr ») associe veille sécurité, systèmes Windows/Linux, réseaux et tutoriels pratiques ?",
+            "Quelle ressource francophone de la catégorie 2 combine actualité cybersécurité et guides techniques applicables ?"
+          ],
+          "options": [
+            "IT-Connect",
+            "Direct Infos Gabon",
+            "The Verge",
+            "Wired"
+          ],
+          "answerIndex": 0,
+          "explanation": "IT-Connect (it-connect.fr) est un média francophone reconnu pour ses tutoriels pratiques (Windows, Linux, réseaux), son suivi des correctifs et ses articles cybersécurité."
+        },
+        {
+          "id": "veille-i10",
+          "type": "single",
+          "prompt": "Quelle publication hebdomadaire anglophone de DeepLearning.AI résume avec pédagogie les avancées majeures de l'intelligence artificielle ?",
+          "promptVariants": [
+            "Comment s'appelle la lettre hebdomadaire de veille IA éditée par DeepLearning.AI ?",
+            "Quelle source de la catégorie Intelligence Artificielle synthétise chaque semaine les percées et enjeux pratiques de l'IA ?"
+          ],
+          "options": [
+            "Krebs on Security",
+            "The Batch",
+            "UnderNews",
+            "Developpez.com"
+          ],
+          "answerIndex": 1,
+          "explanation": "The Batch (deeplearning.ai/the-batch/) est une lettre hebdomadaire pédagogique résumant les avancées clés de l'IA et leurs implications concrètes."
+        },
+        {
+          "id": "veille-i11",
+          "type": "single",
+          "prompt": "Quel média africain anglophone (« techcabal.com ») publie des enquêtes de référence sur la fintech, le Mobile Money et les startups du continent ?",
+          "promptVariants": [
+            "Quelle source africaine en anglais est particulièrement reconnue pour ses analyses sur le Mobile Money, la régulation et la fintech ?",
+            "Parmi ces sites dédiés à l'écosystème numérique africain, lequel propose des enquêtes approfondies sur la fintech et les jeunes pousses ?"
+          ],
+          "options": [
+            "TechCabal",
+            "BleepingComputer",
+            "Ars Technica",
+            "ActuIA"
+          ],
+          "answerIndex": 0,
+          "explanation": "TechCabal (techcabal.com) couvre en profondeur l'économie numérique africaine, notamment la fintech, le Mobile Money, la réglementation et les startups."
+        },
+        {
+          "id": "veille-i12",
+          "type": "single",
+          "prompt": "À quoi servent des applications comme Feedly ou Inoreader dans une organisation de veille de niveau 2 ?",
+          "promptVariants": [
+            "Quel problème résout l'adoption d'un agrégateur comme Feedly ou Inoreader ?",
+            "Pourquoi passe-t-on à Feedly ou Inoreader lorsqu'on suit plus de huit à dix sites ?"
+          ],
+          "options": [
+            "À héberger des machines virtuelles Linux dans le cloud",
+            "À centraliser automatiquement les derniers articles de dizaines de sites via leurs flux RSS dans une seule interface classée par dossiers",
+            "À détecter les intrusions réseau sur un routeur d'entreprise",
+            "À remplacer un gestionnaire de mots de passe"
+          ],
+          "answerIndex": 1,
+          "explanation": "Feedly et Inoreader sont des agrégateurs RSS qui rassemblent les nouveautés de toutes vos sources choisies en un seul endroit, sans ouvrir dix onglets ni subir de publicité algorithmique."
+        },
+        {
+          "id": "veille-i13",
+          "type": "single",
+          "prompt": "Dans quel but utilise-t-on l'outil gratuit Google Alerts dans une veille de niveau 3 ?",
+          "promptVariants": [
+            "Comment Google Alerts complète-t-il les favoris et les flux RSS ?",
+            "Quel avantage offre la configuration d'alertes sur des expressions comme « cybersécurité Gabon » ou « ANINF » ?"
+          ],
+          "options": [
+            "Pour recevoir automatiquement par e-mail les nouveaux articles mentionnant un mot-clé précis sur le Web",
+            "Pour bloquer les publicités sur tous les sites d'information",
+            "Pour compiler des applications mobiles Android",
+            "Pour chiffrer les disques durs d'un poste Windows"
+          ],
+          "answerIndex": 0,
+          "explanation": "Google Alerts surveille le Web sur des mots-clés ciblés (pays, entreprise, technologie ou sujet de niche) et envoie automatiquement les nouvelles mentions par courriel."
+        },
+        {
+          "id": "veille-i14",
+          "type": "single",
+          "prompt": "Pourquoi le guide conseille-t-il de tenir un carnet de veille personnel (Notion, Obsidian ou document structuré) ?",
+          "promptVariants": [
+            "Quelle valeur ajoute la prise de trois lignes de notes par article marquant dans un carnet de veille ?",
+            "À quoi sert concrètement un carnet de veille sur le long terme ?"
+          ],
+          "options": [
+            "Pour remplacer le pare-feu du système d'exploitation",
+            "Pour transformer des lectures vite oubliées en une bibliothèque de savoir durable et réutilisable à l'oral ou en entretien",
+            "Pour augmenter la vitesse de connexion Internet",
+            "Pour obtenir des notifications publicitaires plus fréquentes"
+          ],
+          "answerIndex": 1,
+          "explanation": "Lire sans garder de trace fait oublier l'essentiel en deux semaines ; noter date, lien, résumé en une phrase et apprentissage bâtit en quelques mois une base personnelle solide."
+        },
+        {
+          "id": "veille-i15",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : En informatique et en cybersécurité, il est prudent d'appliquer les recommandations d'un article trouvé en ligne sans vérifier sa date de publication.",
+          "promptVariants": [
+            "Vrai ou Faux : La date exacte d'un article technique importe peu puisque les méthodes et failles informatiques restent identiques pendant dix ans.",
+            "Vrai ou Faux : Lorsqu'on lit un article sur une faille logicielle ou un outil d'IA, contrôler sa date de publication est inutile."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Un article vieux de trois ans sur une vulnérabilité, un framework ou un modèle d'IA peut décrire une situation totalement dépassée voire dangereuse à reproduire."
+        },
+        {
+          "id": "veille-i16",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Avant de relayer un article tech, il faut distinguer s'il s'agit d'un fait vérifié, d'une analyse argumentée ou d'un contenu sponsorisé par un vendeur.",
+          "promptVariants": [
+            "Vrai ou Faux : Certains médias publient des « articles partenaires » financés par des éditeurs, ce qui impose d'évaluer l'indépendance du contenu.",
+            "Vrai ou Faux : Identifier si un texte est un publi-reportage sponsorisé ou une enquête indépendante fait partie des réflexes de fiabilité."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. De nombreux sites hébergent des articles partenaires payés pour promouvoir une solution commerciale : vérifier le statut éditorial évite de confondre publicité et analyse neutre."
+        },
+        {
+          "id": "veille-i17",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Les agrégateurs RSS comme Feedly ou Inoreader fonctionnent exactement comme TikTok ou Facebook en imposant un algorithme émotionnel pour masquer certaines sources choisies.",
+          "promptVariants": [
+            "Vrai ou Faux : Un lecteur de flux RSS impose la même sélection opaque et sensationnaliste qu'un réseau social grand public.",
+            "Vrai ou Faux : Abonner Feedly ou Inoreader à un flux RSS revient à confier le choix de ses lectures à un algorithme viral."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Un flux RSS transmet directement la liste chronologique des publications du site choisi, sans algorithme de recommandation émotionnelle ni publicité intrusive."
+        },
+        {
+          "id": "veille-i18",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le portail et extension Daily.dev est un outil adapté pour suivre les actualités liées au développement logiciel, à l'IA et à la cybersécurité applicative.",
+          "promptVariants": [
+            "Vrai ou Faux : Daily.dev figure parmi les outils recommandés pour centraliser des contenus techniques orientés développeurs, IA et sécurité.",
+            "Vrai ou Faux : Les profils techniques peuvent utiliser Daily.dev comme point d'entrée pour leur veille développement et sécurité applicative."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le guide présente Daily.dev (daily.dev) comme une extension et un portail agrégateur particulièrement adaptés aux développeurs, à l'IA et à la cybersécurité applicative."
+        },
+        {
+          "id": "veille-i19",
+          "type": "multiple",
+          "prompt": "Parmi ces médias et portails, lesquels sont recommandés pour suivre l'écosystème numérique, les télécoms et la cybersécurité au Gabon et en Afrique ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles sources du répertoire couvrent directement les enjeux numériques, économiques et cyber au Gabon ou sur le continent africain ? (Plusieurs réponses)",
+            "Sélectionnez les médias appartenant à la catégorie « Gabon et Afrique » dans le guide : (Plusieurs réponses)"
+          ],
+          "options": [
+            "GabonReview",
+            "Direct Infos Gabon",
+            "CIO Mag",
+            "Krebs on Security"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "GabonReview et Direct Infos Gabon couvrent l'actualité numérique, télécoms et économique du Gabon, tandis que CIO Mag suit les DSI, le cloud et la cybersécurité en Afrique francophone. Krebs on Security est un média d'enquête anglophone international."
+        },
+        {
+          "id": "veille-i20",
+          "type": "multiple",
+          "prompt": "Parmi ces publications, lesquelles constituent des sources primaires officielles ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels éléments de cette liste représentent directement des sources primaires d'information technique ou sécurité ? (Plusieurs réponses)",
+            "Identifiez les sources primaires (émetteurs d'origine) parmi les propositions suivantes : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Un bulletin d'alerte publié directement par le CERT-FR",
+            "Une annonce officielle de modèle sur OpenAI News ou Google DeepMind Blog",
+            "Un avis de vulnérabilité activement exploitée publié par la CISA",
+            "Une rumeur non sourcée reprise sur un forum anonyme"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Les bulletins officiels de CERT (CERT-FR, CISA) et les annonces directes d'éditeurs ou laboratoires (OpenAI News, Google DeepMind Blog) sont des sources primaires."
+        },
+        {
+          "id": "veille-i21",
+          "type": "multiple",
+          "prompt": "Quels réflexes font partie des cinq vérifications essentielles pour évaluer la fiabilité d'une information ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Parmi ces questions, lesquelles permettent d'éviter les erreurs et fausses informations lors de sa veille ? (Plusieurs réponses)",
+            "Cochez les critères critiques recommandés par le guide avant de retenir ou partager une actualité : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Identifier la source primaire à l'origine de l'information",
+            "Contrôler la date exacte de publication",
+            "Recouper l'information avec au moins deux sources sérieuses",
+            "Valider immédiatement tout titre alarmiste s'il comporte des majuscules"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Les cinq réflexes vérifient l'origine (source primaire), la date, le recoupement par au moins deux sources fiables, la distinction fait/sponsorisé et la cohérence entre le titre et le contenu."
+        },
+        {
+          "id": "veille-i22",
+          "type": "multiple",
+          "prompt": "Quels sites appartiennent à la catégorie des médias spécialisés en cybersécurité (francophones ou anglophones) ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Parmi ces références du guide, lesquelles sont des médias spécialisés dans l'actualité et l'analyse des cybermenaces ? (Plusieurs réponses)",
+            "Sélectionnez les médias d'information cybersécurité classés dans la catégorie 2 du répertoire : (Plusieurs réponses)"
+          ],
+          "options": [
+            "ZATAZ",
+            "The Hacker News",
+            "BleepingComputer",
+            "MDN Web Docs"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "ZATAZ (francophone), The Hacker News et BleepingComputer (anglophones) sont des médias spécialisés en cybersécurité. MDN Web Docs est la documentation officielle de référence pour le développement web."
+        }
+      ],
+      "drawCount": 15
+    },
+    "avance": {
+      "label": "Avancé",
+      "passThreshold": 80,
+      "durationHint": "30 min",
+      "questions": [
+        {
+          "id": "veille-a1",
+          "type": "single",
+          "prompt": "Dans la grille d'analyse en trois temps, à quelle étape répond la question : « Quelles conséquences techniques, humaines, financières ou réglementaires entraîne cet incident ? »",
+          "promptVariants": [
+            "Lors de l'analyse structurée d'une actualité en trois axes, quel axe examine les répercussions opérationnelles et économiques d'un événement ?",
+            "À quelle étape de la grille d'analyse correspond l'évaluation de la gravité et des effets concrets d'une cyberattaque ?"
+          ],
+          "options": [
+            "Étape 1 : Les faits bruts",
+            "Étape 2 : L'enjeu et l'impact",
+            "Étape 3 : Le regard critique",
+            "Étape 0 : Le balayage des titres"
+          ],
+          "answerIndex": 1,
+          "explanation": "La grille d'analyse sépare les faits (qui, quoi, quand), l'enjeu et l'impact (conséquences techniques, humaines, financières ou réglementaires) et le regard critique (lien avec les notions du cours et questions ouvertes)."
+        },
+        {
+          "id": "veille-a2",
+          "type": "single",
+          "prompt": "Après avoir lu l'attaque par rançongiciel d'un hôpital via un VPN non mis à jour, un étudiant note : « Cela illustre le rôle critique du patching et me pousse à vérifier comment un prestataire suit ses correctifs ». À quel axe de la grille cela correspond-il ?",
+          "promptVariants": [
+            "Relier une actualité cyber aux concepts du cours (pare-feu, gestion des correctifs) et formuler une question d'approfondissement relève de quelle étape de la grille ?",
+            "Dans l'exemple d'analyse d'un incident VPN du guide, quelle phase consiste à tirer un enseignement personnel relié aux fondamentaux ?"
+          ],
+          "options": [
+            "L'étape 1 : Les faits",
+            "L'étape 2 : L'enjeu et l'impact",
+            "L'étape 3 : Le regard critique",
+            "La phase de veille passive par newsletter"
+          ],
+          "answerIndex": 2,
+          "explanation": "Le troisième axe (« Le regard critique ») sert à relier l'événement à ses connaissances techniques (ex. patching, VPN) et à ouvrir une réflexion ou question professionnelle."
+        },
+        {
+          "id": "veille-a3",
+          "type": "single",
+          "prompt": "Pourquoi le guide insiste-t-il sur la lecture régulière de sources anglophones même si l'on maîtrise déjà d'excellentes sources francophones ?",
+          "promptVariants": [
+            "Quelle raison opérationnelle rend l'anglais technique indispensable en veille cybersécurité et intelligence artificielle ?",
+            "Quel désavantage subit un professionnel qui ne consulte jamais de sources anglophones en cyber ou en IA ?"
+          ],
+          "options": [
+            "Parce que la majorité des avis de sécurité, documentations officielles et découvertes y paraissent en premier, souvent plusieurs jours avant leur traduction",
+            "Parce que la France et le Gabon n'ont aucun organisme officiel de cybersécurité",
+            "Parce que les flux RSS ne fonctionnent techniquement qu'avec des sites en langue anglaise",
+            "Parce que les sites anglophones ne publient jamais de contenus sponsorisés"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'anglais est la langue principale de publication des avis de vulnérabilités, documentations et avancées IA : attendre les traductions crée un retard de plusieurs jours parfois critique."
+        },
+        {
+          "id": "veille-a4",
+          "type": "single",
+          "prompt": "En cybersécurité opérationnelle, pourquoi dit-on que la veille est « une question de survie opérationnelle » face aux vulnérabilités logicielles ?",
+          "promptVariants": [
+            "Quel délai critique explique qu'un analyste SOC ou ingénieur sécurité ne puisse pas attendre un mois avant de consulter les alertes ?",
+            "Pourquoi l'écart temporel entre la publication d'une faille et son exploitation rend-il la veille cyber hebdomadaire indispensable ?"
+          ],
+          "options": [
+            "Parce qu'une vulnérabilité rendue publique un mardi peut être exploitée massivement par des groupes criminels dès le jeudi",
+            "Parce que tous les certificats HTTPS expirent automatiquement toutes les 48 heures",
+            "Parce que le langage SQL change entièrement de syntaxe chaque semaine",
+            "Parce que les navigateurs bloquent l'accès à Internet si aucun flux RSS n'est lu"
+          ],
+          "answerIndex": 0,
+          "explanation": "Entre la divulgation publique d'une faille critique et les campagnes d'exploitation automatisées, il ne s'écoule parfois que quelques dizaines d'heures ; sans veille, les équipes agissent à l'aveugle."
+        },
+        {
+          "id": "veille-a5",
+          "type": "single",
+          "prompt": "À quoi sert précisément un identifiant CVE (ex. CVE-2025-12345) lorsqu'on recoupe une alerte entre plusieurs sources internationales ?",
+          "promptVariants": [
+            "Quel problème de coordination résout le standard CVE (Common Vulnerabilities and Exposures) en veille sécurité ?",
+            "Pourquoi faut-il rechercher le numéro CVE d'une faille plutôt que de se fier uniquement au titre d'un article ?"
+          ],
+          "options": [
+            "Il permet d'attribuer un identifiant unique et universel à chaque faille connue afin que tous les acteurs parlent exactement de la même vulnérabilité",
+            "Il indique le prix exact de la rançon demandée par les pirates",
+            "Il garantit que la vulnérabilité a déjà été corrigée sur tous les serveurs du monde",
+            "Il remplace le nom de domaine d'un site web dans le système DNS"
+          ],
+          "answerIndex": 0,
+          "explanation": "Un identifiant CVE identifie de manière unique une faille donnée dans toutes les bases, bulletins CERT et outils d'audit mondiaux, évitant toute confusion entre incidents distincts."
+        },
+        {
+          "id": "veille-a6",
+          "type": "single",
+          "prompt": "Quelle différence distingue la base officielle du CVE Program (« cve.org ») du catalogue KEV tenu par la CISA (« cisa.gov ») ?",
+          "promptVariants": [
+            "Comment s'articulent le répertoire mondial CVE et le catalogue KEV de la CISA lors de la priorisation d'une veille ?",
+            "En quoi le catalogue KEV de la CISA apporte-t-il une information opérationnelle supplémentaire par rapport à la liste générale des CVE ?"
+          ],
+          "options": [
+            "CVE attribue un identifiant à toute faille documentée, tandis que le catalogue KEV recense spécifiquement les failles activement exploitées sur le terrain",
+            "CVE concerne uniquement les systèmes Linux et KEV uniquement les smartphones Android",
+            "KEV est un journal grand public et CVE un agrégateur de podcasts audio",
+            "Il n'y a aucune différence : les deux sites publient exactement la même liste sans tri"
+          ],
+          "answerIndex": 0,
+          "explanation": "Toutes les vulnérabilités documentées reçoivent un identifiant CVE, mais le catalogue KEV (Known Exploited Vulnerabilities) de la CISA met en avant celles qui sont réellement exploitées par des attaquants, aidant à prioriser les correctifs."
+        },
+        {
+          "id": "veille-a7",
+          "type": "single",
+          "prompt": "Une faille critique touche un équipement VPN largement utilisé dans les entreprises mondiales. Quel réflexe d'arbitrage local/international recommande le guide pour un professionnel au Gabon ?",
+          "promptVariants": [
+            "Comment traduire une alerte technique internationale (CERT-FR, The Hacker News) en analyse utile pour l'écosystème gabonais ?",
+            "Quelle valeur ajoutée apporte le croisement entre médias internationaux et sources locales (ANINF, GabonReview, CIO Mag) ?"
+          ],
+          "options": [
+            "Ignorer la faille tant qu'un journal papier local n'a pas publié un dossier complet",
+            "Croiser l'alerte mondiale avec le contexte local pour évaluer son impact concret sur les banques, opérateurs, PME ou administrations gabonaises",
+            "Désactiver immédiatement les pare-feu des entreprises locales sans attendre les correctifs",
+            "Considérer que les logiciels internationaux ne sont jamais déployés en Afrique centrale"
+          ],
+          "answerIndex": 1,
+          "explanation": "Croiser une source technique internationale avec une source locale (ANINF, GabonReview, CIO Mag) permet de traduire un incident mondial en risque et action concrète pour les organisations du pays."
+        },
+        {
+          "id": "veille-a8",
+          "type": "single",
+          "prompt": "Un apprenant s'abonne à 35 sites spécialisés dès le premier jour, accumule 400 articles non lus en une semaine et abandonne sa veille. Quel piège classique illustre ce cas et quelle solution appliquer ?",
+          "promptVariants": [
+            "Face à un abandon rapide causé par un trop grand nombre de sources suivies, quel diagnostic et quel correctif propose le guide ?",
+            "Comment corriger une stratégie de veille devenue ingérable à cause d'une trentaine d'abonnements simultanés ?"
+          ],
+          "options": [
+            "C'est le piège de l'effet de mode ; il faut doubler le nombre de newsletters reçues",
+            "C'est le piège de l'infobésité ; il faut réduire volontairement son socle actif à 8–12 sources de confiance et accepter de ne pas tout lire",
+            "C'est un défaut du protocole RSS ; il faut supprimer tous ses favoris et revenir aux réseaux sociaux",
+            "C'est un problème de bande passante ; il faut désactiver le protocole HTTPS"
+          ],
+          "answerIndex": 1,
+          "explanation": "Vouloir tout lire génère de l'infobésité et de la fatigue en dix jours. Limiter volontairement ses favoris actifs à 8–12 sources fiables garantit la continuité sur six mois et plus."
+        },
+        {
+          "id": "veille-a9",
+          "type": "single",
+          "prompt": "Une publication très partagée annonce qu'un nouvel outil d'IA « va rendre tous les développeurs et analystes SOC obsolètes d'ici trois mois ». Comment éviter le piège de l'effet de mode (hype) ?",
+          "promptVariants": [
+            "Face à une annonce technologique sensationnaliste affirmant qu'une innovation va tout remplacer immédiatement, quelle démarche critique adopter ?",
+            "Comment distinguer une transformation technologique réelle d'un simple effet de mode (hype) lors de sa veille ?"
+          ],
+          "options": [
+            "Croire l'annonce dès qu'elle dépasse mille partages sur les réseaux sociaux",
+            "Vérifier si des professionnels fiables l'utilisent concrètement en production, lire des analyses de fond (ex. MIT Technology Review) et examiner ses limites réelles",
+            "Abandonner immédiatement l'apprentissage des bases techniques du domaine",
+            "Relayer l'annonce telle quelle dans son carnet de veille comme un fait établi"
+          ],
+          "answerIndex": 1,
+          "explanation": "Pour déjouer la hype, il faut vérifier l'adoption concrète en production par des praticiens sérieux, consulter des sources d'analyse rigoureuses et documenter les limites de la technologie."
+        },
+        {
+          "id": "veille-a10",
+          "type": "single",
+          "prompt": "Pourquoi le fait d'enregistrer cinquante articles dans un dossier « À lire plus tard » sans jamais les ouvrir ni les résumer est-il considéré comme un piège ?",
+          "promptVariants": [
+            "Quelle erreur commet une personne qui confond veille technologique et accumulation de liens non lus ?",
+            "En quoi le stockage passif de dizaines d'onglets ouverts nuit-il à la progression professionnelle ?"
+          ],
+          "options": [
+            "Parce que les navigateurs suppriment automatiquement les favoris au bout de 48 heures",
+            "Parce que collecter sans lire ni synthétiser ne produit aucune compétence ; mieux vaut lire un article de fond par semaine et en tirer trois idées claires",
+            "Parce que les liens enregistrés consomment la batterie même lorsque l'ordinateur est éteint",
+            "Parce que cela bloque les mises à jour de sécurité du système d'exploitation"
+          ],
+          "answerIndex": 1,
+          "explanation": "La veille ne se mesure pas au nombre d'onglets stockés mais à la compréhension assimilée : synthétiser un bon article par semaine en trois idées claires vaut infiniment plus que cinquante liens oubliés."
+        },
+        {
+          "id": "veille-a11",
+          "type": "single",
+          "prompt": "Dans le glossaire du guide, que recouvre la notion de « faux positif / bruit » étendue à la veille technologique ?",
+          "promptVariants": [
+            "Comment définit-on le « bruit » ou le « faux positif » lorsqu'on trie son flux d'actualités techniques ?",
+            "À quoi reconnaît-on le bruit informationnel dans un dispositif de veille ?"
+          ],
+          "options": [
+            "Un signalement qui ne correspond pas à une menace réelle et, par extension en veille, une information sans valeur utile qui encombre la lecture",
+            "Un fichier audio corrompu dans une vidéo de formation",
+            "Une panne électrique affectant un point d'échange Internet",
+            "Une traduction officielle publiée par l'ANSSI"
+          ],
+          "answerIndex": 0,
+          "explanation": "Un faux positif est une alerte sans menace réelle ; en veille, le bruit désigne la masse de dépêches redondantes, rumeurs ou annonces sans substance qui noie les signaux utiles."
+        },
+        {
+          "id": "veille-a12",
+          "type": "single",
+          "prompt": "Comment le glossaire différencie-t-il la « veille active » de la « veille passive » ?",
+          "promptVariants": [
+            "Quelle distinction exacte oppose veille active et veille passive dans l'organisation quotidienne ?",
+            "En quoi les flux ouverts volontairement et les alertes reçues par e-mail relèvent-ils de deux logiques complémentaires ?"
+          ],
+          "options": [
+            "La veille active consiste à interroger volontairement des sources choisies ; la veille passive consiste à recevoir automatiquement des alertes ou newsletters préparées à l'avance",
+            "La veille active est réservée aux anglophones et la veille passive aux francophones",
+            "La veille active s'effectue sans connexion Internet tandis que la veille passive exige un serveur dédié",
+            "La veille passive est synonyme de défilement aléatoire sur les réseaux sociaux"
+          ],
+          "answerIndex": 0,
+          "explanation": "La veille active repose sur la démarche volontaire d'aller consulter ses sources (favoris, RSS), tandis que la veille passive reçoit automatiquement des synthèses ou alertes ciblées (newsletters, Google Alerts)."
+        },
+        {
+          "id": "veille-a13",
+          "type": "single",
+          "prompt": "Dans la routine courte de 10 à 15 minutes décrite en Partie 5, quel est l'objectif exclusif de la première phase dite de « balayage rapide » (5 minutes) ?",
+          "promptVariants": [
+            "Que doit-on faire pendant les 5 premières minutes d'une session de veille structurée ?",
+            "Comment éviter de perdre une heure dès le début de sa routine de veille quotidienne ?"
+          ],
+          "options": [
+            "Lire intégralement tous les articles publiés depuis la veille",
+            "Parcourir les titres récents de ses favoris ou de son lecteur RSS pour repérer uniquement 2 ou 3 sujets importants",
+            "Rédiger un mémoire de dix pages avant d'ouvrir les liens",
+            "Vérifier manuellement le code source HTML de chaque média"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le balayage rapide sert à filtrer : en 5 minutes, on repère seulement 2 ou 3 sujets pertinents à approfondir lors de la phase de lecture ciblée, sans chercher à tout lire."
+        },
+        {
+          "id": "veille-a14",
+          "type": "single",
+          "prompt": "Un site grand public titre : « Alerte absolue : tous les routeurs du monde menacés par une faille critique ! ». Quel réflexe méthodique devez-vous appliquer en premier ?",
+          "promptVariants": [
+            "Face à un titre catastrophiste susceptible de chercher le clic, quelle vérification permet d'évaluer la portée réelle de l'information ?",
+            "Comment réagir professionnellement devant une dépêche au titre alarmiste sur une vulnérabilité ?"
+          ],
+          "options": [
+            "Transférer aussitôt l'article à toute l'entreprise sans ouvrir le texte",
+            "Lire le contenu réel, vérifier s'il correspond au titre et remonter à la source primaire (bulletin CERT ou avis de l'éditeur) pour vérifier les produits et versions concernés",
+            "Débrancher immédiatement tous les serveurs de l'organisation",
+            "Considérer automatiquement que toute alerte cyber est fausse"
+          ],
+          "answerIndex": 1,
+          "explanation": "Les titres sensationnalistes exagèrent souvent une faille limitée à un modèle ou à une ancienne version. Vérifier la cohérence titre/contenu et remonter au bulletin primaire rétablit les faits exacts."
+        },
+        {
+          "id": "veille-a15",
+          "type": "single",
+          "prompt": "Quel manque majeur touche un professionnel basé au Gabon ou en Afrique francophone s'il ne suit que des sources américaines et européennes ?",
+          "promptVariants": [
+            "Pourquoi une veille exclusivement occidentale reste-t-elle incomplète pour travailler efficacement en Afrique ?",
+            "Quels enjeux essentiels échappent à une veille qui ignore les médias numériques locaux et régionaux ?"
+          ],
+          "options": [
+            "Il manque le contexte réel de son marché : réglementation nationale, déploiement de la fibre et des datacenters souverains, Mobile Money, recrutements et startups locales",
+            "Il ne peut pas accéder aux identifiants CVE mondiaux",
+            "Il ne reçoit aucune information sur le langage HTML ou Python",
+            "Il perd l'accès aux bulletins de la CISA et d'OWASP"
+          ],
+          "answerIndex": 0,
+          "explanation": "Suivre uniquement l'actualité américaine ou européenne coupe du marché local : lois sur les données, infrastructures nationales (comme GABIX ou Nkok), fintech/Mobile Money et besoins de recrutement locaux."
+        },
+        {
+          "id": "veille-a16",
+          "type": "single",
+          "prompt": "À l'inverse, quel risque encourt un étudiant ou technicien qui ne lit exclusivement que la presse locale de son pays ?",
+          "promptVariants": [
+            "Quelle limite présente une veille 100 % locale sans ouverture sur les médias tech et cyber internationaux ?",
+            "Pourquoi faut-il éviter de s'enfermer dans une seule zone géographique même lorsqu'on privilégie l'ancrage local ?"
+          ],
+          "options": [
+            "Il risque de ne pas voir arriver à temps les grandes tendances techniques mondiales, nouvelles failles critiques ou mutations d'architecture",
+            "Il devient incapable de comprendre la langue française",
+            "Il perd automatiquement l'accès aux sites gouvernementaux locaux",
+            "Il reçoit trop d'alertes KEV en provenance de la CISA"
+          ],
+          "answerIndex": 0,
+          "explanation": "Une veille uniquement locale fait rater l'émergence des grandes mutations mondiales (nouvelles menaces, évolutions IA, standards cloud) qui arrivent ensuite sur le marché local."
+        },
+        {
+          "id": "veille-a17",
+          "type": "single",
+          "prompt": "Comment intégrer des newsletters hebdomadaires (ANSSI, The Batch) sans saturer sa boîte de réception principale ?",
+          "promptVariants": [
+            "Quelle astuce d'organisation de messagerie recommande le guide pour exploiter les newsletters de veille proprement ?",
+            "Comment gérer efficacement l'arrivée de résumés hebdomadaires par e-mail ?"
+          ],
+          "options": [
+            "Créer un libellé ou dossier automatique « Veille » dans sa messagerie pour y classer ces lettres à lire au moment prévu",
+            "Créer une nouvelle adresse e-mail différente pour chaque article reçu",
+            "Marquer les newsletters comme courrier indésirable après chaque lecture",
+            "Demander à recevoir les messages uniquement sous forme de SMS"
+          ],
+          "answerIndex": 0,
+          "explanation": "Un filtre automatique dirigeant les newsletters vers un libellé ou dossier dédié « Veille » préserve la boîte principale tout en gardant les synthèses disponibles pour la session de lecture."
+        },
+        {
+          "id": "veille-a18",
+          "type": "single",
+          "prompt": "Quel blog technique d'éditeur, classé dans la catégorie 6, publie régulièrement des explications de référence sur le DNS, les attaques DDoS et le chiffrement ?",
+          "promptVariants": [
+            "Parmi les sources du répertoire, laquelle associe infrastructure réseau mondiale, DNS, protection DDoS et sécurité web approfondie ?",
+            "Quel blog technique anglophone (« blog.cloudflare.com ») éclaire le fonctionnement interne d'Internet et les incidents majeurs ?"
+          ],
+          "options": [
+            "Cloudflare Blog",
+            "Frandroid",
+            "Direct Infos Gabon",
+            "Cybermalveillance.gouv.fr"
+          ],
+          "answerIndex": 0,
+          "explanation": "Cloudflare Blog (blog.cloudflare.com) propose des articles d'ingénierie approfondis sur le routage, le DNS, les attaques DDoS, le chiffrement et la résilience du Web."
+        },
+        {
+          "id": "veille-a19",
+          "type": "single",
+          "prompt": "Quelle communauté mondiale de référence (« owasp.org ») publie notamment le classement Top 10 de la sécurité web et IA ainsi que des fiches gratuites ?",
+          "promptVariants": [
+            "Quel organisme ouvert fournit des standards et fiches pratiques gratuits pour sécuriser les applications web et l'IA ?",
+            "Sur quel portail de référence trouve-t-on le Top 10 des risques applicatifs web et IA ?"
+          ],
+          "options": [
+            "OWASP",
+            "Agence Ecofin",
+            "Korben",
+            "Google Alerts"
+          ],
+          "answerIndex": 0,
+          "explanation": "L'OWASP (owasp.org) est une communauté mondiale produisant des référentiels libres incontournables pour la sécurité des applications web et de l'intelligence artificielle."
+        },
+        {
+          "id": "veille-a20",
+          "type": "single",
+          "prompt": "Un bulletin CERT-FR signale une faille grave dans un outil de transfert de fichiers utilisé par plusieurs institutions étrangères. Quelle démarche professionnelle adopter si vous préparez une restitution au Gabon ?",
+          "promptVariants": [
+            "Comment valoriser une alerte internationale sur un logiciel d'entreprise lors d'une analyse contextualisée pour le marché gabonais ?",
+            "Quelle posture professionnelle distingue une analyse de veille utile d'une simple lecture scolaire face à un incident logiciel mondial ?"
+          ],
+          "options": [
+            "Vérifier la CVE et les versions vulnérables, comprendre le mécanisme d'attaque puis évaluer comment une banque, un opérateur ou une PME gabonaise utilisant un outil similaire pourrait être exposée",
+            "Se contenter de traduire le titre en trois mots sans chercher quel composant technique est visé",
+            "Affirmer sans vérification que toutes les entreprises gabonaises sont déjà piratées",
+            "Éviter d'en parler tant que la faille n'a pas provoqué une coupure nationale"
+          ],
+          "answerIndex": 0,
+          "explanation": "Relier les détails techniques de la faille (CVE, vecteur d'attaque, correctif) à leur impact potentiel sur des acteurs locaux (banques, télécoms, administrations, PME) transforme l'information brute en veille stratégique."
+        },
+        {
+          "id": "veille-a21",
+          "type": "single",
+          "prompt": "À quel stade de progression devient-il particulièrement pertinent de compléter sa barre de favoris par un agrégateur RSS (Feedly ou Inoreader) ?",
+          "promptVariants": [
+            "Selon le tableau comparatif des outils du guide, quand faut-il passer à l'agrégateur RSS ?",
+            "Quel seuil indique qu'un agrégateur RSS apporte un réel gain de temps par rapport aux seuls favoris ?"
+          ],
+          "options": [
+            "Dès que la liste de sites suivis dépasse 8 à 10 sources",
+            "Uniquement après dix ans d'expérience en tant que DSI",
+            "Dès que l'on souhaite suivre moins de deux sites par mois",
+            "Uniquement lorsqu'on n'a plus accès à un navigateur web"
+          ],
+          "answerIndex": 0,
+          "explanation": "La barre de favoris est idéale dès le premier jour ; au-delà de 8 à 10 sites, un agrégateur RSS évite d'ouvrir trop d'onglets et centralise les nouveautés dans une seule vue."
+        },
+        {
+          "id": "veille-a22",
+          "type": "single",
+          "prompt": "Quel positionnement éditorial distingue le média francophone « Next » (ex-Next INpact, « next.ink ») dans la catégorie Tech et Numérique ?",
+          "promptVariants": [
+            "Pourquoi le guide cite-t-il Next (next.ink) parmi les médias généralistes tech de qualité ?",
+            "Quelle valeur spécifique apporte Next par rapport à des sites orientés uniquement vers les fiches produits ?"
+          ],
+          "options": [
+            "Un média indépendant reconnu pour ses enquêtes rigoureuses sur l'informatique, le droit du numérique, les libertés et la technique",
+            "Un blog officiel géré par un fabricant unique de cartes graphiques",
+            "Un forum anonyme de partage de scripts non vérifiés",
+            "Un portail gouvernemental dédié exclusivement aux appels d'offres"
+          ],
+          "answerIndex": 0,
+          "explanation": "Next (ex-Next INpact) est un média francophone indépendant réputé pour la profondeur de ses enquêtes techniques et juridiques sur le numérique et les libertés."
+        },
+        {
+          "id": "veille-a23",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Une rumeur spectaculaire de fuite de données publiée par un compte populaire sur les réseaux sociaux peut être présentée comme un fait établi avant tout recoupement.",
+          "promptVariants": [
+            "Vrai ou Faux : Le nombre élevé de partages d'une annonce sur un réseau social dispense de la recouper auprès de deux sources fiables.",
+            "Vrai ou Faux : En veille professionnelle, la viralité d'une rumeur cyber suffit à confirmer sa véracité."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. La règle de recoupement impose de confirmer toute information sensible ou spectaculaire par au moins deux sources sérieuses, voire par la source primaire, avant de la relayer."
+        },
+        {
+          "id": "veille-a24",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Relier une alerte de cybersécurité à des notions fondamentales déjà étudiées (protocole DNS, injection SQL, configuration cloud) aide à mieux la comprendre et la retenir.",
+          "promptVariants": [
+            "Vrai ou Faux : Éviter le piège de la lecture isolée consiste notamment à rattacher chaque actualité technique aux fondamentaux du cours.",
+            "Vrai ou Faux : Lier les incidents d'actualité aux concepts fondamentaux (réseau, bases de données, système) renforce durablement la veille."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le piège numéro 4 du guide est justement de lire sans jamais relier aux notions fondamentales ; faire ce pont transforme l'actualité en compétence technique vivante."
+        },
+        {
+          "id": "veille-a25",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Il est plus efficace de bloquer trois heures d'affilée une seule fois par mois que de consacrer 10 à 15 minutes régulières plusieurs fois par semaine à sa veille.",
+          "promptVariants": [
+            "Vrai ou Faux : Pour tenir sur le long terme, une longue session mensuelle de trois heures surpasse largement une routine courte de 10 à 15 minutes.",
+            "Vrai ou Faux : Le guide recommande d'éviter les courtes lectures fréquentes au profit d'une unique séance mensuelle intensive."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Les sessions marathon mensuelles provoquent découragement et abandon ; 10 à 15 minutes trois à cinq fois par semaine créent une habitude durable."
+        },
+        {
+          "id": "veille-a26",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un avis publié sur le portail du CERT-FR ou sur le blog officiel d'un éditeur logiciel est une source primaire, contrairement à un article de presse qui le résume.",
+          "promptVariants": [
+            "Vrai ou Faux : Le communiqué d'origine d'un éditeur ou d'un CERT constitue la source primaire d'une information de sécurité, tandis que les médias spécialisés jouent un rôle de relais et de vulgarisation.",
+            "Vrai ou Faux : Remonter du résumé d'un média vers le bulletin officiel de l'éditeur ou du CERT revient à consulter la source primaire."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. La source primaire est l'émetteur initial de l'information (éditeur, CERT, chercheur), avant toute reformulation ou commentaire médiatique."
+        },
+        {
+          "id": "veille-a27",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Les agrégateurs communautaires comme Hacker News ou GitHub Trending offrent systématiquement la même validation officielle qu'un bulletin de l'ANSSI ou du CERT-FR.",
+          "promptVariants": [
+            "Vrai ou Faux : Une discussion populaire sur Hacker News a la même valeur normative et vérifiée qu'un avis du CERT-FR ou de la CISA.",
+            "Vrai ou Faux : Les commentaires d'une communauté tech sur un agrégateur remplacent la vérification auprès des organismes officiels."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Les agrégateurs et communautés sont très réactifs sur les tendances et débats de terrain, mais la qualité des commentaires reste variable et ne remplace pas un avis officiel vérifié."
+        },
+        {
+          "id": "veille-a28",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Cybermalveillance.gouv.fr propose des fiches accessibles pour le grand public et les PME, tandis que MITRE ATT&CK cartographie les techniques d'attaque pour les analystes sécurité.",
+          "promptVariants": [
+            "Vrai ou Faux : Dans la catégorie 1 du guide, Cybermalveillance.gouv.fr cible la sensibilisation pratique (PME/public) alors que MITRE ATT&CK sert de référence technique aux analystes SOC.",
+            "Vrai ou Faux : Le répertoire officiel de cybersécurité combine des portails pédagogiques comme Cybermalveillance.gouv.fr et des référentiels techniques comme MITRE ATT&CK."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le guide distingue bien le public visé : fiches claires d'hygiène et de réaction pour Cybermalveillance.gouv.fr, contre cartographie technique des TTP attaquants sur MITRE ATT&CK."
+        },
+        {
+          "id": "veille-a29",
+          "type": "multiple",
+          "prompt": "Quels sont les trois axes fixes de la grille d'analyse d'actualité proposée dans la Partie 5 du guide ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Selon quels trois temps structurés analyse-t-on une information retenue lors de sa veille ? (Plusieurs réponses)",
+            "Sélectionnez les trois étapes composant la grille d'analyse professionnelle du guide : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Les faits (de quoi s'agit-il, qui, quoi, quand)",
+            "L'enjeu et l'impact (conséquences techniques, humaines, financières ou réglementaires)",
+            "Le regard critique (ce qu'on a appris, lien avec les notions du cours, question ouverte)",
+            "Le calcul du nombre de publicités affichées sur la page"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "La grille en trois temps repose sur : 1. Les faits, 2. L'enjeu et l'impact, 3. Le regard critique."
+        },
+        {
+          "id": "veille-a30",
+          "type": "multiple",
+          "prompt": "Parmi ces comportements, lesquels correspondent aux cinq pièges classiques de la veille identifiés dans la Partie 6 ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels travers fréquents peuvent compromettre la qualité ou la durée d'une veille technologique selon le guide ? (Plusieurs réponses)",
+            "Identifiez les erreurs méthodologiques décrites parmi les cinq pièges classiques de la veille : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Vouloir tout lire et tomber dans l'infobésité",
+            "Confondre effet de mode (hype) et transformation réelle en production",
+            "Confondre veille active et accumulation de dizaines de liens non lus",
+            "Limitation volontaire à 8–12 sources complémentaires rangées par thème"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Les cinq pièges incluent l'infobésité, la confusion entre hype et réalité, l'enfermement dans une seule zone géographique, l'absence de lien avec les fondamentaux et l'accumulation de liens non lus."
+        },
+        {
+          "id": "veille-a31",
+          "type": "multiple",
+          "prompt": "Un média spécialisé annonce la découverte d'une vulnérabilité critique sur un serveur web largement déployé. Quelles actions relèvent d'une vérification rigoureuse ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Lorsqu'une alerte majeure sur un serveur web apparaît dans votre flux RSS, quelles démarches garantissent une information fiable avant restitution ? (Plusieurs réponses)",
+            "Cochez les réflexes d'audit de source à appliquer face à l'annonce d'une faille logicielle critique : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Remonter à la source primaire (bulletin du CERT-FR, de la CISA ou avis officiel de l'éditeur)",
+            "Vérifier l'identifiant CVE exact et la liste des versions affectées ou corrigées",
+            "Contrôler la date de publication et recouper avec une seconde source fiable",
+            "Reprendre uniquement le titre sensationnaliste d'un blog anonyme sans lire le corps de l'avis"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "La vérification rigoureuse croise la source primaire, le numéro CVE exact, les versions touchées, la date de publication et une seconde source sérieuse."
+        },
+        {
+          "id": "veille-a32",
+          "type": "multiple",
+          "prompt": "Parmi ces ressources du guide, lesquelles appartiennent aux blogs techniques d'éditeurs, de chercheurs ou d'infrastructure/code ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles sources proposent des retours techniques directs publiés par des équipes d'ingénierie, de recherche IA ou de développement ? (Plusieurs réponses)",
+            "Sélectionnez les blogs d'éditeurs et de chercheurs cités dans le répertoire (Catégories 3, 4 et 6) : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Cloudflare Blog",
+            "Hugging Face Blog",
+            "GitHub Blog",
+            "Direct Infos Gabon"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Cloudflare Blog, Hugging Face Blog et GitHub Blog sont des blogs techniques d'éditeurs et chercheurs ; Direct Infos Gabon est un média économique et numérique local."
+        },
+        {
+          "id": "veille-a33",
+          "type": "multiple",
+          "prompt": "Que doit contenir une fiche synthétique de 3 lignes dans un carnet de veille personnel efficace ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels éléments essentiels recommande le guide pour garder une trace utile de chaque article marquant dans Notion ou Obsidian ? (Plusieurs réponses)",
+            "Sélectionnez les informations clés à consigner dans son carnet de veille après lecture d'un article : (Plusieurs réponses)"
+          ],
+          "options": [
+            "La date et le lien exact vers l'article ou la source primaire",
+            "Un résumé factuel formulé en une phrase claire",
+            "Ce que l'on a appris ou relié à ses projets et notions de cours",
+            "La copie intégrale de toutes les bannières publicitaires du site"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Consigner la date, le lien, un résumé en une phrase et l'enseignement tiré constitue en quelques mois une véritable bibliothèque personnelle mobilisable en entretien."
+        },
+        {
+          "id": "veille-a34",
+          "type": "multiple",
+          "prompt": "D'après l'encadré « Côté sécurité » du guide, à quels risques précis expose l'absence totale de veille ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles vulnérabilités humaines ou techniques résultent directement d'un défaut de veille en cybersécurité ? (Plusieurs réponses)",
+            "Identifiez les trois dangers concrets liés au fait de ne pas maintenir sa veille : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Rester vulnérable à une faille pourtant connue et corrigée depuis plusieurs semaines",
+            "Tomber dans de nouveaux pièges d'hameçonnage ou d'ingénierie sociale (ex. usurpation de voix par IA)",
+            "Appliquer des conseils obsolètes trouvés dans d'anciens tutoriels",
+            "Augmenter automatiquement la taille mémoire des disques SSD"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Sans veille, on laisse des failles connues ouvertes, on méconnaît les nouvelles attaques d'ingénierie sociale assistées par IA et on applique des recommandations dépassées."
+        },
+        {
+          "id": "veille-a35",
+          "type": "multiple",
+          "prompt": "Parmi ces médias anglophones d'enquêtes et d'analyses en cybersécurité, lesquels figurent dans la catégorie 2 du guide ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles publications anglophones spécialisées dans la cybercriminalité, le journalisme cyber et les analyses SOC sont recommandées dans le guide ? (Plusieurs réponses)",
+            "Sélectionnez les médias cybersécurité anglophones présents dans le répertoire de référence : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Krebs on Security",
+            "Dark Reading",
+            "The Record",
+            "Le Monde Informatique"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Krebs on Security, Dark Reading et The Record sont trois médias anglophones de référence en cybersécurité ; Le Monde Informatique est un média IT généraliste francophone (Catégorie 3)."
+        },
+        {
+          "id": "veille-a36",
+          "type": "multiple",
+          "prompt": "Un étudiant en cybersécurité au Gabon veut couvrir simultanément les alertes techniques mondiales, l'écosystème local/africain et l'actualité IA. Quelles sources du guide répondent directement à ces trois besoins ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Pour bâtir un panier équilibré couvrant sécurité mondiale, contexte gabonais/africain et intelligence artificielle, quelles sélections sont cohérentes avec le guide ? (Plusieurs réponses)",
+            "Identifiez les sources qui assurent un équilibre géographique et thématique entre cyber, Gabon/Afrique et IA : (Plusieurs réponses)"
+          ],
+          "options": [
+            "CERT-FR et The Hacker News pour les alertes et menaces cyber mondiales",
+            "GabonReview, ANINF et CIO Mag pour le contexte gabonais et africain",
+            "ActuIA et The Batch pour la veille sur l'intelligence artificielle",
+            "Uniquement des fils viraux anonymes sans aucune source primaire"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Associer des sources cyber officielles et spécialisées (CERT-FR, The Hacker News), des sources locales/africaines (GabonReview, ANINF, CIO Mag) et des références IA (ActuIA, The Batch) garantit une veille équilibrée et opérationnelle."
+        }
+      ],
+      "drawCount": 30
+    }
+  }
+}
