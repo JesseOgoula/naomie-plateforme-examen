@@ -1,0 +1,1303 @@
+{
+  "id": "metiers-tech",
+  "title": "Les métiers de la tech et l'orientation en cybersécurité",
+  "shortTitle": "Métiers de la Tech",
+  "badge": "THÉMATIQUE 05 · MÉTIERS & ORIENTATION",
+  "description": "Les 5 familles du numérique (IA & Data, Cybersécurité, Développement, Cloud & Réseaux, Produit & Design), missions, compétences, certifications et passerelles.",
+  "sourceRef": "Guide pédagogique « Les métiers de la tech et l'orientation en cybersécurité »",
+  "levels": {
+    "debutant": {
+      "label": "Débutant",
+      "passThreshold": 70,
+      "durationHint": "10 min",
+      "drawCount": 10,
+      "questions": [
+        {
+          "id": "metiers-d1",
+          "type": "single",
+          "prompt": "Combien de grandes familles de métiers structurent l'écosystème du numérique dans le guide ?",
+          "promptVariants": [
+            "En combien de grandes familles complémentaires s'organisent les métiers de la tech ?",
+            "Quel est le nombre de familles principales de métiers présentées pour couvrir la chaîne de valeur du numérique ?"
+          ],
+          "options": [
+            "Trois familles (Code, Réseau, Bureautique)",
+            "Cinq familles (IA & Data, Cybersécurité, Développement, Cloud & Réseaux, Produit & Design)",
+            "Sept familles exclusivement dédiées à la programmation",
+            "Deux familles uniquement (Matériel et Logiciel)"
+          ],
+          "answerIndex": 1,
+          "explanation": "L'écosystème tech moderne s'organise autour de cinq grandes familles complémentaires : Intelligence Artificielle & Data, Cybersécurité, Développement logiciel/Web/Mobile, Cloud/Systèmes/Réseaux et Produit/Design/Gestion de projet Tech."
+        },
+        {
+          "id": "metiers-d2",
+          "type": "single",
+          "prompt": "Quel est le rôle principal du Data Analyst dans une entreprise ?",
+          "promptVariants": [
+            "Quelle mission caractérise le quotidien d'un Data Analyst ?",
+            "Que réalise principalement un analyste de données (Data Analyst) ?"
+          ],
+          "options": [
+            "Rédiger le code source d'applications mobiles iOS et Android",
+            "Effectuer des tests d'intrusion offensifs sur les sites web",
+            "Extraire, croiser et visualiser les données pour éclairer les décisions de l'entreprise",
+            "Câbler les routeurs et administrer les serveurs physiques"
+          ],
+          "answerIndex": 2,
+          "explanation": "Le Data Analyst fait parler les données passées et présentes à l'aide de requêtes SQL, de tableurs et de tableaux de bord visuels (Power BI, Tableau) pour aider les dirigeants à prendre des décisions."
+        },
+        {
+          "id": "metiers-d3",
+          "type": "single",
+          "prompt": "Pourquoi dit-on que le Data Engineer construit la « plomberie » invisible de la donnée ?",
+          "promptVariants": [
+            "Quelle est la mission essentielle du Data Engineer au sein de la famille IA & Data ?",
+            "Quel travail préparatoire indispensable réalise l'ingénieur données (Data Engineer) ?"
+          ],
+          "options": [
+            "Il collecte, nettoie, fiabilise et stocke les données dans des entrepôts ou lacs de données exploitables",
+            "Il dessine les logos et les interfaces visuelles des applications",
+            "Il vend les données commerciales des clients à des partenaires externes",
+            "Il remplace les câbles réseau endommagés dans les bâtiments"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le Data Engineer extrait les données de sources variées (bases, API, journaux, capteurs), vérifie leur qualité et les structure dans des Data Warehouses ou Data Lakes afin que les analystes et modèles puissent les utiliser."
+        },
+        {
+          "id": "metiers-d4",
+          "type": "single",
+          "prompt": "Que protège fondamentalement la cybersécurité selon la triade CID ?",
+          "promptVariants": [
+            "Quels sont les trois piliers désignés par l'acronyme CID en cybersécurité ?",
+            "Sur quels trois principes fondamentaux repose la protection des systèmes en cybersécurité ?"
+          ],
+          "options": [
+            "Code, Internet et Données personnelles uniquement",
+            "Coût, Innovation et Design",
+            "Confidentialité, Intégrité et Disponibilité",
+            "Croissance, Infrastructure et Développement"
+          ],
+          "answerIndex": 2,
+          "explanation": "La cybersécurité vise à garantir la Confidentialité (seules les personnes autorisées accèdent aux données), l'Intégrité (les données ne sont pas altérées) et la Disponibilité (les systèmes restent accessibles quand on en a besoin)."
+        },
+        {
+          "id": "metiers-d5",
+          "type": "single",
+          "prompt": "Quel métier de la cybersécurité consiste à surveiller en continu les alertes de sécurité pour repérer les intrusions ?",
+          "promptVariants": [
+            "Quel professionnel constitue la première ligne de défense chargée d'analyser les alertes au quotidien ?",
+            "Qui assure la surveillance opérationnelle des journaux et alertes au sein d'un centre de sécurité ?"
+          ],
+          "options": [
+            "Le Scrum Master",
+            "Le UI/UX Designer",
+            "L'analyste SOC (Security Operations Center)",
+            "Le développeur Front-End"
+          ],
+          "answerIndex": 2,
+          "explanation": "L'analyste SOC observe les alertes générées par les pare-feu, EDR et outils SIEM, distingue les faux positifs des attaques réelles et déclenche les premières mesures d'isolement."
+        },
+        {
+          "id": "metiers-d6",
+          "type": "single",
+          "prompt": "Quelle est la condition légale indispensable pour exercer le métier de Pentester (hacker éthique) ?",
+          "promptVariants": [
+            "Qu'est-ce qui distingue légalement un Pentester d'un cybercriminel ?",
+            "Sous quel cadre précis un testeur d'intrusion intervient-il sur le système d'une entreprise ?"
+          ],
+          "options": [
+            "Utiliser exclusivement des logiciels gratuits",
+            "Agir sous contrat avec une autorisation écrite et dans un périmètre légal strict",
+            "Ne jamais rédiger de rapport après l'audit",
+            "Intervenir uniquement pendant les week-ends sans prévenir le client"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le pentester est mandaté par l'organisation sous contrat, avec une autorisation écrite et un périmètre défini, afin d'identifier les failles et d'expliquer comment les corriger."
+        },
+        {
+          "id": "metiers-d7",
+          "type": "single",
+          "prompt": "De quelle partie d'un site ou d'une application web s'occupe le développeur Front-End ?",
+          "promptVariants": [
+            "Quel est le périmètre de travail principal d'un développeur Front-End ?",
+            "Que fabrique concrètement le développeur Front-End ?"
+          ],
+          "options": [
+            "La configuration des climatiseurs du centre de données",
+            "Les politiques juridiques de protection des données",
+            "Uniquement les sauvegardes sur bande magnétique",
+            "La partie visible et interactive dans le navigateur (menus, formulaires, mise en page responsive)"
+          ],
+          "answerIndex": 3,
+          "explanation": "Le développeur Front-End transforme les maquettes visuelles en interfaces web vivantes dans le navigateur grâce à HTML, CSS, JavaScript/TypeScript et des frameworks comme React ou Vue."
+        },
+        {
+          "id": "metiers-d8",
+          "type": "single",
+          "prompt": "Que gère principalement le développeur Back-End ?",
+          "promptVariants": [
+            "Sur quel aspect d'une application travaille le développeur Back-End ?",
+            "Quelle responsabilité incombe au développeur côté serveur (Back-End) ?"
+          ],
+          "options": [
+            "Le choix des polices et des couleurs des boutons",
+            "L'animation des entretiens utilisateurs sur le terrain",
+            "La logique métier côté serveur, les bases de données, l'authentification et les API",
+            "L'installation des imprimantes dans les bureaux"
+          ],
+          "answerIndex": 2,
+          "explanation": "Le développeur Back-End travaille côté serveur pour traiter les règles métier, sécuriser les droits d'accès, interroger les bases de données et exposer des API fiables."
+        },
+        {
+          "id": "metiers-d9",
+          "type": "single",
+          "prompt": "Que signifie l'expression « développeur Full-Stack » ?",
+          "promptVariants": [
+            "Comment définit-on un développeur Full-Stack ?",
+            "Quelle compétence caractérise un profil Full-Stack ?"
+          ],
+          "options": [
+            "Un spécialiste qui ne travaille que sur les bases de données SQL",
+            "Un développeur qui maîtrise la partie Front-End et la partie Back-End d'une application",
+            "Un technicien spécialisé uniquement dans le dépannage de téléphones",
+            "Un auditeur qui rédige des contrats juridiques informatiques"
+          ],
+          "answerIndex": 1,
+          "explanation": "Un développeur Full-Stack est capable d'intervenir de bout en bout, aussi bien sur l'interface visible (Front-End) que sur la logique serveur et la base de données (Back-End)."
+        },
+        {
+          "id": "metiers-d10",
+          "type": "single",
+          "prompt": "Quelle contrainte spécifique le développeur Mobile doit-il particulièrement prendre en compte ?",
+          "promptVariants": [
+            "Parmi ces éléments, lequel fait partie du quotidien spécifique du développeur Mobile ?",
+            "En quoi le travail du développeur Mobile diffère-t-il de celui d'un développeur web classique ?"
+          ],
+          "options": [
+            "L'obligation d'écrire tout le code en SQL",
+            "Les écrans tactiles, la batterie, les capteurs (GPS, caméra) et le mode hors-ligne en cas de réseau instable",
+            "L'interdiction d'utiliser des systèmes Android ou iOS",
+            "L'absence totale de connexion à des API"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le développeur Mobile conçoit des applications pour Android et iOS en tenant compte du tactile, de l'autonomie batterie, du matériel (GPS, caméra) et du fonctionnement avec une connexion instable."
+        },
+        {
+          "id": "metiers-d11",
+          "type": "single",
+          "prompt": "Quel est le rôle principal de l'Administrateur Systèmes & Réseaux (SysAdmin) ?",
+          "promptVariants": [
+            "De quoi l'administrateur systèmes et réseaux est-il le garant dans une organisation ?",
+            "Quelle mission décrit le mieux le métier de SysAdmin ?"
+          ],
+          "options": [
+            "Créer des campagnes publicitaires sur les réseaux sociaux",
+            "Maintenir en état de marche les serveurs, le réseau, les comptes utilisateurs et les sauvegardes",
+            "Dessiner les parcours utilisateurs dans Figma",
+            "Entraîner des modèles mathématiques d'apprentissage profond"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le SysAdmin assure le bon fonctionnement quotidien de l'infrastructure informatique : serveurs Linux/Windows, gestion des comptes, routage, Wi-Fi, mises à jour, sauvegardes et dépannage."
+        },
+        {
+          "id": "metiers-d12",
+          "type": "single",
+          "prompt": "Quel métier étudie le parcours des utilisateurs et conçoit l'esthétique des écrans avant le codage ?",
+          "promptVariants": [
+            "Quel professionnel réalise des maquettes interactives pour rendre un service fluide, clair et agréable ?",
+            "À quel métier confie-t-on la conception de l'expérience et de l'interface utilisateur ?"
+          ],
+          "options": [
+            "Data Engineer",
+            "Analyste Forensique",
+            "UI/UX Designer",
+            "Ingénieur DevOps"
+          ],
+          "answerIndex": 2,
+          "explanation": "Le UI/UX Designer combine l'UX (ergonomie et fluidité du parcours utilisateur) et l'UI (esthétique et hiérarchie visuelle des interfaces) à l'aide de maquettes et prototypes."
+        },
+        {
+          "id": "metiers-d13",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : L'essor de l'Intelligence Artificielle générative supprime l'ensemble des métiers de développeurs et d'analystes.",
+          "promptVariants": [
+            "Vrai ou Faux : Grâce aux grands modèles de langage, les entreprises n'ont plus besoin de développeurs ni d'analystes humains.",
+            "Vrai ou Faux : L'arrivée de l'IA générative fait disparaître totalement les métiers techniques du numérique."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. L'IA générative transforme les pratiques quotidiennes en accélérant certaines tâches, mais elle déplace la valeur humaine vers la compréhension du problème, la vérification critique, l'architecture et la responsabilité, tout en créant de nouveaux rôles."
+        },
+        {
+          "id": "metiers-d14",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Une ESN (Entreprise de Services du Numérique) met ses équipes techniques au service de clients variés comme des banques ou des ministères.",
+          "promptVariants": [
+            "Vrai ou Faux : Une ESN est une société prestataire qui déploie des professionnels IT (développeurs, analystes cyber, chefs de projet) auprès d'autres organisations.",
+            "Vrai ou Faux : Dans l'écosystème tech, une ESN fournit des compétences informatiques en prestation à des entreprises ou institutions clientes."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Une ESN est une entreprise prestataire qui accompagne des clients externes (banques, administrations, industries) en leur mettant à disposition des équipes et expertises numériques."
+        },
+        {
+          "id": "metiers-d15",
+          "type": "multiple",
+          "prompt": "Parmi les éléments suivants, lesquels correspondent à des outils ou concepts de base partagés par les développeurs ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Sélectionnez les notions qui font partie du socle courant du développement logiciel : (Plusieurs réponses)",
+            "Quels éléments ci-dessous appartiennent aux pratiques et outils fondamentaux des développeurs ? (Plusieurs réponses)"
+          ],
+          "options": [
+            "Les tests automatisés pour vérifier qu'une modification ne casse rien",
+            "Les API permettant l'échange de données entre applications",
+            "La norme comptable OHADA de paie annuelle",
+            "Git / GitHub pour le suivi des versions du code"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Git/GitHub, les API et les tests automatisés sont trois piliers essentiels du développement logiciel moderne décrits dans le guide."
+        }
+      ]
+    },
+    "intermediaire": {
+      "label": "Intermédiaire",
+      "passThreshold": 75,
+      "durationHint": "15 min",
+      "drawCount": 15,
+      "questions": [
+        {
+          "id": "metiers-i1",
+          "type": "single",
+          "prompt": "Quelle différence principale sépare le Data Scientist du Machine Learning Engineer ?",
+          "promptVariants": [
+            "Comment distingue-t-on le rôle du Data Scientist de celui du Machine Learning Engineer ?",
+            "Quelle responsabilité revient spécifiquement au ML Engineer par rapport au Data Scientist ?"
+          ],
+          "options": [
+            "Le Data Scientist conçoit et teste des modèles prédictifs expérimentaux ; le ML Engineer les industrialise et les surveille en production",
+            "Le Data Scientist administre les pare-feu tandis que le ML Engineer crée des maquettes Figma",
+            "Le ML Engineer ne sait pas programmer en Python alors que le Data Scientist utilise uniquement Kubernetes",
+            "Il n'existe aucune différence : les deux termes désignent un technicien de maintenance réseau"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le Data Scientist modélise et teste des hypothèses statistiques (souvent dans des carnets de recherche), tandis que le Machine Learning Engineer transforme ces prototypes en services fiables en production (MLOps, API, Docker, Kubernetes)."
+        },
+        {
+          "id": "metiers-i2",
+          "type": "single",
+          "prompt": "En quoi le travail de l'AI Engineer (Ingénieur IA) diffère-t-il souvent de celui du chercheur qui entraîne un modèle à partir de zéro ?",
+          "promptVariants": [
+            "Quelle approche caractérise aujourd'hui le métier d'AI Engineer autour des LLM ?",
+            "Que conçoit prioritairement un Ingénieur IA (AI Engineer) en entreprise ?"
+          ],
+          "options": [
+            "Il s'occupe exclusivement du câblage fibre optique des datacenters",
+            "Il fabrique physiquement les puces GPU dans une usine",
+            "Il assemble des applications complètes autour de modèles existants (API LLM, RAG, agents, garde-fous et évaluation)",
+            "Il se limite à créer des graphiques mensuels sous Excel"
+          ],
+          "answerIndex": 2,
+          "explanation": "L'AI Engineer intègre des LLM et modèles multimodaux existants dans des applications utiles : connexion aux bases documentaires (RAG), orchestration d'agents, maîtrise des coûts, évaluation et sécurité."
+        },
+        {
+          "id": "metiers-i3",
+          "type": "single",
+          "prompt": "À quoi sert concrètement l'architecture RAG (*Retrieval-Augmented Generation*) mise en place par un AI Engineer ?",
+          "promptVariants": [
+            "Quel problème résout une architecture RAG lorsqu'on connecte un LLM aux données d'une entreprise ?",
+            "Pourquoi associe-t-on une recherche documentaire fiable à un LLM dans le cadre du RAG ?"
+          ],
+          "options": [
+            "À rechercher des informations fiables dans une base documentaire privée avant de générer une réponse, afin de limiter les hallucinations",
+            "À chiffrer les disques durs contre les rançongiciels",
+            "À compiler automatiquement du code Android en code iOS",
+            "À remplacer les protocoles TCP/IP sur Internet"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le RAG interroge d'abord une base documentaire interne fiable pour fournir un contexte vérifié au modèle de langage, ce qui réduit fortement les inventions (hallucinations)."
+        },
+        {
+          "id": "metiers-i4",
+          "type": "single",
+          "prompt": "Quels types d'outils utilise couramment un Ingénieur en automatisation & Solutions IA pour relier CRM, messageries et LLM ?",
+          "promptVariants": [
+            "Parmi ces combinaisons d'outils, laquelle correspond au cœur de métier de l'Ingénieur en automatisation ?",
+            "Sur quelles plateformes et technologies s'appuie un spécialiste de l'automatisation des processus métier ?"
+          ],
+          "options": [
+            "Figma, Adobe XD et Design Systems",
+            "Cisco Packet Tracer et câbles RJ45",
+            "n8n, Make ou Zapier, combinés à des API REST, webhooks et scripts Python/JavaScript",
+            "Burp Suite, Metasploit et Wireshark"
+          ],
+          "answerIndex": 2,
+          "explanation": "L'ingénieur en automatisation cartographie les tâches répétitives et orchestre des flux entre logiciels grâce à n8n, Make ou Zapier, aux API REST, aux webhooks et à des scripts JS/Python."
+        },
+        {
+          "id": "metiers-i5",
+          "type": "single",
+          "prompt": "Dans la famille Cybersécurité, quelle distinction oppose la *Blue Team* à la *Red Team* ?",
+          "promptVariants": [
+            "Comment se répartissent les rôles entre Blue Team et Red Team ?",
+            "Quelle posture adopte la Blue Team par rapport à la Red Team en sécurité informatique ?"
+          ],
+          "options": [
+            "La Blue Team travaille uniquement sur Windows et la Red Team uniquement sur Android",
+            "La Blue Team assure la défense opérationnelle (surveillance, durcissement, réponse) tandis que la Red Team simule des attaques légales pour révéler les failles",
+            "La Blue Team intervient sans autorisation alors que la Red Team ne fait que de la conformité juridique",
+            "La Blue Team conçoit les interfaces graphiques et la Red Team gère les budgets marketing"
+          ],
+          "answerIndex": 1,
+          "explanation": "La Blue Team regroupe la défense opérationnelle (SOC, durcissement, réponse aux incidents), tandis que la Red Team regroupe l'audit offensif légal visant à éprouver les défenses."
+        },
+        {
+          "id": "metiers-i6",
+          "type": "single",
+          "prompt": "Quel rôle joue un outil SIEM (comme Splunk, Microsoft Sentinel ou Wazuh) pour un analyste SOC ?",
+          "promptVariants": [
+            "À quoi sert un SIEM dans un centre opérationnel de sécurité (SOC) ?",
+            "Pourquoi les analystes SOC s'appuient-ils quotidiennement sur un logiciel SIEM ?"
+          ],
+          "options": [
+            "À créer des conteneurs Docker à partir d'un fichier YAML",
+            "À centraliser et corréler les journaux (logs) des équipements pour détecter des comportements anormaux",
+            "À dessiner des maquettes d'applications mobiles",
+            "À générer automatiquement les fiches de paie des ingénieurs"
+          ],
+          "answerIndex": 1,
+          "explanation": "Un SIEM centralise les logs des pare-feu, serveurs et postes afin de corréler les événements et de générer des alertes sur d'éventuelles intrusions."
+        },
+        {
+          "id": "metiers-i7",
+          "type": "single",
+          "prompt": "En quoi la mission de l'Ingénieur Sécurité se distingue-t-elle de celle de l'Analyste SOC ?",
+          "promptVariants": [
+            "Quelle est la différence majeure entre un Analyste SOC et un Ingénieur Sécurité ?",
+            "Que construit l'Ingénieur Sécurité que l'Analyste SOC ne fait pas comme mission première ?"
+          ],
+          "options": [
+            "L'Ingénieur Sécurité ne touche jamais aux systèmes ni au cloud",
+            "L'Analyste SOC dirige toute la stratégie financière du conseil d'administration",
+            "L'Ingénieur Sécurité rédige uniquement les textes de loi nationaux",
+            "L'Analyste SOC surveille et trie les alertes au quotidien ; l'Ingénieur Sécurité déploie, configure et durcit les défenses techniques (pare-feu, IAM, chiffrement, cloud)"
+          ],
+          "answerIndex": 3,
+          "explanation": "L'analyste SOC est en première ligne pour surveiller et qualifier les alertes, tandis que l'ingénieur sécurité bâtit, automatise et maintient les remparts techniques de l'organisation."
+        },
+        {
+          "id": "metiers-i8",
+          "type": "single",
+          "prompt": "Quel métier de la cybersécurité convient le mieux à un profil attiré par le droit, l'analyse de risques, les normes (ISO 27001) et l'échange avec les dirigeants sans coder au quotidien ?",
+          "promptVariants": [
+            "Vers quel poste de la cybersécurité s'orienter si l'on privilégie la stratégie, la conformité réglementaire et le conseil plutôt que le code ?",
+            "Quel professionnel accompagne la direction sur la politique de sécurité, l'analyse EBIOS RM et le respect des lois ?"
+          ],
+          "options": [
+            "Machine Learning Engineer",
+            "Pentester Red Team",
+            "Consultant GRC (Gouvernance, Risque, Conformité)",
+            "Développeur Back-End"
+          ],
+          "answerIndex": 2,
+          "explanation": "Le Consultant GRC pilote l'analyse des risques (EBIOS RM, ISO 27005), la conformité normative et réglementaire (ISO 27001, RGPD, lois locales), la sensibilisation et les plans de continuité d'activité."
+        },
+        {
+          "id": "metiers-i9",
+          "type": "single",
+          "prompt": "Que désigne le métier de QA (*Quality Assurance*) dans une équipe de développement ?",
+          "promptVariants": [
+            "Quel est le rôle clé d'un ingénieur QA aux côtés des développeurs et ingénieurs logiciels ?",
+            "Pourquoi l'ingénieur QA est-il souvent décrit comme une excellente porte d'entrée vers les métiers techniques ?"
+          ],
+          "options": [
+            "Il gère exclusivement les campagnes publicitaires de lancement",
+            "Il remplace l'administrateur réseau pour configurer les routeurs Cisco",
+            "Il conçoit des plans de test manuels et automatisés pour détecter les bogues et régressions avant la mise en ligne",
+            "Il négocie les tarifs d'électricité des datacenters"
+          ],
+          "answerIndex": 2,
+          "explanation": "L'ingénieur QA vérifie la qualité et la fiabilité du logiciel via des tests manuels et automatisés afin d'empêcher les régressions et de mieux comprendre l'architecture interne des applications."
+        },
+        {
+          "id": "metiers-i10",
+          "type": "single",
+          "prompt": "Que recouvre la pratique appelée *Infrastructure as Code* (IaC), notamment avec Terraform ?",
+          "promptVariants": [
+            "Pourquoi les ingénieurs Cloud et DevOps utilisent-ils l'Infrastructure as Code ?",
+            "En quoi consiste exactement l'IaC dans la famille Cloud, Systèmes & Réseaux ?"
+          ],
+          "options": [
+            "Écrire des manuels papier pour les techniciens de terrain",
+            "Décrire les serveurs, réseaux et règles de sécurité dans des fichiers texte versionnés plutôt que de cliquer manuellement dans une console",
+            "Remplacer toutes les bases de données SQL par des feuilles de calcul",
+            "Interdire toute automatisation lors des déploiements"
+          ],
+          "answerIndex": 1,
+          "explanation": "L'Infrastructure as Code consiste à définir l'infrastructure (serveurs, VPC, droits) sous forme de fichiers de code versionnés (par exemple avec Terraform) afin de pouvoir la reproduire et l'auditer de manière fiable."
+        },
+        {
+          "id": "metiers-i11",
+          "type": "single",
+          "prompt": "À quoi correspond le concept de *FinOps* chez un Ingénieur Cloud ?",
+          "promptVariants": [
+            "Quelle compétence humaine et budgétaire recouvre le terme FinOps dans les métiers du Cloud ?",
+            "Pourquoi un ingénieur Cloud doit-il maîtriser le FinOps ?"
+          ],
+          "options": [
+            "Le chiffrement des transactions bancaires sur mobile",
+            "La gestion et l'optimisation des coûts liés à la consommation de ressources cloud pour éviter les factures imprévues",
+            "La création de tableaux de bord pour les campagnes électorales",
+            "L'audit physique des coffres-forts d'une banque"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le FinOps regroupe les pratiques de suivi et d'optimisation financière des ressources cloud (calcul, stockage, trafic) afin de maîtriser les coûts tout en maintenant la performance."
+        },
+        {
+          "id": "metiers-i12",
+          "type": "single",
+          "prompt": "Quelle est la nuance entre un *Product Manager* (PM) et un *Chef de projet IT* ?",
+          "promptVariants": [
+            "Comment distingue-t-on le périmètre du Product Manager de celui du Chef de projet IT ?",
+            "Sur quel axe principal porte la responsabilité du Product Manager par rapport au Chef de projet IT ?"
+          ],
+          "options": [
+            "Le PM définit la vision, le quoi et le pourquoi du produit (valeur utilisateur et marché) ; le Chef de projet garantit l'exécution (délais, budget, qualité, risques)",
+            "Le PM n'intervient qu'après la fermeture définitive du produit",
+            "Le Chef de projet ne travaille jamais avec les clients ou la direction",
+            "Le Product Manager écrit tout le code Back-End, le Chef de projet écrit tout le code Front-End"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le Product Manager arbitre les priorités et la valeur du produit (le pourquoi et le quoi), tandis que le Chef de projet IT orchestre la bonne exécution d'un projet défini en termes de budget, délais, qualité et risques."
+        },
+        {
+          "id": "metiers-i13",
+          "type": "single",
+          "prompt": "Quel rôle joue le *Scrum Master* dans une équipe travaillant en méthode Agile / Scrum ?",
+          "promptVariants": [
+            "Quelle est la mission principale d'un Scrum Master au quotidien ?",
+            "En quoi le Scrum Master aide-t-il une équipe de développement ?"
+          ],
+          "options": [
+            "Il remplace l'analyste SOC lors des cyberattaques",
+            "Il agit comme facilitateur : il anime les rituels, veille à la méthode et lève les obstacles qui freinent l'équipe",
+            "Il configure les clusters Kubernetes en production",
+            "Il impose un contrôle hiérarchique strict et note individuellement chaque ligne de code"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le Scrum Master est un facilitateur qui anime les rituels agiles (sprints, points quotidiens, rétrospectives), protège le cadre méthodologique et aide à supprimer les blocages de l'équipe."
+        },
+        {
+          "id": "metiers-i14",
+          "type": "single",
+          "prompt": "Quelle certification est citée dans le guide comme une référence majeure pour démarrer ou valider des bases solides en administration réseau ?",
+          "promptVariants": [
+            "Parmi ces certifications, laquelle fait référence pour les réseaux chez un Administrateur Systèmes & Réseaux ?",
+            "Quelle certification constructeur est particulièrement reconnue dans le domaine des réseaux TCP/IP, du routage et des VLAN ?"
+          ],
+          "options": [
+            "Cisco CCNA",
+            "PSM I (Professional Scrum Master)",
+            "Microsoft Power BI Data Analyst",
+            "Google UX Design Professional Certificate"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le Cisco CCNA est la certification de référence en réseaux (aux côtés de CompTIA Network+ et LPIC-1/RHCSA pour Linux) pour les administrateurs systèmes et réseaux."
+        },
+        {
+          "id": "metiers-i15",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Le poste de Product Manager ou d'Ingénieur DevOps / SRE est le plus souvent accessible après une première expérience technique ou produit plutôt que directement comme tout premier emploi.",
+          "promptVariants": [
+            "Vrai ou Faux : DevOps / SRE et Product Manager sont généralement des rôles atteints après un premier socle d'expérience en développement, infrastructure, data ou design.",
+            "Vrai ou Faux : Il est rare d'accéder directement aux postes de DevOps/SRE ou de Product Manager sans expérience préalable dans un métier socle de la tech."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le guide précise que DevOps/SRE s'appuie généralement sur une base en développement ou systèmes/cloud, et que Product Manager exige une solide culture produit et technique transversale."
+        },
+        {
+          "id": "metiers-i16",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Pour un Data Analyst, le « data storytelling » consiste à inventer des chiffres fictifs afin de rassurer la direction.",
+          "promptVariants": [
+            "Vrai ou Faux : Le data storytelling désigne la capacité à présenter des graphiques trompeurs pour cacher les mauvais résultats.",
+            "Vrai ou Faux : Dans le métier de Data Analyst, faire du data storytelling signifie fabriquer des statistiques imaginaires."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Le data storytelling est la capacité pédagogique à raconter fidèlement ce que montrent les données vérifiées pour traduire un graphique en recommandation claire pour des décideurs."
+        },
+        {
+          "id": "metiers-i17",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Lors d'une intervention sur un rançongiciel, l'Analyste Réponse à incidents (CSIRT) doit d'abord formater immédiatement tous les ordinateurs pour effacer toute trace.",
+          "promptVariants": [
+            "Vrai ou Faux : En forensique numérique, la priorité absolue est d'effacer la mémoire vive et les journaux dès qu'une machine est suspecte.",
+            "Vrai ou Faux : Un analyste CSIRT détruit systématiquement les preuves avant de contenir la propagation d'une attaque."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. L'analyste réponse à incidents doit contenir la propagation sans détruire les preuves, afin de prélever les traces en mémoire et sur disque (forensique) et reconstituer la chronologie de l'attaque."
+        },
+        {
+          "id": "metiers-i18",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un Design System est une bibliothèque centralisée de composants visuels et de règles graphiques garantissant la cohérence d'un produit numérique.",
+          "promptVariants": [
+            "Vrai ou Faux : Le Design System rassemble de façon réutilisable les boutons, couleurs, typographies et règles d'interface d'un produit.",
+            "Vrai ou Faux : Les UI/UX Designers créent des Design Systems pour unifier l'apparence et l'ergonomie de toutes les pages d'une application."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le Design System centralise les composants visuels, palettes, typographies et règles d'interface afin que designers et développeurs produisent des écrans homogènes."
+        },
+        {
+          "id": "metiers-i19",
+          "type": "multiple",
+          "prompt": "Parmi ces outils et plateformes, lesquels relèvent spécifiquement de l'entraînement ou de la pratique d'un futur Analyste SOC ou Pentester ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels outils ou plateformes figurent parmi les références d'audit et d'entraînement en cybersécurité dans le guide ? (Plusieurs réponses)",
+            "Sélectionnez les éléments associés à la pratique technique en cybersécurité (SOC / Pentest) : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Power BI et Adobe XD",
+            "Wireshark et Burp Suite",
+            "Nmap et Metasploit",
+            "TryHackMe et LetsDefend"
+          ],
+          "answerIndices": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Wireshark, Burp Suite, Nmap et Metasploit sont des outils techniques de référence en SOC/Pentest, et TryHackMe / LetsDefend sont des plateformes d'entraînement dédiées. Power BI (BI) et Adobe XD (UI/UX) appartiennent à d'autres familles."
+        },
+        {
+          "id": "metiers-i20",
+          "type": "multiple",
+          "prompt": "Quelles compétences techniques appartiennent spécifiquement au cœur de métier de l'Ingénieur DevOps / SRE ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Parmi ces éléments, lesquels font partie de la boîte à outils typique d'un DevOps / SRE ? (Plusieurs réponses)",
+            "Sélectionnez les technologies associées à la livraison continue et à la fiabilité en production (DevOps / SRE) : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Maquettage d'interfaces et entretiens usagers sur Figma",
+            "Supervision et métriques (Prometheus, Grafana)",
+            "Pipelines CI/CD (GitHub Actions, GitLab CI)",
+            "Conteneurisation et orchestration (Docker, Kubernetes)"
+          ],
+          "answerIndices": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Les pipelines CI/CD, Docker/Kubernetes et la supervision Prometheus/Grafana forment le socle technique du DevOps/SRE. Figma relève du UI/UX Design."
+        },
+        {
+          "id": "metiers-i21",
+          "type": "multiple",
+          "prompt": "Quelles portes d'entrée sont décrites dans le guide comme présentant une accessibilité élevée pour un profil débutant sérieux ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Parmi ces métiers, lesquels sont identifiés comme des portes d'entrée particulièrement accessibles pour débuter dans la tech ? (Plusieurs réponses)",
+            "Quels rôles affichent une accessibilité junior élevée selon les tableaux comparatifs du guide ? (Plusieurs réponses)"
+          ],
+          "options": [
+            "Analyste SOC (avec socle réseaux/Linux/logs solide)",
+            "Data Analyst et Ingénieur en automatisation / Solutions IA",
+            "Administrateur Systèmes & Réseaux junior et Développeur Front-End avec portfolio",
+            "RSSI (CISO) et Architecte Cybersécurité dès la sortie de formation initiale"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Data Analyst, Ingénieur Automatisation, Analyste SOC, Admin Sys/Réseaux junior et Développeur Front-End sont des portes d'entrée accessibles, alors que RSSI et Architecte Cybersécurité nécessitent généralement 5 à 10 ans d'expérience."
+        },
+        {
+          "id": "metiers-i22",
+          "type": "multiple",
+          "prompt": "Quelles qualités humaines (soft skills) sont mises en avant dans le guide comme indispensables aux métiers techniques ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Parmi ces aptitudes comportementales, lesquelles constituent de véritables soft skills clés dans le numérique ? (Plusieurs réponses)",
+            "Sélectionnez les compétences humaines essentielles citées dans le guide pour durer dans la tech : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Gestion du stress lors des incidents et travail en équipe",
+            "Communication écrite et orale claire pour collaborer et rédiger des rapports",
+            "Refus de documenter son travail afin de rester indispensable",
+            "Autonomie d'apprentissage et esprit critique"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "La communication claire, l'esprit critique, la gestion du stress, le travail en équipe et l'autonomie d'apprentissage sont au cœur des soft skills, à l'opposé de la rétention d'information."
+        }
+      ]
+    },
+    "avance": {
+      "label": "Avancé",
+      "passThreshold": 80,
+      "durationHint": "30 min",
+      "drawCount": 30,
+      "questions": [
+        {
+          "id": "metiers-a1",
+          "type": "single",
+          "prompt": "Une apprenante aime comprendre la mécanique interne d'Internet et des serveurs, préfère manipuler Linux et le réseau plutôt que dessiner des interfaces, et vise la cybersécurité à moyen terme. Quelle trajectoire en deux temps est la plus cohérente ?",
+          "promptVariants": [
+            "Quel parcours progressif correspond le mieux à un profil passionné par Linux, TCP/IP et l'infrastructure souhaitant évoluer vers la cybersécurité ?",
+            "Pour quelqu'un qui apprécie le fonctionnement bas niveau des serveurs et réseaux avant de se spécialiser en sécurité, quelle progression recommande le guide ?"
+          ],
+          "options": [
+            "Se limiter uniquement au HTML/CSS sans aborder les systèmes d'exploitation",
+            "Passer directement RSSI sans jamais administrer de système ni lire de journaux",
+            "Débuter comme UI/UX Designer puis devenir Data Analyst",
+            "Consolider un socle en Administration Systèmes & Réseaux (ou Cloud), puis évoluer vers Ingénieur Sécurité, SOC Niveau 2/3 ou Cloud Security"
+          ],
+          "answerIndex": 3,
+          "explanation": "L'administration systèmes et réseaux constitue un tremplin royal vers l'Ingénierie Cybersécurité, le SOC avancé ou la Sécurité Cloud, car on ne peut sécuriser efficacement ce que l'on ne comprend pas."
+        },
+        {
+          "id": "metiers-a2",
+          "type": "single",
+          "prompt": "Un développeur Back-End maîtrise Python, SQL, les API REST et l'authentification JWT/OAuth2. Vers quel profil hybride de cybersécurité sa transition est-elle la plus naturelle ?",
+          "promptVariants": [
+            "Quelle passerelle cybersécurité valorise directement l'expertise d'un développeur Back-End habitué aux requêtes SQL et aux API ?",
+            "Vers quelle spécialisation cyber un développeur serveur peut-il se reconvertir le plus efficacement ?"
+          ],
+          "options": [
+            "Opérateur de saisie comptable sans lien avec le code",
+            "Designer de systèmes graphiques sous Adobe XD",
+            "Spécialiste AppSec (Application Security), Pentester web/API ou ingénieur DevSecOps",
+            "Technicien de câblage fibre optique uniquement"
+          ],
+          "answerIndex": 2,
+          "explanation": "Comprendre comment sont codés les formulaires, requêtes SQL, API et systèmes d'authentification permet de repérer immédiatement les failles critiques (SQLi, contrôle d'accès, XSS) en AppSec, Pentest web ou DevSecOps."
+        },
+        {
+          "id": "metiers-a3",
+          "type": "single",
+          "prompt": "Dans le contexte gabonais décrit par le guide, quels sont les quatre grands pôles d'employeurs structurant le marché numérique local ?",
+          "promptVariants": [
+            "Sur quels quatre grands types d'employeurs repose principalement l'écosystème tech au Gabon ?",
+            "Quels acteurs embauchent majoritairement les professionnels du numérique au Gabon selon le guide ?"
+          ],
+          "options": [
+            "Uniquement les studios de jeux vidéo 3D et les constructeurs automobiles",
+            "Les opérateurs télécoms, le secteur bancaire/fintech/Mobile Money, les institutions publiques (comme l'ANINF) et les grandes entreprises industrielles + ESN/startups locales",
+            "Seulement des plateformes de cryptomonnaies non régulées",
+            "Exclusivement les agences de voyage et les restaurants"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le guide identifie quatre grands employeurs au Gabon : les opérateurs télécoms (Gabon Telecom, Airtel Gabon, fibre), le secteur bancaire/Mobile Money, les institutions publiques (notamment l'ANINF et le Data Center de Nkok) et les grandes industries (pétrole, mines, bois, port) ainsi que les ESN/startups."
+        },
+        {
+          "id": "metiers-a4",
+          "type": "single",
+          "prompt": "Quel rôle stratégique joue l'ANINF dans l'écosystème numérique et cybersécurité au Gabon ?",
+          "promptVariants": [
+            "Quelle mission exerce l'Agence Nationale des Infrastructures Numériques et des Fréquences (ANINF) au Gabon ?",
+            "Dans le guide, à quoi l'ANINF est-elle associée en matière d'infrastructure et de sécurité nationale ?"
+          ],
+          "options": [
+            "Elle gère exclusivement les examens scolaires du primaire",
+            "Elle est une banque commerciale privée spécialisée dans le crédit immobilier",
+            "Elle pilote l'infrastructure numérique de l'État, la cybersécurité nationale, des exercices de simulation d'incident et l'exploitation de capacités souveraines comme le Data Center de Nkok",
+            "Elle fabrique uniquement des smartphones grand public"
+          ],
+          "answerIndex": 2,
+          "explanation": "L'ANINF porte la souveraineté numérique de l'État gabonais : pilotage des infrastructures publiques (dont le Data Center de Nkok), détection des menaces et exercices nationaux de simulation d'incident."
+        },
+        {
+          "id": "metiers-a5",
+          "type": "single",
+          "prompt": "Pourquoi le marché gabonais et africain offre-t-il une opportunité particulière aux apprenantes certifiées maîtrisant les fondamentaux (réseaux, Linux, logs) en cybersécurité ?",
+          "promptVariants": [
+            "Quelle tension du marché local en Afrique centrale favorise l'insertion des profils juniors sérieusement formés en cybersécurité ?",
+            "Quels besoins prioritaires des banques, télécoms et administrations au Gabon expliquent la forte demande sur les profils SOC, durcissement et GRC ?"
+          ],
+          "options": [
+            "Parce qu'aucune banque ni opérateur télécom n'utilise encore Internet",
+            "Parce que la loi interdit d'embaucher des profils juniors en informatique",
+            "Parce que le cadre réglementaire (lois gabonaises de 2023 sur la cybersécurité, cybercriminalité et données personnelles) accroît les exigences alors que les profils maîtrisant les fondamentaux restent rares",
+            "Parce que les entreprises locales n'ont besoin ni de réseaux ni de conformité"
+          ],
+          "answerIndex": 2,
+          "explanation": "Le renforcement légal de 2023 au Gabon (cybersécurité, cybercriminalité, données personnelles) pousse banques, télécoms, industries et administrations à recruter en SOC, durcissement et GRC, face à un manque de juniors maîtrisant réellement les fondamentaux."
+        },
+        {
+          "id": "metiers-a6",
+          "type": "single",
+          "prompt": "Pourquoi le développement Mobile occupe-t-il une place particulièrement dynamique sur le continent africain ?",
+          "promptVariants": [
+            "Quelle réalité d'usage explique la forte demande pour les développeurs Mobile en Afrique ?",
+            "Dans le guide, quel facteur structurel stimule l'emploi en développement Mobile au Gabon et en Afrique ?"
+          ],
+          "options": [
+            "L'accès au numérique y passe massivement par le smartphone (paiement mobile, transport, santé, éducation, livraison) avec des contraintes de connexion parfois instable",
+            "Tous les opérateurs télécoms fournissent des applications déjà prêtes sans développeurs",
+            "Les ordinateurs de bureau sont interdits dans les entreprises africaines",
+            "Les applications mobiles ne nécessitent jamais d'interface ni d'API serveur"
+          ],
+          "answerIndex": 0,
+          "explanation": "En Afrique, le smartphone est le premier point d'accès aux services numériques (fintech, Mobile Money, transport, santé, éducation), ce qui crée un besoin fort en applications mobiles fiables et adaptées aux réseaux variables."
+        },
+        {
+          "id": "metiers-a7",
+          "type": "single",
+          "prompt": "Quelles conditions rendent le travail à distance international réellement accessible depuis l'Afrique centrale dans la tech ?",
+          "promptVariants": [
+            "Sur quoi repose la crédibilité d'un professionnel basé au Gabon souhaitant collaborer à distance avec des équipes européennes ou nord-américaines ?",
+            "Selon la Partie 1 du guide, qu'exige le télétravail international dans le numérique ?"
+          ],
+          "options": [
+            "Uniquement posséder un diplôme non vérifié sans portfolio",
+            "Un socle technique solide, une excellente maîtrise de la communication écrite et une grande fiabilité professionnelle",
+            "Travailler sans jamais communiquer avec le reste de l'équipe",
+            "Changer de fuseau horaire physique tous les mois"
+          ],
+          "answerIndex": 1,
+          "explanation": "Le travail à distance en dev, data, design, cloud ou cybersécurité est accessible depuis l'Afrique centrale à condition de réunir un socle technique vérifiable, une communication écrite rigoureuse et une fiabilité exemplaire."
+        },
+        {
+          "id": "metiers-a8",
+          "type": "single",
+          "prompt": "Que recouvre la spécialité hybride d'*AI Security* (Sécurité de l'IA) présentée dans les Passerelles cybersécurité ?",
+          "promptVariants": [
+            "Quels risques spécifiques traite un spécialiste de la sécurité appliquée aux systèmes d'IA générative ?",
+            "Dans les deux sens reliant l'IA et la cybersécurité, que désigne précisément l'AI Security ?"
+          ],
+          "options": [
+            "Uniquement l'installation d'antivirus sur des serveurs de jeux vidéo",
+            "Remplacer le RSSI par un chatbot public sans surveillance humaine",
+            "Protéger les données confidentielles transmises aux modèles, empêcher l'extraction de données et bloquer les injections de consignes malveillantes (*prompt injection*) sur les agents",
+            "Créer des vidéos promotionnelles avec des outils d'image générative"
+          ],
+          "answerIndex": 2,
+          "explanation": "L'AI Security consiste à sécuriser les applications d'IA et agents autonomes : éviter les fuites de données sensibles vers les modèles, empêcher l'extraction de données et contrer le détournement de consignes (prompt injection)."
+        },
+        {
+          "id": "metiers-a9",
+          "type": "single",
+          "prompt": "Quel est le rôle exact d'un *Cloud Security Engineer* (profil hybride Cybersécurité + Cloud) ?",
+          "promptVariants": [
+            "Quelles failles critiques typiques du Cloud justifient l'existence du profil hybride Cloud Security Engineer ?",
+            "Pourquoi la maîtrise conjointe du Cloud (AWS, Azure, GCP) et de la cybersécurité est-elle aujourd'hui décisive ?"
+          ],
+          "options": [
+            "Installer des prises électriques dans les bureaux commerciaux",
+            "Corriger et prévenir les erreurs de configuration cloud (stockage laissé public, droits IAM excessifs, défauts de segmentation VPC) dans les architectures distantes",
+            "Rédiger des articles de blog grand public sans accès aux consoles cloud",
+            "Dessiner des interfaces mobiles pour tablettes tactiles"
+          ],
+          "answerIndex": 1,
+          "explanation": "Une part majeure des incidents cloud provient d'erreurs de configuration (fichiers publics, droits IAM trop larges, ports ouverts). Le Cloud Security Engineer sécurise les architectures AWS, Azure ou GCP dès leur déploiement."
+        },
+        {
+          "id": "metiers-a10",
+          "type": "single",
+          "prompt": "Que signifie exactement le principe de *Zero Trust* en architecture de sécurité moderne ?",
+          "promptVariants": [
+            "Comment fonctionne l'approche Zero Trust décrite dans le glossaire du guide ?",
+            "Quelle règle fondamentale applique une architecture réseau Zero Trust ?"
+          ],
+          "options": [
+            "Interdire tout accès à Internet à tous les collaborateurs",
+            "Ne faire confiance par défaut à aucun utilisateur ni appareil, même à l'intérieur du réseau d'entreprise, et vérifier chaque accès",
+            "Faire confiance automatiquement à toute machine connectée au Wi-Fi interne de l'entreprise",
+            "Supprimer tous les mots de passe et les pares-feux pour accélérer le réseau"
+          ],
+          "answerIndex": 1,
+          "explanation": "L'approche Zero Trust part du principe qu'aucun utilisateur ni appareil n'est fiable par défaut, même en interne : chaque demande d'accès doit être authentifiée, autorisée et vérifiée."
+        },
+        {
+          "id": "metiers-a11",
+          "type": "single",
+          "prompt": "Quelle différence distingue l'Architecte Cybersécurité du RSSI (Responsable de la Sécurité des Systèmes d'Information) après 5 à 10 ans d'expérience ?",
+          "promptVariants": [
+            "Comment se répartissent les responsabilités entre un Architecte Cybersécurité et un RSSI (CISO) ?",
+            "Quel rôle exerce le RSSI par rapport à l'Architecte Cybersécurité dans une grande organisation ?"
+          ],
+          "options": [
+            "Le RSSI ne s'occupe que de câblage réseau et l'Architecte uniquement de la paie",
+            "Il n'y a aucune dimension managériale ou budgétaire dans le poste de RSSI",
+            "L'Architecte travaille exclusivement dans les startups de deux personnes",
+            "L'Architecte Cybersécurité conçoit les principes techniques de sécurité des projets (cloud, réseau, IAM, cloisonnement) ; le RSSI pilote la stratégie globale, le budget, le conseil à la direction et la gestion de crise"
+          ],
+          "answerIndex": 3,
+          "explanation": "L'Architecte Cybersécurité définit les standards techniques et l'architecture sûre des projets, tandis que le RSSI (CISO) assume la gouvernance stratégique, le budget sécurité, le dialogue avec la direction générale et la coordination de crise."
+        },
+        {
+          "id": "metiers-a12",
+          "type": "single",
+          "prompt": "Pourquoi le guide affirme-t-il qu'aucune compétence acquise au début d'un parcours en cybersécurité n'est jamais perdue grâce au « socle universel » ?",
+          "promptVariants": [
+            "En quoi les fondations apprises pour entrer en cybersécurité restent-elles rentables même si l'apprenant bifurque vers une autre famille tech ?",
+            "Que contient le « socle universel » commun à la cybersécurité et aux autres métiers du numérique ?"
+          ],
+          "options": [
+            "Parce qu'il suffit d'apprendre un seul logiciel propriétaire pour tous les métiers",
+            "Parce que la cybersécurité dispense d'apprendre les réseaux et les systèmes",
+            "Parce que ces bases (OS, OSI/TCP-IP, fonctionnement du web, Linux, SQL, esprit critique) sont exactement les mêmes fondations que celles du Cloud, du SysAdmin, du Back-End, de la Data et de la gestion de projets IT",
+            "Parce que tous les métiers de la tech utilisent uniquement Excel"
+          ],
+          "answerIndex": 2,
+          "explanation": "Le socle universel — matériel, OS, modèles OSI et TCP/IP, web, Linux, SQL, hygiène numérique et esprit critique — irrigue directement l'administration systèmes, le cloud, le développement serveur, la data et le pilotage IT."
+        },
+        {
+          "id": "metiers-a13",
+          "type": "single",
+          "prompt": "Comment le *UI/UX Designer* et le *Product Manager* contribuent-ils concrètement à la cybersécurité d'un produit selon la notion de *Security by Design* ?",
+          "promptVariants": [
+            "Quelle est la passerelle cybersécurité propre aux métiers du Produit et du Design ?",
+            "Pourquoi la sécurité d'une application dépend-elle aussi des designers et des chefs de produit ?"
+          ],
+          "options": [
+            "En configurant eux-mêmes les règles iptables sur les serveurs Linux de production",
+            "En reportant toutes les questions de sécurité après un premier piratage",
+            "En supprimant toute étape d'authentification pour rendre la connexion plus rapide",
+            "Le designer conçoit des interfaces qui limitent les erreurs humaines et le phishing, et le PM intègre les exigences de confidentialité dès la feuille de route"
+          ],
+          "answerIndex": 3,
+          "explanation": "La sécurité échoue souvent dès la conception : des écrans clairs réduisant l'erreur humaine (UI/UX), des exigences de confidentialité planifiées dans la feuille de route (PM) et des projets de conformité pilotés par le chef de projet IT incarnent le Security by Design."
+        },
+        {
+          "id": "metiers-a14",
+          "type": "single",
+          "prompt": "À quoi sert le référentiel mondial *MITRE ATT&CK* utilisé par les analystes SOC et réponse à incidents ?",
+          "promptVariants": [
+            "Que répertorie la base de connaissances MITRE ATT&CK en cybersécurité ?",
+            "Pourquoi un analyste SOC s'appuie-t-il sur MITRE ATT&CK lors de ses investigations ?"
+          ],
+          "options": [
+            "Les tarifs officiels des fournisseurs Cloud AWS et Azure",
+            "Les tactiques et techniques employées par les attaquants à chaque étape d'une intrusion",
+            "Les règles d'ergonomie et de contraste des Design Systems",
+            "La liste des langages de programmation Front-End autorisés en Europe"
+          ],
+          "answerIndex": 1,
+          "explanation": "MITRE ATT&CK est la base de connaissances mondiale décrivant les tactiques et techniques réelles des cyberattaquants, permettant aux défenseurs de structurer détection et enquête."
+        },
+        {
+          "id": "metiers-a15",
+          "type": "single",
+          "prompt": "Quelle différence sépare un *Data Lake* d'un *Data Warehouse* dans les architectures gérées par un Data Engineer ?",
+          "promptVariants": [
+            "Comment distingue-t-on un Data Warehouse d'un Data Lake selon le glossaire du guide ?",
+            "Quel type de données stocke principalement un Data Lake par opposition à un Data Warehouse ?"
+          ],
+          "options": [
+            "Le Data Lake stocke de grands volumes de données brutes variées, tandis que le Data Warehouse regroupe des données déjà structurées et prêtes pour l'analyse",
+            "Les deux termes désignent uniquement des pare-feu de centre de données",
+            "Le Data Warehouse ne contient que des images et le Data Lake uniquement des mots de passe",
+            "Le Data Lake est uniquement un tableau Excel local et le Data Warehouse un routeur Wi-Fi"
+          ],
+          "answerIndex": 0,
+          "explanation": "Le Data Lake centralise des données brutes hétérogènes à grande échelle, alors que le Data Warehouse conserve des données nettoyées, modélisées et structurées pour l'analyse décisionnelle (BI)."
+        },
+        {
+          "id": "metiers-a16",
+          "type": "single",
+          "prompt": "Dans la chaîne de valeur de la donnée présentée en Partie 2, quel est l'enchaînement logique exact des métiers ?",
+          "promptVariants": [
+            "Selon l'ordre logique de la chaîne de valeur Data, comment les rôles se succèdent-ils du brut vers l'application ?",
+            "Quel ordre chronologique relie les métiers de la famille IA & Data ?"
+          ],
+          "options": [
+            "Data Engineer (collecter/transporter) → Data Analyst (nettoyer/expliquer) → Data Scientist (prédire/modéliser) → ML Engineer (industrialiser) → AI Engineer & Automatisation",
+            "ML Engineer → Data Engineer → UI/UX Designer → Data Analyst",
+            "AI Engineer → Data Analyst → Data Engineer → Data Scientist",
+            "Data Scientist → SysAdmin → Data Engineer → Pentester"
+          ],
+          "answerIndex": 0,
+          "explanation": "La chaîne suit le flux : collecter et transporter (Data Engineer), nettoyer et expliquer (Data Analyst), prédire et modéliser (Data Scientist), industrialiser (ML Engineer), puis intégrer dans des applications et automatisations (AI Engineer et Automatisation)."
+        },
+        {
+          "id": "metiers-a17",
+          "type": "single",
+          "prompt": "Quelle certification correspond au parcours offensif avancé (*Red Team* / Pentest) parmi les choix ci-dessous ?",
+          "promptVariants": [
+            "Laquelle de ces certifications est reconnue comme une référence internationale avancée pour le métier de Pentester ?",
+            "Parmi ces titres, lequel valide des compétences avancées en test d'intrusion plutôt qu'en gestion de projet ou en gouvernance ?"
+          ],
+          "options": [
+            "ISO 27001 Lead Auditor",
+            "PMP (Project Management Professional)",
+            "AWS Certified Solutions Architect",
+            "OSCP (Offensive Security Certified Professional)"
+          ],
+          "answerIndex": 3,
+          "explanation": "L'OSCP (avec eJPT, PNPT et HTB CPTS en amont) est la référence internationale avancée du test d'intrusion. PMP relève de la gestion de projet, ISO 27001 Lead Auditor de la GRC et AWS Solutions Architect du Cloud."
+        },
+        {
+          "id": "metiers-a18",
+          "type": "single",
+          "prompt": "Dans le scénario de la Partie 1 (une application de paiement mobile bancaire), quel rôle exact intervient pour surveiller les tentatives d'intrusion, tester la résistance avant mise en ligne et gérer la conformité ?",
+          "promptVariants": [
+            "Sur une application de Mobile Money utilisée par des centaines de milliers d'usagers, quelle famille assure à la fois le test avant mise en ligne, la surveillance et la conformité ?",
+            "Dans l'exemple d'une application bancaire mobile, quelle famille garantit la résistance aux attaques et le respect réglementaire ?"
+          ],
+          "options": [
+            "Seulement le UI/UX Designer",
+            "La famille Cybersécurité (Pentest avant lancement, SOC en continu, GRC pour la conformité, CSIRT en cas d'incident)",
+            "Exclusivement le Développeur Front-End",
+            "Uniquement l'Ingénieur en automatisation no-code"
+          ],
+          "answerIndex": 1,
+          "explanation": "La famille Cybersécurité protège les données bancaires sur tout le cycle : tests d'intrusion préalables, surveillance SOC, conformité GRC et réponse d'urgence en cas d'incident."
+        },
+        {
+          "id": "metiers-a19",
+          "type": "single",
+          "prompt": "Une entreprise constate que ses commerciaux et sa comptabilité perdent 80 heures par mois à copier manuellement des factures PDF reçues par e-mail vers un CRM et un tableur. Quel profil offre le retour sur investissement le plus rapide ?",
+          "promptVariants": [
+            "Face à un besoin concret de synchronisation entre e-mails, factures, CRM et modèles de lecture automatique, quel métier faut-il solliciter en priorité ?",
+            "Quel spécialiste de la famille IA & Data est le mieux armé pour automatiser rapidement un processus administratif répétitif inter-logiciels ?"
+          ],
+          "options": [
+            "Un Analyste Forensique spécialisé en mémoire vive Linux",
+            "Un Développeur de moteurs de jeux vidéo en C++",
+            "Un Pentester Red Team",
+            "Un Ingénieur en automatisation & Solutions IA (avec n8n/Make, API et extraction IA)"
+          ],
+          "answerIndex": 3,
+          "explanation": "L'Ingénieur en automatisation & Solutions IA cartographie ce type de processus répétitif et connecte messagerie, IA d'extraction, CRM et base de données avec un retour sur investissement immédiat."
+        },
+        {
+          "id": "metiers-a20",
+          "type": "single",
+          "prompt": "En quoi consiste exactement la démarche *DevSecOps* ?",
+          "promptVariants": [
+            "Quel principe fondamental distingue le DevSecOps d'un simple audit de sécurité réalisé tout à la fin d'un projet ?",
+            "Comment le profil hybride Cybersécurité + Développement (DevSecOps) transforme-t-il la livraison logicielle ?"
+          ],
+          "options": [
+            "Remplacer tous les développeurs par des consultants juridiques",
+            "Intégrer automatiquement des contrôles de sécurité dès l'écriture du code et tout au long des pipelines CI/CD de déploiement",
+            "Confier uniquement aux utilisateurs finaux le soin de signaler les failles après piratage",
+            "Débrancher Internet pendant toute la phase de développement logiciel"
+          ],
+          "answerIndex": 1,
+          "explanation": "DevSecOps intègre automatiquement des tests et vérifications de sécurité à chaque étape du développement et du pipeline CI/CD, au lieu de découvrir les failles trop tard après la mise en production."
+        },
+        {
+          "id": "metiers-a21",
+          "type": "single",
+          "prompt": "Pourquoi le guide souligne-t-il que le marché du *Data Scientist* est plus sélectif pour les juniors que celui de *Data Engineer* ou *Data Analyst* ?",
+          "promptVariants": [
+            "Quelle réalité du recrutement explique qu'il est souvent plus difficile pour un junior d'entrer directement comme Data Scientist que comme Data Analyst ?",
+            "Pourquoi les entreprises se montrent-elles plus exigeantes à l'embauche pour les postes de Data Scientist junior ?"
+          ],
+          "options": [
+            "Parce que Python a été abandonné au profit du papier millimétré",
+            "Parce que les banques et télécoms n'utilisent jamais de modèles prédictifs",
+            "Parce que les organisations manquent d'abord de Data Engineers pour fiabiliser les données et recherchent des Data Scientists capables de relier des modèles avancés (Bac+5) à un impact économique réel",
+            "Parce que le Data Scientist n'a besoin d'aucune compétence statistique ni informatique"
+          ],
+          "answerIndex": 2,
+          "explanation": "Avant de modéliser, les entreprises doivent collecter et structurer des données fiables (Data Engineer) et les analyser (Data Analyst). En Data Science, le niveau mathématique exigé (souvent Bac+5) et l'exigence d'impact économique rendent l'accès junior plus sélectif."
+        },
+        {
+          "id": "metiers-a22",
+          "type": "single",
+          "prompt": "Parmi les quatre questions directrices de la Partie 7 pour mûrir son orientation, que recommande la quatrième question sur un horizon de 12 à 24 mois ?",
+          "promptVariants": [
+            "Selon la quatrième question directrice d'orientation, quel premier pas concret consolide réellement l'employabilité dans les 12 à 24 prochains mois ?",
+            "Comment transformer une simple intention d'orientation tech en trajectoire professionnelle crédible selon la Partie 7 ?"
+          ],
+          "options": [
+            "Collectionner des certificats sans jamais pratiquer ni documenter de projets",
+            "Attendre cinq ans avant d'ouvrir un terminal ou d'écrire une ligne de code",
+            "Bâtir des compétences vérifiables (projets documentés, anglais technique, bases réseau/Linux/web, veille technologique régulière)",
+            "Changer de spécialité chaque semaine selon les tendances des réseaux sociaux"
+          ],
+          "answerIndex": 2,
+          "explanation": "La Partie 7 insiste sur la construction de compétences vérifiables dans les 12 à 24 mois : projets réels documentés, anglais technique, maîtrise des fondamentaux (réseau, Linux, web) et veille régulière."
+        },
+        {
+          "id": "metiers-a23",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Selon la matrice comparative transversale, l'intensité de code en cybersécurité varie fortement selon le métier, allant de faible en GRC à modérée ou élevée en Pentest et Ingénierie Sécurité.",
+          "promptVariants": [
+            "Vrai ou Faux : Tous les métiers de la cybersécurité exigent exactement le même volume de programmation quotidienne que le développement logiciel.",
+            "Vrai ou Faux : Un Consultant GRC code très peu, tandis qu'un Pentester ou un Ingénieur Sécurité utilise régulièrement des scripts et du code."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le guide montre que la cybersécurité recouvre des réalités très diverses : la GRC demande surtout une compréhension architecturale et rédactionnelle avec peu de code, alors que le Pentest et l'Ingénierie Sécurité mobilisent Python, Bash, PowerShell ou le développement web."
+        },
+        {
+          "id": "metiers-a24",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Un profil issu du droit, de l'audit ou du management ne peut jamais travailler en cybersécurité, même en GRC.",
+          "promptVariants": [
+            "Vrai ou Faux : Seuls les titulaires d'un diplôme d'ingénieur en développement logiciel peuvent devenir Consultants GRC.",
+            "Vrai ou Faux : La filière GRC est totalement fermée aux profils juridiques et organisationnels ayant acquis une culture cyber."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Le double profil juridique/audit/management complété par une solide culture technique cyber et des méthodes d'analyse de risques (EBIOS RM, ISO 27001) est au contraire très recherché en GRC."
+        },
+        {
+          "id": "metiers-a25",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : Dans la famille Produit, Design & Gestion de projet, le poids du relationnel et de la communication écrite/orale constitue le cœur même du métier.",
+          "promptVariants": [
+            "Vrai ou Faux : Un UI/UX Designer, un Product Manager ou un Chef de projet IT exerce son impact principal par l'écoute, la coordination et les arbitrages plutôt que par la production de code.",
+            "Vrai ou Faux : La dimension humaine et communicationnelle est centrale dans les métiers du Produit, du Design et de la Gestion de projet Tech."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. D'après la matrice comparative du guide, la part de code directe y est nulle à légère, tandis que le relationnel, la synthèse, l'empathie utilisateur et la coordination d'équipe sont très élevés."
+        },
+        {
+          "id": "metiers-a26",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : En pratique, la cybersécurité est souvent un métier accessible sans aucune connaissance sur le fonctionnement normal des systèmes, réseaux ou applications.",
+          "promptVariants": [
+            "Vrai ou Faux : Il est inutile de comprendre TCP/IP, les bases de données ou Linux avant de commencer à auditer ou défendre un système.",
+            "Vrai ou Faux : La cybersécurité peut s'exercer techniquement sans connaître le fonctionnement normal d'un ordinateur ni d'un navigateur."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. Le guide démystifie cette idée reçue : avant de sécuriser un serveur ou d'auditer une application, il est indispensable de comprendre comment fonctionnent normalement un OS, un réseau IP, le web et les bases de données."
+        },
+        {
+          "id": "metiers-a27",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : La pratique *MLOps* désigne les méthodes permettant de déployer, surveiller et mettre à jour des modèles de Machine Learning en production (notamment contre la dérive dans le temps).",
+          "promptVariants": [
+            "Vrai ou Faux : Le MLOps applique les principes d'industrialisation logicielle au cycle de vie des modèles de Machine Learning en production.",
+            "Vrai ou Faux : Surveiller qu'un modèle prédictif ne se dégrade pas face à des milliers de requêtes réelles relève du MLOps."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 0,
+          "explanation": "Vrai. Le MLOps couvre l'entraînement automatisé, le déploiement via API et la surveillance continue des modèles de Machine Learning en production."
+        },
+        {
+          "id": "metiers-a28",
+          "type": "truefalse",
+          "prompt": "Vrai ou Faux : L'Ingénieur Logiciel (*Software Engineer*) se contente d'écrire quelques pages web statiques et ne s'occupe jamais d'architecture ni de tests.",
+          "promptVariants": [
+            "Vrai ou Faux : Le métier d'Ingénieur Logiciel exclut la conception d'architecture logicielle et l'automatisation des tests.",
+            "Vrai ou Faux : Un Software Engineer ne travaille jamais sur la maintenabilité à long terme ni sur la montée en charge des systèmes."
+          ],
+          "options": [
+            "Vrai",
+            "Faux"
+          ],
+          "answerIndex": 1,
+          "explanation": "Faux. L'Ingénieur Logiciel conçoit justement l'architecture de systèmes complexes et évolutifs (bancaires, embarqués, moteurs d'entreprise), anticipe la montée en charge, automatise les tests et maintient la qualité du code sur plusieurs années."
+        },
+        {
+          "id": "metiers-a29",
+          "type": "multiple",
+          "prompt": "Parmi les cinq profils hybrides les plus porteurs identifiés en Partie 7, lesquels figurent explicitement dans le guide ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels croisements inter-familles le guide met-il en avant comme des trajectoires d'avenir très recherchées ? (Plusieurs réponses)",
+            "Sélectionnez les profils hybrides recommandés à la croisée de plusieurs disciplines tech : (Plusieurs réponses)"
+          ],
+          "options": [
+            "DevSecOps / AppSec (Cybersécurité + Développement)",
+            "Cloud Security Engineer (Cybersécurité + Cloud)",
+            "AI Security & automatisation SOC (Cybersécurité + IA) et AI Solutions Builder (Produit/Automatisation + IA)",
+            "Opérateur télégraphique + Designer d'imprimerie plomb"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Le guide cite cinq profils hybrides porteurs : Cloud Security Engineer, DevSecOps/AppSec, AI Security & automatisation SOC, GRC & Protection des données, et AI Solutions Builder / Product Manager IA."
+        },
+        {
+          "id": "metiers-a30",
+          "type": "multiple",
+          "prompt": "Quelles certifications sont associées à la filière GRC et management de la sécurité ou des risques dans le guide ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Parmi ces certifications, lesquelles correspondent au métier de Consultant GRC ? (Plusieurs réponses)",
+            "Sélectionnez les certifications phares de la Gouvernance, du Risque et de la Conformité : (Plusieurs réponses)"
+          ],
+          "options": [
+            "CKA (Certified Kubernetes Administrator)",
+            "EBIOS Risk Manager",
+            "CISM et CRISC",
+            "ISO 27001 Lead Implementer / Lead Auditor"
+          ],
+          "answerIndices": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "ISO 27001 Lead Implementer/Auditor, CISM, CRISC et EBIOS Risk Manager sont les certifications phares du Consultant GRC. CKA est une certification Kubernetes destinée aux profils DevOps/SRE."
+        },
+        {
+          "id": "metiers-a31",
+          "type": "multiple",
+          "prompt": "Quelles réalités quotidiennes de la cybersécurité faut-il accepter avec lucidité avant de s'y orienter, selon la Partie 7 ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles exigences souvent méconnues caractérisent la pratique professionnelle de la cybersécurité ? (Plusieurs réponses)",
+            "Parmi ces points, lesquels relèvent des réalités exigeantes de la cybersécurité soulignées dans le guide ? (Plusieurs réponses)"
+          ],
+          "options": [
+            "Une veille technologique continue tout au long de sa carrière face à l'évolution des menaces",
+            "Une part importante de rédaction écrite (rapports d'incidents, politiques, documentations)",
+            "L'absence totale de travail d'équipe ou d'interaction avec les métiers",
+            "La nécessité d'acquérir d'abord des bases solides sur le fonctionnement normal des systèmes et réseaux, et de gérer parfois des situations de crise sous tension"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "La cybersécurité demande des fondamentaux techniques préalables, beaucoup d'écrit, une veille permanente et du sang-froid lors d'incidents réels, avec une forte collaboration transversale."
+        },
+        {
+          "id": "metiers-a32",
+          "type": "multiple",
+          "prompt": "Quelles missions relèvent directement de l'Analyste Réponse à incidents (CSIRT / Forensique numérique) lors d'une crise avérée ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quelles étapes méthodiques suit un analyste CSIRT lorsqu'une intrusion a déjà réussi ? (Plusieurs réponses)",
+            "Sélectionnez les actions propres à l'Analyste Réponse à incidents en situation d'attaque : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Éradiquer la présence de l'attaquant et accompagner la remise en route sécurisée des services",
+            "Concevoir le logo commercial et le slogan publicitaire de l'entreprise",
+            "Contenir la propagation en isolant les machines touchées sans détruire les preuves",
+            "Prélever les traces en mémoire vive et sur disque (forensique) pour reconstituer la chronologie exacte de l'attaque"
+          ],
+          "answerIndices": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "L'analyste CSIRT agit en urgentiste et enquêteur : contenir l'attaque sans altérer les preuves, analyser mémoire/disque/réseau (forensique), éradiquer la menace et sécuriser la reprise d'activité."
+        },
+        {
+          "id": "metiers-a33",
+          "type": "multiple",
+          "prompt": "Dans le contexte gabonais et africain, quels rôles cybersécurité sont recrutés en priorité par les banques, télécoms, industries et administrations ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels besoins prioritaires de recrutement cyber sont identifiés au Gabon dans la Partie 3 du guide ? (Plusieurs réponses)",
+            "Sélectionnez les postes cybersécurité particulièrement demandés par l'écosystème gabonais : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Accompagnement à la mise en conformité GRC face aux lois de 2023",
+            "Concepteur de consoles de jeux vidéo de salon",
+            "Analyste SOC pour la surveillance et le triage des alertes",
+            "Spécialiste capable de conduire le durcissement systèmes et réseaux"
+          ],
+          "answerIndices": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Le guide précise que les banques, opérateurs télécoms, compagnies pétrolières/minières et administrations au Gabon recrutent prioritairement des analystes SOC, des profils de durcissement systèmes/réseaux et des accompagnateurs GRC."
+        },
+        {
+          "id": "metiers-a34",
+          "type": "multiple",
+          "prompt": "Selon la synthèse comparative de la famille Cybersécurité, quels métiers requièrent un poids du relationnel et de l'écrit « élevé » ou « très élevé » ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Parmi ces rôles cyber, lesquels exigent une très forte qualité de rédaction ou de communication devant des clients et dirigeants ? (Plusieurs réponses)",
+            "Sélectionnez les métiers cybersécurité où la qualité du rapport écrit ou du dialogue stratégique est déterminante : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Analyste Réponse à incidents (élevé : communication de crise et chronologie)",
+            "Aucun d'entre eux, la cybersécurité étant un travail muet sans rapports",
+            "Consultant GRC (très élevé : direction, audits, politiques)",
+            "Pentester (élevé : la valeur de l'audit repose largement sur la clarté du rapport client)"
+          ],
+          "answerIndices": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Consultant GRC (très élevé), Pentester (rapport d'audit détaillé crucial) et Analyste Réponse à incidents (communication de crise) reposent tous fortement sur l'écrit et le relationnel."
+        },
+        {
+          "id": "metiers-a35",
+          "type": "multiple",
+          "prompt": "Quelles compétences mathématiques et statistiques sont réellement nécessaires pour exercer comme Data Scientist, contrairement à un simple usage d'outils no-code ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quel socle scientifique et technique caractérise le profil de Data Scientist dans la Partie 2 ? (Plusieurs réponses)",
+            "Sélectionnez les domaines mathématiques et techniques indispensables au Data Scientist : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Méthodologie rigoureuse d'évaluation des modèles et de mesure de marge d'erreur",
+            "Statistiques avancées, probabilités et algèbre linéaire",
+            "Python scientifique (Scikit-learn, Pandas, NumPy, PyTorch) et SQL",
+            "Câblage électrique haute tension de transformateurs industriels"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Le Data Scientist associe mathématiques avancées (stats, probas, algèbre linéaire), bibliothèques Python scientifiques, SQL et démarche scientifique rigoureuse d'évaluation."
+        },
+        {
+          "id": "metiers-a36",
+          "type": "multiple",
+          "prompt": "Parmi ces éléments, lesquels caractérisent précisément les métiers de l'infrastructure (Cloud & DevOps/SRE) et leurs certifications ? (Plusieurs réponses)",
+          "promptVariants": [
+            "Quels outils et certifications sont directement liés aux métiers d'Ingénieur Cloud et DevOps/SRE dans le guide ? (Plusieurs réponses)",
+            "Sélectionnez les éléments qui appartiennent aux parcours Cloud et DevOps/SRE : (Plusieurs réponses)"
+          ],
+          "options": [
+            "Terraform et Ansible pour l'automatisation et l'Infrastructure as Code",
+            "Certifications AWS Solutions Architect / DevOps, Azure Administrator (AZ-104) ou Kubernetes (CKA)",
+            "Certification eJPT dédiée uniquement au test d'intrusion offensif",
+            "Gestion des réseaux virtuels (VPC), équilibrage de charge et identités cloud (IAM)"
+          ],
+          "answerIndices": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Terraform/Ansible, VPC/IAM et les certifications AWS/Azure/GCP/CKA sont au cœur des métiers Cloud et DevOps/SRE. L'eJPT est une certification junior de test d'intrusion."
+        }
+      ]
+    }
+  }
+}
