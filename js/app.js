@@ -300,6 +300,35 @@ function showDashboard() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function getUnansweredIndices(session) {
+  const questions = session.level.questions;
+  const indices = [];
+  for (let i = 0; i < questions.length; i += 1) {
+    if (!isQuestionAnswered(questions[i], session.answers[questions[i].id])) {
+      indices.push(i);
+    }
+  }
+  return indices;
+}
+
+function buildMissingWarningMessage(unansweredIndices) {
+  if (unansweredIndices.length === 0) return '';
+  if (unansweredIndices.length === 1) {
+    return `Il reste 1 question sans réponse (n° ${unansweredIndices[0] + 1}). Veuillez y répondre avant de valider.`;
+  }
+  return `Il reste ${unansweredIndices.length} questions sans réponse (${unansweredIndices.map((i) => `n° ${i + 1}`).join(', ')}). Veuillez y répondre avant de valider.`;
+}
+
+function refreshValidationFeedback(session) {
+  if (!session || !session.validationAttempted) return;
+  const missing = getUnansweredIndices(session);
+  session.unansweredIndices = missing;
+  session.warningMessage = buildMissingWarningMessage(missing);
+  if (missing.length === 0) {
+    session.validationAttempted = false;
+  }
+}
+
 function startSession(topicObj, levelKey, levelObj) {
   stopTimer();
   const examMode = progress.examMode === 'chronometre' ? 'chronometre' : 'libre';
@@ -312,6 +341,8 @@ function startSession(topicObj, levelKey, levelObj) {
     currentIndex: 0,
     answers: {},
     warningMessage: '',
+    validationAttempted: false,
+    unansweredIndices: [],
     examMode,
     startedAtMs: Date.now(),
     remainingSeconds: totalSeconds
@@ -414,7 +445,11 @@ function handleAnswer(question, optionIndex) {
   } else {
     currentSession.answers[question.id] = optionIndex;
   }
-  currentSession.warningMessage = '';
+  if (currentSession.validationAttempted) {
+    refreshValidationFeedback(currentSession);
+  } else {
+    currentSession.warningMessage = '';
+  }
   drawExam();
 }
 
@@ -430,7 +465,7 @@ function drawExam() {
     onPrev: () => {
       if (currentSession.currentIndex > 0) {
         currentSession.currentIndex -= 1;
-        currentSession.warningMessage = '';
+        if (!currentSession.validationAttempted) currentSession.warningMessage = '';
         drawExam();
       }
     },
@@ -438,13 +473,13 @@ function drawExam() {
       const total = currentSession.level.questions.length;
       if (currentSession.currentIndex < total - 1) {
         currentSession.currentIndex += 1;
-        currentSession.warningMessage = '';
+        if (!currentSession.validationAttempted) currentSession.warningMessage = '';
         drawExam();
       }
     },
     onJump: (index) => {
       currentSession.currentIndex = index;
-      currentSession.warningMessage = '';
+      if (!currentSession.validationAttempted) currentSession.warningMessage = '';
       drawExam();
     },
     onAnswer: handleAnswer,
@@ -466,10 +501,16 @@ function submitExam(timedOut = false) {
   const questions = currentSession.level.questions;
 
   if (!timedOut) {
-    const unanswered = questions.filter((q) => !isQuestionAnswered(q, currentSession.answers[q.id]));
-    if (unanswered.length > 0) {
-      currentSession.warningMessage = `Il reste ${unanswered.length} question(s) sans réponse. Veuillez répondre à toutes les questions avant de valider.`;
+    const unansweredIndices = getUnansweredIndices(currentSession);
+    if (unansweredIndices.length > 0) {
+      currentSession.validationAttempted = true;
+      currentSession.unansweredIndices = unansweredIndices;
+      currentSession.warningMessage = buildMissingWarningMessage(unansweredIndices);
       drawExam();
+      const alertEl = appRoot.querySelector('.inline-alert');
+      if (alertEl) {
+        alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       return;
     }
   }
@@ -570,14 +611,14 @@ document.addEventListener('keydown', (e) => {
     if (currentSession.currentIndex > 0) {
       e.preventDefault();
       currentSession.currentIndex -= 1;
-      currentSession.warningMessage = '';
+      if (!currentSession.validationAttempted) currentSession.warningMessage = '';
       drawExam();
     }
   } else if (e.key === 'ArrowRight') {
     if (currentSession.currentIndex < currentSession.level.questions.length - 1) {
       e.preventDefault();
       currentSession.currentIndex += 1;
-      currentSession.warningMessage = '';
+      if (!currentSession.validationAttempted) currentSession.warningMessage = '';
       drawExam();
     }
   }

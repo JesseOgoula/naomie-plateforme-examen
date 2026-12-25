@@ -403,18 +403,34 @@ export function renderDashboard(root, topics, progress, handlers, options = {}) 
 }
 
 export function renderExam(root, session, handlers) {
-  const { topic, level, currentIndex, answers, warningMessage, examMode, remainingSeconds } = session;
+  const {
+    topic,
+    level,
+    currentIndex,
+    answers,
+    warningMessage,
+    validationAttempted = false,
+    unansweredIndices = [],
+    examMode,
+    remainingSeconds
+  } = session;
   const questions = level.questions;
   const total = questions.length;
   const question = questions[currentIndex];
   const answeredCount = questions.filter((q) => isQuestionAnswered(q, answers[q.id])).length;
+  const missingCount = total - answeredCount;
   const progressPercent = Math.round(((currentIndex + 1) / total) * 100);
 
   const dotsHtml = questions.map((q, idx) => {
+    const answered = isQuestionAnswered(q, answers[q.id]);
     const classes = ['q-dot'];
-    if (isQuestionAnswered(q, answers[q.id])) classes.push('answered');
+    if (answered) classes.push('answered');
+    else if (validationAttempted) classes.push('missing');
     if (idx === currentIndex) classes.push('current');
-    return `<button type="button" class="${classes.join(' ')}" data-action="jump" data-index="${idx}" title="Question ${idx + 1}">${idx + 1}</button>`;
+    const dotTitle = answered
+      ? `Question ${idx + 1} — répondue`
+      : (validationAttempted ? `Question ${idx + 1} — sans réponse` : `Question ${idx + 1}`);
+    return `<button type="button" class="${classes.join(' ')}" data-action="jump" data-index="${idx}" title="${dotTitle}">${idx + 1}</button>`;
   }).join('');
 
   const isMultiple = question.type === 'multiple';
@@ -436,8 +452,31 @@ export function renderExam(root, session, handlers) {
     `;
   }).join('');
 
+  let alertActionsHtml = '';
+  if (unansweredIndices.length > 0) {
+    if (unansweredIndices.length > 8) {
+      const firstIdx = unansweredIndices[0];
+      const previewButtons = unansweredIndices
+        .slice(0, 6)
+        .map((idx) => `<button type="button" class="btn-missing-jump" data-action="jump" data-index="${idx}">Question ${idx + 1}</button>`)
+        .join('');
+      alertActionsHtml = `
+        <div class="inline-alert-actions">
+          <button type="button" class="btn-missing-jump" data-action="jump" data-index="${firstIdx}">Aller à la première manquante (Q${firstIdx + 1})</button>
+          ${previewButtons}
+          <span class="inline-alert-more">+ ${unansweredIndices.length - 6} autre(s)</span>
+        </div>
+      `;
+    } else {
+      const buttons = unansweredIndices
+        .map((idx) => `<button type="button" class="btn-missing-jump" data-action="jump" data-index="${idx}">Question ${idx + 1}</button>`)
+        .join('');
+      alertActionsHtml = `<div class="inline-alert-actions">${buttons}</div>`;
+    }
+  }
+
   const alertHtml = warningMessage
-    ? `<div class="inline-alert" role="alert">${escapeHtml(warningMessage)}</div>`
+    ? `<div class="inline-alert inline-alert-danger" role="alert"><div class="inline-alert-body"><div><strong>Validation impossible :</strong> ${escapeHtml(warningMessage)}</div>${alertActionsHtml}</div></div>`
     : '';
 
   const timerHtml = examMode === 'chronometre'
@@ -497,10 +536,13 @@ export function renderExam(root, session, handlers) {
         <button type="button" class="btn btn-outline" data-action="prev" ${currentIndex === 0 ? 'disabled' : ''}>
           ← Précédent
         </button>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div class="exam-submit-wrap">
           ${currentIndex < total - 1
             ? `<button type="button" class="btn btn-primary" data-action="next">Suivant →</button>`
-            : `<button type="button" class="btn btn-primary" data-action="submit">Valider et corriger l'examen</button>`
+            : `${missingCount > 0
+                ? `<span class="exam-submit-hint ${validationAttempted ? 'is-danger' : ''}">${answeredCount} / ${total} réponses — ${missingCount} sans réponse</span>`
+                : ''
+              }<button type="button" class="btn btn-primary" data-action="submit">Valider et corriger l'examen</button>`
           }
         </div>
       </div>

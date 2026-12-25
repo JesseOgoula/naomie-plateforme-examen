@@ -713,16 +713,24 @@ html, body {
   border-radius: var(--radius);
   border: 1px solid var(--border-strong);
   background-color: var(--bg);
-  color: var(--text);
+  color: var(--text-muted);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .q-dot.answered {
-  background-color: var(--surface-alt);
+  background-color: #E2E8F0;
   border-color: var(--navy-mid);
   color: var(--navy);
+  font-weight: 700;
+}
+
+.q-dot.missing {
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
+  font-weight: 700;
 }
 
 .q-dot.current {
@@ -838,6 +846,23 @@ html, body {
   flex-wrap: wrap;
 }
 
+.exam-submit-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.exam-submit-hint {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.exam-submit-hint.is-danger {
+  color: var(--danger);
+}
+
 .inline-alert {
   background-color: var(--surface);
   border: 1px solid var(--border-strong);
@@ -846,6 +871,50 @@ html, body {
   border-radius: var(--radius);
   font-size: 13px;
   margin-bottom: 16px;
+}
+
+.inline-alert-danger {
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+}
+
+.inline-alert-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inline-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.inline-alert-more {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--danger);
+  margin-left: 2px;
+}
+
+.btn-missing-jump {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--danger-border);
+  background-color: var(--bg);
+  color: var(--danger);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-missing-jump:hover {
+  border-color: var(--danger);
+  background-color: #FFFFFF;
 }
 
 /* Results View */
