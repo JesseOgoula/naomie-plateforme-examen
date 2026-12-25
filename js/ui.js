@@ -418,19 +418,29 @@ export function renderExam(root, session, handlers) {
   const total = questions.length;
   const question = questions[currentIndex];
   const answeredCount = questions.filter((q) => isQuestionAnswered(q, answers[q.id])).length;
-  const missingCount = total - answeredCount;
+  const currentAnswered = isQuestionAnswered(question, answers[question.id]);
+  const isLastQuestion = currentIndex === total - 1;
   const progressPercent = Math.round(((currentIndex + 1) / total) * 100);
 
   const dotsHtml = questions.map((q, idx) => {
-    const answered = isQuestionAnswered(q, answers[q.id]);
     const classes = ['q-dot'];
-    if (answered) classes.push('answered');
-    else if (validationAttempted) classes.push('missing');
-    if (idx === currentIndex) classes.push('current');
-    const dotTitle = answered
-      ? `Question ${idx + 1} — répondue`
-      : (validationAttempted ? `Question ${idx + 1} — sans réponse` : `Question ${idx + 1}`);
-    return `<button type="button" class="${classes.join(' ')}" data-action="jump" data-index="${idx}" title="${dotTitle}">${idx + 1}</button>`;
+    let dotTitle = `Question ${idx + 1}`;
+    let ariaLabel = `Question ${idx + 1}`;
+    if (idx < currentIndex) {
+      classes.push('answered');
+      dotTitle = `Question ${idx + 1} — validée (verrouillée)`;
+      ariaLabel = `Question ${idx + 1} validée`;
+    } else if (idx === currentIndex) {
+      classes.push('current');
+      if (currentAnswered) classes.push('answered');
+      dotTitle = `Question ${idx + 1} — en cours`;
+      ariaLabel = `Question ${idx + 1} en cours`;
+    } else {
+      classes.push('upcoming');
+      dotTitle = `Question ${idx + 1} — à venir`;
+      ariaLabel = `Question ${idx + 1} à venir`;
+    }
+    return `<span class="${classes.join(' ')}" title="${dotTitle}" aria-label="${ariaLabel}">${idx + 1}</span>`;
   }).join('');
 
   const isMultiple = question.type === 'multiple';
@@ -453,28 +463,6 @@ export function renderExam(root, session, handlers) {
   }).join('');
 
   let alertActionsHtml = '';
-  if (unansweredIndices.length > 0) {
-    if (unansweredIndices.length > 8) {
-      const firstIdx = unansweredIndices[0];
-      const previewButtons = unansweredIndices
-        .slice(0, 6)
-        .map((idx) => `<button type="button" class="btn-missing-jump" data-action="jump" data-index="${idx}">Question ${idx + 1}</button>`)
-        .join('');
-      alertActionsHtml = `
-        <div class="inline-alert-actions">
-          <button type="button" class="btn-missing-jump" data-action="jump" data-index="${firstIdx}">Aller à la première manquante (Q${firstIdx + 1})</button>
-          ${previewButtons}
-          <span class="inline-alert-more">+ ${unansweredIndices.length - 6} autre(s)</span>
-        </div>
-      `;
-    } else {
-      const buttons = unansweredIndices
-        .map((idx) => `<button type="button" class="btn-missing-jump" data-action="jump" data-index="${idx}">Question ${idx + 1}</button>`)
-        .join('');
-      alertActionsHtml = `<div class="inline-alert-actions">${buttons}</div>`;
-    }
-  }
-
   const alertHtml = warningMessage
     ? `<div class="inline-alert inline-alert-danger" role="alert"><div class="inline-alert-body"><div><strong>Validation impossible :</strong> ${escapeHtml(warningMessage)}</div>${alertActionsHtml}</div></div>`
     : '';
@@ -528,21 +516,26 @@ export function renderExam(root, session, handlers) {
           ${optionsHtml}
         </div>
         <p class="keyboard-hint">
-          Raccourcis clavier : <kbd>1</kbd>–<kbd>${keyMax}</kbd> ou <kbd>${keyLetters}</kbd> pour répondre · <kbd>←</kbd> <kbd>→</kbd> pour naviguer
+          Raccourcis clavier : <kbd>1</kbd>–<kbd>${keyMax}</kbd> ou <kbd>${keyLetters}</kbd> pour répondre · <kbd>→</kbd> pour passer à la suivante (après réponse)
         </p>
       </div>
 
       <div class="exam-nav">
-        <button type="button" class="btn btn-outline" data-action="prev" ${currentIndex === 0 ? 'disabled' : ''}>
-          ← Précédent
-        </button>
+        <span class="exam-lock-note">
+          ${isLastQuestion
+            ? 'Dernière question · Aucun retour en arrière possible'
+            : 'Progression séquentielle · Chaque réponse est définitive au passage suivant'}
+        </span>
         <div class="exam-submit-wrap">
-          ${currentIndex < total - 1
-            ? `<button type="button" class="btn btn-primary" data-action="next">Suivant →</button>`
-            : `${missingCount > 0
-                ? `<span class="exam-submit-hint ${validationAttempted ? 'is-danger' : ''}">${answeredCount} / ${total} réponses — ${missingCount} sans réponse</span>`
+          ${!isLastQuestion
+            ? `${!currentAnswered
+                ? `<span class="exam-submit-hint">${isMultiple ? 'Cochez au moins une réponse pour continuer' : 'Sélectionnez une réponse pour continuer'}</span>`
                 : ''
-              }<button type="button" class="btn btn-primary" data-action="submit">Valider et corriger l'examen</button>`
+              }<button type="button" class="btn btn-primary" data-action="next" ${currentAnswered ? '' : 'disabled'}>Suivant →</button>`
+            : `${!currentAnswered
+                ? `<span class="exam-submit-hint">${isMultiple ? 'Cochez au moins une réponse pour valider' : 'Sélectionnez une réponse pour valider'}</span>`
+                : ''
+              }<button type="button" class="btn btn-primary" data-action="submit" ${currentAnswered ? '' : 'disabled'}>Valider et corriger l'examen</button>`
           }
         </div>
       </div>
@@ -550,19 +543,12 @@ export function renderExam(root, session, handlers) {
   `;
 
   root.querySelector('[data-action="abort-exam"]').addEventListener('click', handlers.onAbort);
-  root.querySelector('[data-action="prev"]').addEventListener('click', handlers.onPrev);
 
   const nextBtn = root.querySelector('[data-action="next"]');
   if (nextBtn) nextBtn.addEventListener('click', handlers.onNext);
 
   const submitBtn = root.querySelector('[data-action="submit"]');
   if (submitBtn) submitBtn.addEventListener('click', handlers.onSubmit);
-
-  root.querySelectorAll('[data-action="jump"]').forEach((dot) => {
-    dot.addEventListener('click', () => {
-      handlers.onJump(Number(dot.dataset.index));
-    });
-  });
 
   root.querySelectorAll(`input[name="q-${CSS.escape(question.id)}"]`).forEach((inputEl) => {
     inputEl.addEventListener('change', (e) => {
@@ -622,7 +608,10 @@ export function renderResults(root, outcome, handlers) {
 
     return `
       <div class="review-card ${isCorrect ? 'correct' : 'wrong'}">
-        <p class="review-q-title">${idx + 1}. ${escapeHtml(q.prompt)}</p>
+        <div class="review-card-head">
+          <p class="review-q-title">${idx + 1}. ${escapeHtml(q.prompt)}</p>
+          ${isCorrect ? '<span class="badge-pass">Bonne réponse</span>' : '<span class="badge-fail">Mauvaise réponse</span>'}
+        </div>
         <p class="review-answer-row">
           <strong>Votre réponse :</strong> ${escapeHtml(userText)}
           ${isCorrect ? '<span class="review-mark review-mark-ok" aria-label="Bonne réponse">✓</span>' : '<span class="review-mark review-mark-ko" aria-label="Mauvaise réponse">✗</span>'}
@@ -638,13 +627,19 @@ export function renderResults(root, outcome, handlers) {
   root.innerHTML = `
     <section class="exam-shell">
       <div class="result-banner ${passedNow ? 'passed' : 'failed'}">
+        <div class="result-verdict-row">
+          <span class="result-verdict-badge ${passedNow ? 'passed' : 'failed'}">
+            ${passedNow ? 'RÉUSSI · NIVEAU VALIDÉ' : 'ÉCHOUÉ · NIVEAU NON VALIDÉ'}
+          </span>
+          <span class="result-threshold">Seuil requis : ${level.passThreshold} %</span>
+        </div>
         <div class="result-score-line">
           <h2 class="result-title">
-            ${passedNow ? 'Niveau validé !' : 'Niveau non validé — À retravailler'}
+            ${passedNow ? 'Félicitations — Épreuve réussie' : 'Épreuve non validée — À retravailler'}
           </h2>
           <span class="result-score">${scorePercent} % (${correctCount}/${total})</span>
         </div>
-        <p style="margin:0; font-size:14px;">
+        <p class="result-meta">
           Thématique : <strong>${escapeHtml(topic.title)}</strong> · ${escapeHtml(level.label)} (seuil requis : ${level.passThreshold} %) · Durée : ${formatTimer(durationSeconds)}${timedOut ? ' (temps écoulé)' : ''}${isTestMode ? ' · <strong>Mode Test (tentative non enregistrée)</strong>' : ''}.
         </p>
         ${unlockBanner}

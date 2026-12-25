@@ -462,25 +462,18 @@ function drawExam() {
         showDashboard
       );
     },
-    onPrev: () => {
-      if (currentSession.currentIndex > 0) {
-        currentSession.currentIndex -= 1;
-        if (!currentSession.validationAttempted) currentSession.warningMessage = '';
-        drawExam();
-      }
-    },
     onNext: () => {
+      const currentQ = currentSession.level.questions[currentSession.currentIndex];
+      if (!isQuestionAnswered(currentQ, currentSession.answers[currentQ.id])) {
+        return;
+      }
       const total = currentSession.level.questions.length;
       if (currentSession.currentIndex < total - 1) {
         currentSession.currentIndex += 1;
-        if (!currentSession.validationAttempted) currentSession.warningMessage = '';
+        currentSession.warningMessage = '';
         drawExam();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-    },
-    onJump: (index) => {
-      currentSession.currentIndex = index;
-      if (!currentSession.validationAttempted) currentSession.warningMessage = '';
-      drawExam();
     },
     onAnswer: handleAnswer,
     onSubmit: () => submitExam(false)
@@ -607,19 +600,16 @@ document.addEventListener('keydown', (e) => {
       e.preventDefault();
       handleAnswer(question, idx);
     }
-  } else if (e.key === 'ArrowLeft') {
-    if (currentSession.currentIndex > 0) {
-      e.preventDefault();
-      currentSession.currentIndex -= 1;
-      if (!currentSession.validationAttempted) currentSession.warningMessage = '';
-      drawExam();
-    }
   } else if (e.key === 'ArrowRight') {
-    if (currentSession.currentIndex < currentSession.level.questions.length - 1) {
+    if (
+      currentSession.currentIndex < currentSession.level.questions.length - 1 &&
+      isQuestionAnswered(question, currentSession.answers[question.id])
+    ) {
       e.preventDefault();
       currentSession.currentIndex += 1;
-      if (!currentSession.validationAttempted) currentSession.warningMessage = '';
+      currentSession.warningMessage = '';
       drawExam();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 });
