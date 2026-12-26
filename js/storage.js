@@ -65,12 +65,62 @@ export function saveTestModeState(state) {
   }));
 }
 
+export function createEmptyAdminOverrides() {
+  return {
+    restrictedTopics: [],
+    unlockedLevels: {},
+    unlockTransversal: false,
+    bypassCooldownAll: false,
+    cooldownClearedAt: {}
+  };
+}
+
+export function normalizeAdminOverrides(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const restrictedTopics = Array.isArray(src.restrictedTopics)
+    ? [...new Set(src.restrictedTopics.map((id) => String(id).trim()).filter(Boolean))]
+    : [];
+
+  const unlockedLevels = {};
+  if (src.unlockedLevels && typeof src.unlockedLevels === 'object') {
+    for (const [topicId, levels] of Object.entries(src.unlockedLevels)) {
+      if (!Array.isArray(levels)) continue;
+      const valid = [...new Set(
+        levels
+          .map((k) => String(k).trim())
+          .filter((k) => LEVEL_ORDER.includes(k))
+      )];
+      if (valid.length > 0) {
+        unlockedLevels[String(topicId)] = valid;
+      }
+    }
+  }
+
+  const cooldownClearedAt = {};
+  if (src.cooldownClearedAt && typeof src.cooldownClearedAt === 'object') {
+    for (const [key, val] of Object.entries(src.cooldownClearedAt)) {
+      if (typeof val === 'string' && val.trim()) {
+        cooldownClearedAt[String(key)] = val.trim();
+      }
+    }
+  }
+
+  return {
+    restrictedTopics,
+    unlockedLevels,
+    unlockTransversal: Boolean(src.unlockTransversal),
+    bypassCooldownAll: Boolean(src.bypassCooldownAll),
+    cooldownClearedAt
+  };
+}
+
 export function createEmptyProgress() {
   return {
     version: 1,
     updatedAt: new Date().toISOString(),
     examMode: 'libre',
-    results: {}
+    results: {},
+    adminOverrides: createEmptyAdminOverrides()
   };
 }
 
@@ -82,7 +132,8 @@ export function normalizeProgress(rawObj) {
     version: 1,
     updatedAt: rawObj.updatedAt || new Date().toISOString(),
     examMode: rawObj.examMode === 'chronometre' ? 'chronometre' : 'libre',
-    results: rawObj.results
+    results: rawObj.results,
+    adminOverrides: normalizeAdminOverrides(rawObj.adminOverrides)
   };
 }
 
@@ -124,10 +175,32 @@ export function getLevelState(progress, topicId, levelKey) {
   };
 }
 
+export function isTopicAllowed(progress, topicId) {
+  const restricted = progress?.adminOverrides?.restrictedTopics;
+  if (!Array.isArray(restricted)) return true;
+  return !restricted.includes(topicId);
+}
+
+export function isLevelManuallyUnlocked(progress, topicId, levelKey) {
+  const list = progress?.adminOverrides?.unlockedLevels?.[topicId];
+  return Array.isArray(list) && list.includes(levelKey);
+}
+
 export function getRetryCooldown(progress, topicId, levelKey) {
+  if (progress?.adminOverrides?.bypassCooldownAll) {
+    return { active: false, remainingMs: 0, availableAt: null };
+  }
   const state = getLevelState(progress, topicId, levelKey);
   if (state.passed || !state.retryAvailableAt) {
     return { active: false, remainingMs: 0, availableAt: null };
+  }
+  const clearedIso = progress?.adminOverrides?.cooldownClearedAt?.[`${topicId}:${levelKey}`];
+  if (clearedIso) {
+    const clearedMs = new Date(clearedIso).getTime();
+    const lastAttemptMs = state.lastAttemptAt ? new Date(state.lastAttemptAt).getTime() : 0;
+    if (Number.isFinite(clearedMs) && (!lastAttemptMs || clearedMs >= lastAttemptMs)) {
+      return { active: false, remainingMs: 0, availableAt: null };
+    }
   }
   const availableMs = new Date(state.retryAvailableAt).getTime();
   if (!Number.isFinite(availableMs)) {
@@ -138,6 +211,44 @@ export function getRetryCooldown(progress, topicId, levelKey) {
     return { active: false, remainingMs: 0, availableAt: null };
   }
   return { active: true, remainingMs, availableAt: new Date(availableMs) };
+}
+
+export function listActiveCooldowns(progress, topics = []) {
+  const active = [];
+  const topicList = Array.isArray(topics) ? topics : [];
+
+  for (const topic of topicList) {
+    for (const levelKey of LEVEL_ORDER) {
+      const cd = getRetryCooldown(progress, topic.id, levelKey);
+      if (cd.active) {
+        const levelLabel = topic.levels?.[levelKey]?.label || levelKey;
+        active.push({
+          key: `${topic.id}:${levelKey}`,
+          topicId: topic.id,
+          topicTitle: topic.title,
+          levelKey,
+          levelLabel,
+          remainingMs: cd.remainingMs,
+          availableAt: cd.availableAt
+        });
+      }
+    }
+  }
+
+  const transCd = getRetryCooldown(progress, 'transversal', 'transversal');
+  if (transCd.active) {
+    active.push({
+      key: 'transversal:transversal',
+      topicId: 'transversal',
+      topicTitle: 'Examen blanc transversal',
+      levelKey: 'transversal',
+      levelLabel: 'Transversal',
+      remainingMs: transCd.remainingMs,
+      availableAt: transCd.availableAt
+    });
+  }
+
+  return active;
 }
 
 export function formatCooldownRemaining(remainingMs) {
@@ -151,6 +262,8 @@ export function formatCooldownRemaining(remainingMs) {
 }
 
 export function isLevelUnlocked(progress, topicId, levelKey) {
+  if (!isTopicAllowed(progress, topicId)) return false;
+  if (isLevelManuallyUnlocked(progress, topicId, levelKey)) return true;
   if (levelKey === 'debutant') return true;
   if (levelKey === 'intermediaire') {
     return Boolean(getLevelState(progress, topicId, 'debutant').passed);
@@ -162,6 +275,7 @@ export function isLevelUnlocked(progress, topicId, levelKey) {
 }
 
 export function isTransversalUnlocked(progress, topics) {
+  if (progress?.adminOverrides?.unlockTransversal) return true;
   if (!topics || topics.length === 0) return false;
   return topics.every(
     (t) =>
@@ -247,7 +361,8 @@ export function importProgressJson(rawText) {
     version: 1,
     updatedAt: new Date().toISOString(),
     examMode: parsed.examMode === 'chronometre' ? 'chronometre' : 'libre',
-    results: parsed.results
+    results: parsed.results,
+    adminOverrides: normalizeAdminOverrides(parsed.adminOverrides)
   };
   saveProgress(normalized);
   return normalized;
