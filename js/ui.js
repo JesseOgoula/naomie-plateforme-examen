@@ -2,7 +2,10 @@ import {
   LEVEL_ORDER,
   getLevelState,
   getRetryCooldown,
+  listActiveCooldowns,
   formatCooldownRemaining,
+  isTopicAllowed,
+  isLevelManuallyUnlocked,
   isLevelUnlocked,
   isTransversalUnlocked,
   getTransversalProgress,
@@ -213,10 +216,12 @@ export function renderDashboard(root, topics, progress, handlers, options = {}) 
   );
 
   const topicCardsHtml = topics.map((topic) => {
+    const topicAllowed = unlockAll || isTopicAllowed(progress, topic.id);
     const levelsHtml = LEVEL_ORDER.map((levelKey) => {
       const level = topic.levels[levelKey];
       const drawCount = level.drawCount || level.questions.length;
       const unlocked = unlockAll || isLevelUnlocked(progress, topic.id, levelKey);
+      const manuallyUnlocked = !unlockAll && isLevelManuallyUnlocked(progress, topic.id, levelKey);
       const state = getLevelState(progress, topic.id, levelKey);
 
       let rowClass = 'level-row';
@@ -225,7 +230,12 @@ export function renderDashboard(root, topics, progress, handlers, options = {}) 
       let metaText = `${drawCount} questions tirées (banque ${level.questions.length}) · Seuil ${level.passThreshold} % · ~${level.durationHint}`;
       let buttonHtml = '';
 
-      if (state.passed) {
+      if (!topicAllowed) {
+        rowClass += ' locked';
+        pillClass = 'locked';
+        pillText = 'Restreint';
+        metaText = 'Accès désactivé par le tuteur';
+      } else if (state.passed) {
         rowClass += ' passed';
         pillClass = 'passed';
         pillText = `Validé (${state.bestScore} %)`;
@@ -241,9 +251,12 @@ export function renderDashboard(root, topics, progress, handlers, options = {}) 
         } else if (state.bestScore !== null) {
           metaText = `Meilleur score : ${state.bestScore} % (requis : ${level.passThreshold} %) · ${drawCount} questions`;
         }
+        if (manuallyUnlocked) {
+          metaText += ' · Accès ouvert par le tuteur';
+        }
       }
 
-      if (unlocked) {
+      if (unlocked && topicAllowed) {
         const btnLabel = state.passed ? 'Repasser' : (state.attempts > 0 ? 'Réessayer' : 'Commencer');
         const btnClass = state.passed ? 'btn btn-outline btn-sm' : 'btn btn-primary btn-sm';
         buttonHtml = `
@@ -253,8 +266,8 @@ export function renderDashboard(root, topics, progress, handlers, options = {}) 
         `;
       } else {
         buttonHtml = `
-          <button type="button" class="btn btn-outline btn-sm" disabled aria-label="Niveau verrouillé">
-            ${LOCK_ICON_SVG} Verrouillé
+          <button type="button" class="btn btn-outline btn-sm" disabled aria-label="${topicAllowed ? 'Niveau verrouillé' : 'Thématique restreinte'}">
+            ${LOCK_ICON_SVG} ${topicAllowed ? 'Verrouillé' : 'Restreint'}
           </button>
         `;
       }
@@ -274,14 +287,17 @@ export function renderDashboard(root, topics, progress, handlers, options = {}) 
     }).join('');
 
     return `
-      <article class="topic-card">
+      <article class="topic-card ${topicAllowed ? '' : 'restricted'}">
         <div class="topic-card-header">
           <div class="topic-badge">${escapeHtml(topic.badge)}</div>
           <h3 class="topic-title">${escapeHtml(topic.title)}</h3>
         </div>
         <div class="topic-card-body">
           <p class="topic-desc">${escapeHtml(topic.description)}</p>
-          <div class="topic-source">Référence : ${escapeHtml(topic.sourceRef)}</div>
+          ${topicAllowed
+            ? `<div class="topic-source">Référence : ${escapeHtml(topic.sourceRef)}</div>`
+            : `<div class="topic-source">Accès restreint par le tuteur pour votre compte.</div>`
+          }
           <div class="levels-list">
             ${levelsHtml}
           </div>
@@ -291,6 +307,7 @@ export function renderDashboard(root, topics, progress, handlers, options = {}) 
   }).join('');
 
   const transUnlocked = unlockAll || isTransversalUnlocked(progress, topics);
+  const transManual = !unlockAll && Boolean(progress?.adminOverrides?.unlockTransversal);
   const transProg = getTransversalProgress(progress, topics);
   const transState = getLevelState(progress, 'transversal', 'transversal');
   let transRowClass = 'level-row';
@@ -320,6 +337,9 @@ export function renderDashboard(root, topics, progress, handlers, options = {}) 
       transMeta = transState.bestScore !== null
         ? `Meilleur score : ${transState.bestScore} % (requis : 75 %) · 40 questions · 1 h 00`
         : '40 questions aléatoires réparties sur toutes les thématiques · Seuil 75 % · 1 h 00';
+    }
+    if (transManual && transProg.completed < transProg.required) {
+      transMeta += ' · Accès ouvert par le tuteur';
     }
     transBtn = `<button type="button" class="btn btn-primary btn-sm" data-action="start-transversal">${transState.attempts > 0 ? 'Réessayer' : 'Commencer'}</button>`;
   }
@@ -570,7 +590,8 @@ export function renderResults(root, outcome, handlers) {
     newlyUnlockedLevel,
     durationSeconds,
     timedOut,
-    isTestMode
+    isTestMode,
+    missedCount = 0
   } = outcome;
 
   let unlockBanner = '';
@@ -661,6 +682,20 @@ export function renderResults(root, outcome, handlers) {
         </div>
       </div>
 
+      ${!passedNow && missedCount > 0 && handlers.onStartRemediation ? `
+        <div class="remediation-callout">
+          <div>
+            <p class="remediation-callout-title">Mise à niveau ciblée recommandée</p>
+            <p class="remediation-callout-desc">
+              Vous avez manqué ${missedCount} question(s). Révisez les points clés puis entraînez-vous sur un mini-exercice formatif (non noté) avant de repasser l'épreuve officielle.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" data-action="start-remediation">
+            Lancer ma mise à niveau
+          </button>
+        </div>
+      ` : ''}
+
       <h3 class="section-heading" style="font-size:17px;">Correction détaillée</h3>
       <div class="review-list">
         ${reviewHtml}
@@ -671,108 +706,338 @@ export function renderResults(root, outcome, handlers) {
   root.querySelector('[data-action="back-home"]').addEventListener('click', handlers.onBackHome);
   root.querySelector('[data-action="retry-level"]').addEventListener('click', handlers.onRetry);
 
+  const remediationBtn = root.querySelector('[data-action="start-remediation"]');
+  if (remediationBtn && handlers.onStartRemediation) {
+    remediationBtn.addEventListener('click', handlers.onStartRemediation);
+  }
+
   const nextLevelBtn = root.querySelector('[data-action="next-level"]');
   if (nextLevelBtn) {
     nextLevelBtn.addEventListener('click', () => handlers.onStartExam(topic.id, nextLevelBtn.dataset.level));
   }
 }
 
-export function renderTutorDashboard(root, attempts, filters, handlers, options = {}) {
-  const isTestModeActive = Boolean(options.isTestModeActive);
-  const filtered = attempts.filter((a) => {
-    const learnerName = a.learner_name || 'Anonyme';
-    if (filters.learnerName && filters.learnerName !== 'all' && learnerName !== filters.learnerName) return false;
-    if (filters.topicId !== 'all' && a.topic_id !== filters.topicId) return false;
-    if (filters.levelKey !== 'all' && a.level_key !== filters.levelKey) return false;
-    return true;
-  });
+export function renderRemediation(root, session, handlers) {
+  const { topic, level, phase, items, quizQuestions, currentIndex, currentAnswer, checked, masteredIds, wrongIds } = session;
 
-  const totalAttempts = filtered.length;
-  const passedCount = filtered.filter((a) => a.passed).length;
-  const passRate = totalAttempts ? Math.round((passedCount / totalAttempts) * 100) : 0;
-  const avgScore = totalAttempts
-    ? Math.round(filtered.reduce((s, a) => s + Number(a.correct_percent || 0), 0) / totalAttempts)
-    : 0;
+  if (phase === 'review') {
+    const cardsHtml = items.map((q, idx) => {
+      const correctText = q.type === 'multiple'
+        ? [...(q.answerIndices || [])].sort((a, b) => a - b).map((i) => `${LETTERS[i]}. ${q.options[i]}`).join(' | ')
+        : `${LETTERS[q.answerIndex]}. ${q.options[q.answerIndex]}`;
 
-  const topicCounts = {};
-  for (const a of filtered) {
-    topicCounts[a.topic_title] = (topicCounts[a.topic_title] || 0) + 1;
+      return `
+        <div class="review-card">
+          <p class="review-q-title">${idx + 1}. ${escapeHtml(q.prompt)}</p>
+          <p class="review-answer-row"><strong>Réponse attendue :</strong> <span class="remediation-text-ok">${escapeHtml(correctText)}</span></p>
+          <div class="review-explanation">
+            <strong>À retenir :</strong> ${escapeHtml(q.explanation)}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    root.innerHTML = `
+      <section class="exam-shell">
+        <div class="exam-topbar">
+          <div>
+            <span class="doc-badge">MISE À NIVEAU CIBLÉE · FORMATIVE</span>
+            <h2 class="exam-title">Révision — ${escapeHtml(topic.title)} (${escapeHtml(level.label)})</h2>
+            <p class="exam-sub">${items.length} notion(s) à consolider · Session non notée, sans impact sur l'historique officiel</p>
+          </div>
+          <div class="exam-topbar-right">
+            <button type="button" class="btn btn-outline btn-sm" data-action="rem-abort">
+              Retour au tableau de bord
+            </button>
+          </div>
+        </div>
+
+        <p class="remediation-intro">
+          Lisez attentivement les explications ci-dessous avant de lancer le mini-exercice de vérification.
+        </p>
+
+        <div class="review-list">
+          ${cardsHtml}
+        </div>
+
+        <div class="exam-nav">
+          <button type="button" class="btn btn-outline" data-action="rem-abort">
+            ← Retour au tableau de bord
+          </button>
+          <button type="button" class="btn btn-primary" data-action="rem-start-quiz">
+            Passer au mini-exercice de mise à niveau →
+          </button>
+        </div>
+      </section>
+    `;
+
+    root.querySelectorAll('[data-action="rem-abort"]').forEach((btn) => btn.addEventListener('click', handlers.onAbort));
+    root.querySelector('[data-action="rem-start-quiz"]').addEventListener('click', handlers.onStartQuiz);
+    return;
   }
-  const topTopic = Object.entries(topicCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '—';
 
-  const learnerNames = [...new Set(attempts.map((a) => a.learner_name || 'Anonyme'))].sort((a, b) => a.localeCompare(b, 'fr'));
-  const learnerSelectOptions = [
-    { value: 'all', label: 'Tous les apprenants' },
-    ...learnerNames.map((name) => ({ value: name, label: name }))
-  ];
+  if (phase === 'quiz') {
+    const total = quizQuestions.length;
+    const question = quizQuestions[currentIndex];
+    const isMultiple = question.type === 'multiple';
+    const isTrueFalse = question.type === 'truefalse';
+    const typeLabel = isMultiple ? 'Choix multiples' : (isTrueFalse ? 'Vrai ou Faux' : 'Choix unique');
+    const answered = isQuestionAnswered(question, currentAnswer);
+    const correctNow = checked ? isQuestionCorrect(question, currentAnswer) : false;
+    const progressPercent = Math.round(((currentIndex + 1) / total) * 100);
 
-  const topicOptions = [...new Map(attempts.map((a) => [a.topic_id, a.topic_title])).entries()];
-  const topicSelectOptions = [
-    { value: 'all', label: 'Toutes les thématiques' },
-    ...topicOptions.map(([id, title]) => ({ value: id, label: title }))
-  ];
-  const levelSelectOptions = [
-    { value: 'all', label: 'Tous les niveaux' },
-    { value: 'debutant', label: 'Débutant' },
-    { value: 'intermediaire', label: 'Intermédiaire' },
-    { value: 'avance', label: 'Avancé' },
-    { value: 'transversal', label: 'Transversal' }
-  ];
+    const optionsHtml = question.options.map((opt, idx) => {
+      const selected = isMultiple
+        ? Array.isArray(currentAnswer) && currentAnswer.includes(idx)
+        : currentAnswer === idx;
+      const inputType = isMultiple ? 'checkbox' : 'radio';
 
-  const rowsHtml = filtered.length === 0
-    ? `<tr><td colspan="9" style="text-align:center; color:#64748B; padding:24px;">Aucune tentative enregistrée pour ces critères.</td></tr>`
-    : filtered.map((a) => {
-        const dt = new Date(a.created_at);
-        const dateStr = dt.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-        const timeStr = dt.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-        const missed = Array.isArray(a.missed_questions) ? a.missed_questions : [];
+      return `
+        <label class="option-item ${selected ? 'selected' : ''}">
+          <input type="${inputType}" name="rem-${escapeHtml(question.id)}" value="${idx}" ${selected ? 'checked' : ''} ${checked ? 'disabled' : ''}>
+          <span class="option-letter">${LETTERS[idx]}.</span>
+          <span>${escapeHtml(opt)}</span>
+        </label>
+      `;
+    }).join('');
 
-        const missedHtml = missed.length === 0
-          ? '<span style="color:#15803D; font-size:12px;">Aucune erreur</span>'
-          : `<details class="missed-details">
-              <summary>${missed.length} question(s) ratée(s)</summary>
-              <ul>
-                ${missed.map((m) => `<li>${escapeHtml(m.prompt || m.id)}</li>`).join('')}
-              </ul>
-            </details>`;
+    const correctText = isMultiple
+      ? [...(question.answerIndices || [])].sort((a, b) => a - b).map((i) => `${LETTERS[i]}. ${question.options[i]}`).join(' | ')
+      : `${LETTERS[question.answerIndex]}. ${question.options[question.answerIndex]}`;
 
-        return `
-          <tr>
-            <td>${escapeHtml(dateStr)}</td>
-            <td>${escapeHtml(timeStr)}</td>
-            <td><strong>${escapeHtml(a.learner_name || 'Anonyme')}</strong></td>
-            <td><strong>${escapeHtml(a.topic_title)}</strong></td>
-            <td>${escapeHtml(a.level_label)}</td>
-            <td>${a.exam_mode === 'chronometre' ? 'Chronométré' : 'Libre'} · ${escapeHtml(formatTimer(a.duration_seconds || 0))}</td>
-            <td><strong style="color:#15803D;">${a.correct_percent} %</strong> (${a.correct_count}/${a.total_questions})</td>
-            <td><span style="color:#B91C1C;">${a.wrong_percent} %</span> (${a.wrong_count}/${a.total_questions})</td>
-            <td>
-              ${a.passed ? '<span class="badge-pass">Validé</span>' : '<span class="badge-fail">Échoué</span>'}
-              <div style="margin-top:4px;">${missedHtml}</div>
-            </td>
-          </tr>
-        `;
-      }).join('');
+    root.innerHTML = `
+      <section class="exam-shell">
+        <div class="exam-topbar">
+          <div>
+            <span class="doc-badge">MINI-EXERCICE FORMATIF · MISE À NIVEAU</span>
+            <h2 class="exam-title">${escapeHtml(topic.title)} — ${escapeHtml(level.label)}</h2>
+            <p class="exam-sub">Exercice ${currentIndex + 1} sur ${total} · Non noté, correction immédiate</p>
+          </div>
+          <div class="exam-topbar-right">
+            <button type="button" class="btn btn-outline btn-sm" data-action="rem-abort">
+              Quitter
+            </button>
+          </div>
+        </div>
+
+        <div class="exam-progress-wrap">
+          <div class="exam-progress-label">
+            <span>Progression de la mise à niveau</span>
+            <span>${progressPercent} %</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${progressPercent}%"></div>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-type-row">
+            <span class="q-type-badge ${isMultiple ? 'multiple' : ''}">${escapeHtml(typeLabel)}</span>
+          </div>
+          <h3 class="question-prompt">${currentIndex + 1}. ${escapeHtml(question.prompt)}</h3>
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+
+          ${checked ? `
+            <div class="remediation-feedback ${correctNow ? 'is-ok' : 'is-ko'}" role="status">
+              <p class="remediation-feedback-title">
+                ${correctNow ? 'Exact — Notion assimilée.' : 'Pas encore — À revoir.'}
+              </p>
+              ${!correctNow ? `<p class="remediation-feedback-line"><strong>Bonne(s) réponse(s) :</strong> ${escapeHtml(correctText)}</p>` : ''}
+              <p class="remediation-feedback-line"><strong>Explication :</strong> ${escapeHtml(question.explanation)}</p>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="exam-nav">
+          <span class="exam-lock-note">Entraînement formatif · Aucune tentative enregistrée</span>
+          <div class="exam-submit-wrap">
+            ${!checked
+              ? `<button type="button" class="btn btn-primary" data-action="rem-check" ${answered ? '' : 'disabled'}>Vérifier ma réponse</button>`
+              : `<button type="button" class="btn btn-primary" data-action="rem-next">${currentIndex < total - 1 ? 'Question suivante →' : 'Voir le bilan de mise à niveau →'}</button>`
+            }
+          </div>
+        </div>
+      </section>
+    `;
+
+    root.querySelector('[data-action="rem-abort"]').addEventListener('click', handlers.onAbort);
+    const checkBtn = root.querySelector('[data-action="rem-check"]');
+    if (checkBtn) checkBtn.addEventListener('click', handlers.onCheck);
+    const nextBtn = root.querySelector('[data-action="rem-next"]');
+    if (nextBtn) nextBtn.addEventListener('click', handlers.onNext);
+
+    root.querySelectorAll(`input[name="rem-${CSS.escape(question.id)}"]`).forEach((inputEl) => {
+      inputEl.addEventListener('change', (e) => {
+        handlers.onAnswer(question, Number(e.target.value));
+      });
+    });
+    return;
+  }
+
+  // Summary phase
+  const total = quizQuestions.length;
+  const masteredCount = masteredIds.length;
+  const remainingCount = wrongIds.length;
+  const allMastered = remainingCount === 0;
 
   root.innerHTML = `
     <section class="exam-shell">
-      <div class="exam-topbar">
-        <div>
-          <span class="doc-badge">SUIVI ACCOMPAGNEMENT · HISTORIQUE DÉTAILLÉ</span>
-          <h2 class="exam-title">Tableau de bord Tuteur — Projet NAOMIE</h2>
-          <p class="exam-sub">Historique complet des tentatives enregistrées en base de données</p>
+      <div class="result-banner ${allMastered ? 'passed' : 'failed'}">
+        <div class="result-verdict-row">
+          <span class="result-verdict-badge ${allMastered ? 'passed' : 'failed'}">
+            ${allMastered ? 'MISE À NIVEAU RÉUSSIE' : 'MISE À NIVEAU PARTIELLE'}
+          </span>
+          <span class="result-threshold">Session formative</span>
         </div>
-        <div class="exam-topbar-right">
-          <button type="button" class="btn btn-outline btn-sm" data-action="tutor-toggle-test-mode">
-            ${isTestModeActive ? 'Quitter le mode test' : 'Activer le mode test'}
-          </button>
-          <button type="button" class="btn btn-outline btn-sm" data-action="tutor-refresh">Actualiser</button>
-          <button type="button" class="btn btn-outline btn-sm" data-action="tutor-csv">Exporter CSV</button>
-          <button type="button" class="btn btn-primary btn-sm" data-action="tutor-logout">Fermer</button>
+        <div class="result-score-line">
+          <h2 class="result-title">
+            ${allMastered ? 'Toutes les notions travaillées sont assimilées' : `${remainingCount} notion(s) mérite(nt) encore une révision`}
+          </h2>
+          <span class="result-score">${masteredCount} / ${total}</span>
         </div>
+        <p class="result-meta">
+          Thématique : <strong>${escapeHtml(topic.title)}</strong> · ${escapeHtml(level.label)}. Cette session n'a pas modifié votre score officiel.
+        </p>
       </div>
 
-      <div class="kpi-grid">
+      <div class="exam-nav">
+        <button type="button" class="btn btn-outline" data-action="rem-home">
+          ← Retour au tableau de bord
+        </button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          ${remainingCount > 0
+            ? `<button type="button" class="btn btn-outline" data-action="rem-retry-missed">Retravailler les notions restantes (${remainingCount})</button>`
+            : ''
+          }
+          <button type="button" class="btn btn-primary" data-action="rem-retry-official">
+            Repasser l'examen officiel
+          </button>
+        </div>
+      </div>
+    </section>
+  `;
+
+  root.querySelector('[data-action="rem-home"]').addEventListener('click', handlers.onBackHome);
+  const retryMissedBtn = root.querySelector('[data-action="rem-retry-missed"]');
+  if (retryMissedBtn) retryMissedBtn.addEventListener('click', handlers.onRetryMissed);
+  root.querySelector('[data-action="rem-retry-official"]').addEventListener('click', handlers.onRetryOfficial);
+}
+
+export function renderTutorDashboard(root, tutorState, topics, handlers, options = {}) {
+  const {
+    activeTab = 'stats',
+    attempts = [],
+    learners = [],
+    selectedLearnerId = null,
+    statusMessage = '',
+    statusError = '',
+    saving = false,
+    filters = { learnerName: 'all', topicId: 'all', levelKey: 'all' }
+  } = tutorState;
+
+  const isTestModeActive = Boolean(options.isTestModeActive);
+
+  // Distinct learners who completed at least one exam attempt
+  const activeLearnerKeys = new Set();
+  for (const a of attempts) {
+    if (a.learner_id) activeLearnerKeys.add(`id:${a.learner_id}`);
+    else if (a.learner_name && String(a.learner_name).trim()) activeLearnerKeys.add(`name:${String(a.learner_name).trim().toLowerCase()}`);
+  }
+  const activeLearnersCount = activeLearnerKeys.size;
+  const totalLearnersCount = learners.length;
+
+  const statusHtml = statusError
+    ? `<div class="admin-feedback is-error" role="alert">${escapeHtml(statusError)}</div>`
+    : (statusMessage ? `<div class="admin-feedback is-success" role="status">${escapeHtml(statusMessage)}</div>` : '');
+
+  let bodyHtml = '';
+  let filtered = [];
+
+  if (activeTab === 'stats') {
+    filtered = attempts.filter((a) => {
+      const learnerName = a.learner_name || 'Anonyme';
+      if (filters.learnerName && filters.learnerName !== 'all' && learnerName !== filters.learnerName) return false;
+      if (filters.topicId !== 'all' && a.topic_id !== filters.topicId) return false;
+      if (filters.levelKey !== 'all' && a.level_key !== filters.levelKey) return false;
+      return true;
+    });
+
+    const totalAttempts = filtered.length;
+    const passedCount = filtered.filter((a) => a.passed).length;
+    const passRate = totalAttempts ? Math.round((passedCount / totalAttempts) * 100) : 0;
+    const avgScore = totalAttempts
+      ? Math.round(filtered.reduce((s, a) => s + Number(a.correct_percent || 0), 0) / totalAttempts)
+      : 0;
+
+    const topicCounts = {};
+    for (const a of filtered) {
+      topicCounts[a.topic_title] = (topicCounts[a.topic_title] || 0) + 1;
+    }
+    const topTopic = Object.entries(topicCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '—';
+
+    const learnerNames = [...new Set(attempts.map((a) => a.learner_name || 'Anonyme'))].sort((a, b) => a.localeCompare(b, 'fr'));
+    const learnerSelectOptions = [
+      { value: 'all', label: 'Tous les apprenants' },
+      ...learnerNames.map((name) => ({ value: name, label: name }))
+    ];
+
+    const topicOptions = [...new Map(attempts.map((a) => [a.topic_id, a.topic_title])).entries()];
+    const topicSelectOptions = [
+      { value: 'all', label: 'Toutes les thématiques' },
+      ...topicOptions.map(([id, title]) => ({ value: id, label: title }))
+    ];
+    const levelSelectOptions = [
+      { value: 'all', label: 'Tous les niveaux' },
+      { value: 'debutant', label: 'Débutant' },
+      { value: 'intermediaire', label: 'Intermédiaire' },
+      { value: 'avance', label: 'Avancé' },
+      { value: 'transversal', label: 'Transversal' }
+    ];
+
+    const rowsHtml = filtered.length === 0
+      ? `<tr><td colspan="9" style="text-align:center; color:#64748B; padding:24px;">Aucune tentative enregistrée pour ces critères.</td></tr>`
+      : filtered.map((a) => {
+          const dt = new Date(a.created_at);
+          const dateStr = dt.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+          const timeStr = dt.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+          const missed = Array.isArray(a.missed_questions) ? a.missed_questions : [];
+
+          const missedHtml = missed.length === 0
+            ? '<span style="color:#15803D; font-size:12px;">Aucune erreur</span>'
+            : `<details class="missed-details">
+                <summary>${missed.length} question(s) ratée(s)</summary>
+                <ul>
+                  ${missed.map((m) => `<li>${escapeHtml(m.prompt || m.id)}</li>`).join('')}
+                </ul>
+              </details>`;
+
+          return `
+            <tr>
+              <td>${escapeHtml(dateStr)}</td>
+              <td>${escapeHtml(timeStr)}</td>
+              <td><strong>${escapeHtml(a.learner_name || 'Anonyme')}</strong></td>
+              <td><strong>${escapeHtml(a.topic_title)}</strong></td>
+              <td>${escapeHtml(a.level_label)}</td>
+              <td>${a.exam_mode === 'chronometre' ? 'Chronométré' : 'Libre'} · ${escapeHtml(formatTimer(a.duration_seconds || 0))}</td>
+              <td><strong style="color:#15803D;">${a.correct_percent} %</strong> (${a.correct_count}/${a.total_questions})</td>
+              <td><span style="color:#B91C1C;">${a.wrong_percent} %</span> (${a.wrong_count}/${a.total_questions})</td>
+              <td>
+                ${a.passed ? '<span class="badge-pass">Validé</span>' : '<span class="badge-fail">Échoué</span>'}
+                <div style="margin-top:4px;">${missedHtml}</div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+    bodyHtml = `
+      <div class="kpi-grid kpi-grid-5">
+        <div class="kpi-card">
+          <div class="kpi-label">Apprenants testés</div>
+          <div class="kpi-value">${activeLearnersCount}</div>
+          <div class="kpi-sub">${totalLearnersCount} compte(s) inscrit(s)</div>
+        </div>
         <div class="kpi-card">
           <div class="kpi-label">Tentatives</div>
           <div class="kpi-value">${totalAttempts}</div>
@@ -817,13 +1082,190 @@ export function renderTutorDashboard(root, attempts, filters, handlers, options 
           </tbody>
         </table>
       </div>
+    `;
+  } else {
+    const selectedLearner = learners.find((l) => l.id === selectedLearnerId) || learners[0] || null;
+    if (!selectedLearner) {
+      bodyHtml = `
+        <div class="admin-panel">
+          <p class="exam-sub">Aucun compte apprenant enregistré pour le moment.</p>
+        </div>
+      `;
+    } else {
+      const lp = selectedLearner.progress || { results: {}, adminOverrides: {} };
+      const ov = lp.adminOverrides || {};
+      const restrictedSet = new Set(Array.isArray(ov.restrictedTopics) ? ov.restrictedTopics : []);
+      const unlockedMap = ov.unlockedLevels && typeof ov.unlockedLevels === 'object' ? ov.unlockedLevels : {};
+      const stats = computeGlobalStats(lp, topics);
+      const activeCooldowns = listActiveCooldowns(lp, topics);
+
+      const learnerOptions = learners.map((l) => ({
+        value: l.id,
+        label: l.username
+      }));
+
+      const cooldownListHtml = activeCooldowns.length === 0
+        ? `<p class="exam-sub" style="margin:0;">Aucun délai d'attente actif pour cet apprenant.</p>`
+        : `
+          <div class="admin-cooldown-list">
+            ${activeCooldowns.map((cd) => `
+              <div class="admin-cooldown-item">
+                <div>
+                  <strong>${escapeHtml(cd.topicTitle)}</strong> — ${escapeHtml(cd.levelLabel)}
+                  <div class="level-meta">Temps restant : ${escapeHtml(formatCooldownRemaining(cd.remainingMs))}</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-action="clear-cooldown" data-key="${escapeHtml(cd.key)}" ${saving ? 'disabled' : ''}>
+                  Autoriser réessai maintenant
+                </button>
+              </div>
+            `).join('')}
+          </div>
+          <div style="margin-top: 10px;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="clear-all-cooldowns" ${saving ? 'disabled' : ''}>
+              Lever tous les délais 24 h
+            </button>
+          </div>
+        `;
+
+      const topicAccessRows = topics.map((topic) => {
+        const allowed = !restrictedSet.has(topic.id);
+        const manualLevels = new Set(Array.isArray(unlockedMap[topic.id]) ? unlockedMap[topic.id] : []);
+        const debState = getLevelState(lp, topic.id, 'debutant');
+        const intState = getLevelState(lp, topic.id, 'intermediaire');
+        const avaState = getLevelState(lp, topic.id, 'avance');
+
+        const debCell = debState.passed
+          ? `<span class="admin-status-ok">Validé (${debState.bestScore} %)</span>`
+          : (allowed ? `<span class="level-meta">Ouvert par défaut</span>` : `<span class="level-meta">Restreint</span>`);
+
+        const intCell = intState.passed
+          ? `<span class="admin-status-ok">Validé (${intState.bestScore} %)</span>`
+          : `<label class="admin-inline-check"><input type="checkbox" data-admin-unlock="${escapeHtml(topic.id)}:intermediaire" ${manualLevels.has('intermediaire') ? 'checked' : ''} ${saving ? 'disabled' : ''}> <span>Débloquer</span></label>`;
+
+        const avaCell = avaState.passed
+          ? `<span class="admin-status-ok">Validé (${avaState.bestScore} %)</span>`
+          : `<label class="admin-inline-check"><input type="checkbox" data-admin-unlock="${escapeHtml(topic.id)}:avance" ${manualLevels.has('avance') ? 'checked' : ''} ${saving ? 'disabled' : ''}> <span>Débloquer</span></label>`;
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(topic.title)}</strong></td>
+            <td>
+              <label class="admin-inline-check">
+                <input type="checkbox" data-admin-topic-allowed="${escapeHtml(topic.id)}" ${allowed ? 'checked' : ''} ${saving ? 'disabled' : ''}>
+                <span>${allowed ? 'Autorisée' : 'Restreinte'}</span>
+              </label>
+            </td>
+            <td>${debCell}</td>
+            <td>${intCell}</td>
+            <td>${avaCell}</td>
+          </tr>
+        `;
+      }).join('');
+
+      bodyHtml = `
+        <div class="admin-panel" id="admin-access-form">
+          <div class="admin-top-row">
+            <div class="admin-learner-picker">
+              <span class="form-label" style="margin-bottom:4px;">Apprenant sélectionné</span>
+              ${renderCustomSelect('admin-learner-select', 'Choisir un apprenant', learnerOptions, selectedLearner.id)}
+            </div>
+            <div class="admin-learner-metrics">
+              <span class="user-badge">${stats.passedCount} / ${stats.totalLevels} paliers validés</span>
+              <span class="user-badge">${activeCooldowns.length} délai(s) 24 h actif(s)</span>
+            </div>
+          </div>
+
+          <div class="admin-section">
+            <h3 class="admin-section-title">Réessai immédiat &amp; délais d'attente (24 h)</h3>
+            <label class="admin-checkbox-row">
+              <input type="checkbox" id="admin-bypass-cooldown" ${ov.bypassCooldownAll ? 'checked' : ''} ${saving ? 'disabled' : ''}>
+              <span>Autoriser le réessai immédiat sans délai de 24 h (permanent pour cet apprenant)</span>
+            </label>
+            ${cooldownListHtml}
+          </div>
+
+          <div class="admin-section">
+            <h3 class="admin-section-title">Examen blanc transversal</h3>
+            <label class="admin-checkbox-row">
+              <input type="checkbox" id="admin-unlock-transversal" ${ov.unlockTransversal ? 'checked' : ''} ${saving ? 'disabled' : ''}>
+              <span>Débloquer l'Examen blanc transversal (accès direct sans attendre 12/12 paliers)</span>
+            </label>
+          </div>
+
+          <div class="admin-section">
+            <h3 class="admin-section-title">Accès par thématique &amp; déblocage manuel des niveaux</h3>
+            <div class="table-wrap">
+              <table class="tutor-table">
+                <thead>
+                  <tr>
+                    <th>Thématique</th>
+                    <th>Accès thématique</th>
+                    <th>Débutant</th>
+                    <th>Intermédiaire</th>
+                    <th>Avancé</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${topicAccessRows}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-actions-bar">
+            <button type="button" class="btn btn-outline" data-action="admin-reset-overrides" ${saving ? 'disabled' : ''}>
+              Réinitialiser les dérogations
+            </button>
+            <button type="button" class="btn btn-primary" data-action="admin-save-access" ${saving ? 'disabled' : ''}>
+              ${saving ? 'Enregistrement...' : 'Enregistrer les accès'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  root.innerHTML = `
+    <section class="exam-shell">
+      <div class="exam-topbar">
+        <div>
+          <span class="doc-badge">SUIVI ACCOMPAGNEMENT · ADMINISTRATION</span>
+          <h2 class="exam-title">Tableau de bord Tuteur — Projet NAOMIE</h2>
+          <p class="exam-sub">Historique complet, statistiques apprenants et gestion individuelle des accès</p>
+        </div>
+        <div class="exam-topbar-right">
+          <button type="button" class="btn btn-outline btn-sm" data-action="tutor-toggle-test-mode">
+            ${isTestModeActive ? 'Quitter le mode test' : 'Activer le mode test'}
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="tutor-refresh">Actualiser</button>
+          ${activeTab === 'stats' ? `<button type="button" class="btn btn-outline btn-sm" data-action="tutor-csv">Exporter CSV</button>` : ''}
+          <button type="button" class="btn btn-primary btn-sm" data-action="tutor-logout">Fermer</button>
+        </div>
+      </div>
+
+      <div class="tutor-tabs" role="tablist" aria-label="Sections d'administration">
+        <button type="button" class="tutor-tab ${activeTab === 'stats' ? 'active' : ''}" data-action="tutor-tab" data-tab="stats" role="tab" aria-selected="${activeTab === 'stats'}">
+          Suivi &amp; Statistiques
+        </button>
+        <button type="button" class="tutor-tab ${activeTab === 'learners' ? 'active' : ''}" data-action="tutor-tab" data-tab="learners" role="tab" aria-selected="${activeTab === 'learners'}">
+          Gestion des apprenants &amp; accès
+        </button>
+      </div>
+
+      ${statusHtml}
+      ${bodyHtml}
     </section>
   `;
 
   root.querySelector('[data-action="tutor-toggle-test-mode"]').addEventListener('click', handlers.onToggleTestMode);
   root.querySelector('[data-action="tutor-refresh"]').addEventListener('click', handlers.onRefresh);
-  root.querySelector('[data-action="tutor-csv"]').addEventListener('click', () => handlers.onExportCsv(filtered));
+  const csvBtn = root.querySelector('[data-action="tutor-csv"]');
+  if (csvBtn) csvBtn.addEventListener('click', () => handlers.onExportCsv(filtered));
   root.querySelector('[data-action="tutor-logout"]').addEventListener('click', handlers.onLogout);
+
+  root.querySelectorAll('[data-action="tutor-tab"]').forEach((tabBtn) => {
+    tabBtn.addEventListener('click', () => handlers.onSwitchTab(tabBtn.dataset.tab));
+  });
 
   ensureCustomSelectGlobalListeners();
 
@@ -859,4 +1301,47 @@ export function renderTutorDashboard(root, attempts, filters, handlers, options 
   wireCustomSelect('#filter-level', (val) => {
     handlers.onFilterChange({ ...filters, levelKey: val });
   });
+  wireCustomSelect('#admin-learner-select', (val) => {
+    handlers.onSelectLearner(val);
+  });
+
+  // Wire learner access controls
+  const selectedLearner = learners.find((l) => l.id === selectedLearnerId) || learners[0] || null;
+  if (activeTab === 'learners' && selectedLearner) {
+    root.querySelectorAll('[data-action="clear-cooldown"]').forEach((btn) => {
+      btn.addEventListener('click', () => handlers.onClearCooldown(selectedLearner.id, btn.dataset.key));
+    });
+    const clearAllBtn = root.querySelector('[data-action="clear-all-cooldowns"]');
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener('click', () => handlers.onClearCooldown(selectedLearner.id, 'all'));
+    }
+    const resetBtn = root.querySelector('[data-action="admin-reset-overrides"]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => handlers.onResetLearnerOverrides(selectedLearner.id));
+    }
+    const saveBtn = root.querySelector('[data-action="admin-save-access"]');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        const restrictedTopics = [];
+        root.querySelectorAll('[data-admin-topic-allowed]').forEach((cb) => {
+          if (!cb.checked) restrictedTopics.push(cb.dataset.adminTopicAllowed);
+        });
+        const unlockedLevels = {};
+        root.querySelectorAll('[data-admin-unlock]').forEach((cb) => {
+          if (!cb.checked) return;
+          const [tid, lvl] = cb.dataset.adminUnlock.split(':');
+          if (!unlockedLevels[tid]) unlockedLevels[tid] = [];
+          unlockedLevels[tid].push(lvl);
+        });
+        const existingClearedAt = selectedLearner.progress?.adminOverrides?.cooldownClearedAt || {};
+        handlers.onSaveLearnerAccess(selectedLearner.id, {
+          restrictedTopics,
+          unlockedLevels,
+          unlockTransversal: Boolean(root.querySelector('#admin-unlock-transversal')?.checked),
+          bypassCooldownAll: Boolean(root.querySelector('#admin-bypass-cooldown')?.checked),
+          cooldownClearedAt: existingClearedAt
+        });
+      });
+    }
+  }
 }
