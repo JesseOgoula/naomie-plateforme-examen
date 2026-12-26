@@ -1,6 +1,7 @@
 import {
   loadProgress,
   createEmptyProgress,
+  createEmptyAdminOverrides,
   normalizeProgress,
   saveProgress,
   resetProgress,
@@ -14,6 +15,7 @@ import {
   saveTestModeState,
   getRetryCooldown,
   formatCooldownRemaining,
+  isTopicAllowed,
   isLevelUnlocked,
   isTransversalUnlocked,
   recordAttempt,
@@ -25,6 +27,7 @@ import {
   renderDashboard,
   renderExam,
   renderResults,
+  renderRemediation,
   renderTutorDashboard,
   formatTimer,
   isQuestionAnswered,
@@ -74,8 +77,20 @@ let authSession = null;
 let testMode = loadTestModeState();
 let progress = createEmptyProgress();
 let currentSession = null;
+let remediationSession = null;
 let timerInterval = null;
-let tutorSession = { password: null, attempts: [], filters: { learnerName: 'all', topicId: 'all', levelKey: 'all' } };
+let refreshInFlight = false;
+let tutorSession = {
+  password: null,
+  activeTab: 'stats',
+  attempts: [],
+  learners: [],
+  selectedLearnerId: null,
+  statusMessage: '',
+  statusError: '',
+  saving: false,
+  filters: { learnerName: 'all', topicId: 'all', levelKey: 'all' }
+};
 
 function shuffleArray(items) {
   const arr = [...items];
@@ -225,6 +240,7 @@ function syncProgressSilently() {
 function showAuthScreen(initialTab = 'login', errorMessage = '') {
   stopTimer();
   currentSession = null;
+  remediationSession = null;
   headerActions.style.display = 'none';
   updateHeaderUI();
   renderAuthView(appRoot, initialTab, errorMessage, {
@@ -277,6 +293,44 @@ function exitTestMode() {
   }
 }
 
+async function refreshLearnerProgressFromServer() {
+  if (refreshInFlight || testMode.active || !authSession || !authSession.token) return;
+  if (currentSession || remediationSession || tutorSession.password) return;
+  refreshInFlight = true;
+  try {
+    const res = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'me', token: authSession.token })
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.progress) return;
+    const normalized = normalizeProgress(data.progress);
+    if (JSON.stringify(normalized) !== JSON.stringify(progress)) {
+      progress = normalized;
+      saveProgress(progress);
+      if (!currentSession && !remediationSession && !tutorSession.password) {
+        renderDashboard(appRoot, topics, progress, {
+          onStartExam: startExam,
+          onStartTransversal: startTransversalExam,
+          onChangeMode: (mode) => {
+            setExamMode(progress, mode);
+            syncProgressSilently();
+            showDashboard();
+          }
+        }, {
+          unlockAll: testMode.active && testMode.unlockAll
+        });
+      }
+    }
+  } catch {
+    // Silent background refresh
+  } finally {
+    refreshInFlight = false;
+  }
+}
+
 function showDashboard() {
   if (!testMode.active && (!authSession || !authSession.user)) {
     showAuthScreen();
@@ -284,6 +338,7 @@ function showDashboard() {
   }
   stopTimer();
   currentSession = null;
+  remediationSession = null;
   headerActions.style.display = 'flex';
   updateHeaderUI();
   renderDashboard(appRoot, topics, progress, {
@@ -298,6 +353,7 @@ function showDashboard() {
     unlockAll: testMode.active && testMode.unlockAll
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  refreshLearnerProgressFromServer();
 }
 
 function getUnansweredIndices(session) {
@@ -331,6 +387,7 @@ function refreshValidationFeedback(session) {
 
 function startSession(topicObj, levelKey, levelObj) {
   stopTimer();
+  remediationSession = null;
   const examMode = progress.examMode === 'chronometre' ? 'chronometre' : 'libre';
   const totalSeconds = DURATION_BY_LEVEL[levelKey] || 600;
 
@@ -377,6 +434,7 @@ function startExam(topicId, levelKey) {
   const topic = topics.find((t) => t.id === topicId);
   if (!topic || !topic.levels[levelKey]) return;
   const bypassLocks = testMode.active && testMode.unlockAll;
+  if (!bypassLocks && !isTopicAllowed(progress, topicId)) return;
   if (!bypassLocks && !isLevelUnlocked(progress, topicId, levelKey)) return;
   if (!bypassLocks && !checkRetryCooldownOrNotify(topicId, levelKey)) return;
 
@@ -513,6 +571,7 @@ function submitExam(timedOut = false) {
 
   let correctCount = 0;
   const missedQuestions = [];
+  const missedQuestionObjects = [];
   for (const q of questions) {
     if (isQuestionCorrect(q, currentSession.answers[q.id])) {
       correctCount += 1;
@@ -522,6 +581,7 @@ function submitExam(timedOut = false) {
         prompt: q.prompt,
         topicTitle: q.topicTitle || currentSession.topic.shortTitle
       });
+      missedQuestionObjects.push(q);
     }
   }
 
@@ -570,11 +630,15 @@ function submitExam(timedOut = false) {
       newlyUnlockedLevel,
       durationSeconds,
       timedOut,
-      isTestMode: testMode.active
+      isTestMode: testMode.active,
+      missedCount: missedQuestionObjects.length
     },
     {
       onBackHome: showDashboard,
       onStartExam: startExam,
+      onStartRemediation: missedQuestionObjects.length > 0 && !passedNow
+        ? () => startRemediation(finishedSession, missedQuestionObjects)
+        : null,
       onRetry: () => {
         if (finishedSession.levelKey === 'transversal') startTransversalExam();
         else startExam(finishedSession.topic.id, finishedSession.levelKey);
@@ -582,6 +646,106 @@ function submitExam(timedOut = false) {
     }
   );
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startRemediation(finishedSession, missedQuestions) {
+  if (!Array.isArray(missedQuestions) || missedQuestions.length === 0) return;
+  stopTimer();
+  currentSession = null;
+  headerActions.style.display = 'none';
+  remediationSession = {
+    topic: finishedSession.topic,
+    levelKey: finishedSession.levelKey,
+    level: finishedSession.level,
+    phase: 'review',
+    items: missedQuestions,
+    quizQuestions: [],
+    currentIndex: 0,
+    currentAnswer: null,
+    checked: false,
+    masteredIds: [],
+    wrongIds: []
+  };
+  drawRemediation();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startRemediationQuiz(questionSource) {
+  if (!remediationSession) return;
+  const prepared = shuffleArray(questionSource).map((raw) => {
+    // Re-prepare options cleanly without losing original answer mappings
+    const clone = { ...raw };
+    if (clone.type === 'multiple') clone.answerIndices = [...(raw.answerIndices || [])];
+    return clone;
+  });
+  remediationSession.phase = 'quiz';
+  remediationSession.quizQuestions = prepared;
+  remediationSession.currentIndex = 0;
+  remediationSession.currentAnswer = null;
+  remediationSession.checked = false;
+  remediationSession.masteredIds = [];
+  remediationSession.wrongIds = [];
+  drawRemediation();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function drawRemediation() {
+  if (!remediationSession) return;
+  renderRemediation(appRoot, remediationSession, {
+    onAbort: showDashboard,
+    onStartQuiz: () => startRemediationQuiz(remediationSession.items),
+    onRetryMissed: () => {
+      const remaining = remediationSession.items.filter((q) => remediationSession.wrongIds.includes(q.id));
+      startRemediationQuiz(remaining.length > 0 ? remaining : remediationSession.items);
+    },
+    onAnswer: (question, optionIndex) => {
+      if (!remediationSession || remediationSession.checked) return;
+      if (question.type === 'multiple') {
+        const existing = Array.isArray(remediationSession.currentAnswer)
+          ? [...remediationSession.currentAnswer]
+          : [];
+        const pos = existing.indexOf(optionIndex);
+        if (pos >= 0) existing.splice(pos, 1);
+        else existing.push(optionIndex);
+        remediationSession.currentAnswer = existing;
+      } else {
+        remediationSession.currentAnswer = optionIndex;
+      }
+      drawRemediation();
+    },
+    onCheck: () => {
+      if (!remediationSession || remediationSession.checked) return;
+      const q = remediationSession.quizQuestions[remediationSession.currentIndex];
+      if (!isQuestionAnswered(q, remediationSession.currentAnswer)) return;
+      remediationSession.checked = true;
+      if (isQuestionCorrect(q, remediationSession.currentAnswer)) {
+        if (!remediationSession.masteredIds.includes(q.id)) remediationSession.masteredIds.push(q.id);
+      } else if (!remediationSession.wrongIds.includes(q.id)) {
+        remediationSession.wrongIds.push(q.id);
+      }
+      drawRemediation();
+    },
+    onNext: () => {
+      if (!remediationSession || !remediationSession.checked) return;
+      if (remediationSession.currentIndex < remediationSession.quizQuestions.length - 1) {
+        remediationSession.currentIndex += 1;
+        remediationSession.currentAnswer = null;
+        remediationSession.checked = false;
+      } else {
+        remediationSession.phase = 'summary';
+      }
+      drawRemediation();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    onBackHome: showDashboard,
+    onRetryOfficial: () => {
+      const targetTopicId = remediationSession.topic.id;
+      const targetLevelKey = remediationSession.levelKey;
+      remediationSession = null;
+      if (targetLevelKey === 'transversal') startTransversalExam();
+      else startExam(targetTopicId, targetLevelKey);
+    }
+  });
 }
 
 // Raccourcis clavier pendant l'examen
@@ -640,6 +804,55 @@ async function fetchTutorHistory(password) {
   return data.attempts || [];
 }
 
+async function fetchTutorLearners(password) {
+  const res = await fetch('/api/tutor-learners', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password, action: 'list' })
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error || 'Impossible de charger la liste des apprenants.');
+  }
+  return Array.isArray(data.learners) ? data.learners : [];
+}
+
+async function updateTutorLearnerAccess(password, payload) {
+  const res = await fetch('/api/tutor-learners', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password, action: 'update_access', ...payload })
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error || 'Impossible de mettre à jour les accès.');
+  }
+  return data.learner;
+}
+
+function ensureSelectedLearner() {
+  if (!tutorSession.learners || tutorSession.learners.length === 0) {
+    tutorSession.selectedLearnerId = null;
+    return;
+  }
+  const stillExists = tutorSession.learners.some((l) => l.id === tutorSession.selectedLearnerId);
+  if (stillExists) return;
+  const naomie = tutorSession.learners.find((l) => String(l.username || '').toLowerCase() === 'naomie');
+  tutorSession.selectedLearnerId = naomie ? naomie.id : tutorSession.learners[0].id;
+}
+
+function replaceLearnerInTutorState(updatedLearner) {
+  if (!updatedLearner) return;
+  const idx = tutorSession.learners.findIndex((l) => l.id === updatedLearner.id);
+  if (idx >= 0) {
+    tutorSession.learners[idx] = { ...tutorSession.learners[idx], ...updatedLearner };
+  }
+  if (authSession?.user?.id === updatedLearner.id && updatedLearner.progress) {
+    progress = normalizeProgress(updatedLearner.progress);
+    saveProgress(progress);
+  }
+}
+
 function exportTutorCsv(rows) {
   const headers = ['Date', 'Heure', 'Apprenant', 'Thematique', 'Niveau', 'Mode', 'Duree_sec', 'Bonnes_pct', 'Mauvaises_pct', 'Statut'];
   const lines = [headers.join(';')];
@@ -674,8 +887,82 @@ function exportTutorCsv(rows) {
 function drawTutorDashboard() {
   stopTimer();
   currentSession = null;
+  remediationSession = null;
   headerActions.style.display = 'none';
-  renderTutorDashboard(appRoot, tutorSession.attempts, tutorSession.filters, {
+  ensureSelectedLearner();
+  renderTutorDashboard(appRoot, tutorSession, topics, {
+    onSwitchTab: (tab) => {
+      tutorSession.activeTab = tab === 'learners' ? 'learners' : 'stats';
+      tutorSession.statusMessage = '';
+      tutorSession.statusError = '';
+      drawTutorDashboard();
+    },
+    onSelectLearner: (learnerId) => {
+      tutorSession.selectedLearnerId = learnerId;
+      tutorSession.statusMessage = '';
+      tutorSession.statusError = '';
+      drawTutorDashboard();
+    },
+    onSaveLearnerAccess: async (learnerId, adminOverrides) => {
+      tutorSession.saving = true;
+      tutorSession.statusMessage = '';
+      tutorSession.statusError = '';
+      drawTutorDashboard();
+      try {
+        const updated = await updateTutorLearnerAccess(tutorSession.password, {
+          learnerId,
+          adminOverrides
+        });
+        replaceLearnerInTutorState(updated);
+        tutorSession.statusMessage = `Accès enregistrés pour ${updated.username}.`;
+      } catch (err) {
+        tutorSession.statusError = err.message;
+      } finally {
+        tutorSession.saving = false;
+        drawTutorDashboard();
+      }
+    },
+    onClearCooldown: async (learnerId, keyOrAll) => {
+      tutorSession.saving = true;
+      tutorSession.statusMessage = '';
+      tutorSession.statusError = '';
+      drawTutorDashboard();
+      try {
+        const clearCooldownKeys = keyOrAll === 'all' ? 'all' : [keyOrAll];
+        const updated = await updateTutorLearnerAccess(tutorSession.password, {
+          learnerId,
+          clearCooldownKeys
+        });
+        replaceLearnerInTutorState(updated);
+        tutorSession.statusMessage = keyOrAll === 'all'
+          ? `Tous les délais de 24 h ont été levés pour ${updated.username}.`
+          : `Réessai immédiat autorisé pour ${updated.username}.`;
+      } catch (err) {
+        tutorSession.statusError = err.message;
+      } finally {
+        tutorSession.saving = false;
+        drawTutorDashboard();
+      }
+    },
+    onResetLearnerOverrides: async (learnerId) => {
+      tutorSession.saving = true;
+      tutorSession.statusMessage = '';
+      tutorSession.statusError = '';
+      drawTutorDashboard();
+      try {
+        const updated = await updateTutorLearnerAccess(tutorSession.password, {
+          learnerId,
+          adminOverrides: createEmptyAdminOverrides()
+        });
+        replaceLearnerInTutorState(updated);
+        tutorSession.statusMessage = `Dérogations réinitialisées pour ${updated.username}.`;
+      } catch (err) {
+        tutorSession.statusError = err.message;
+      } finally {
+        tutorSession.saving = false;
+        drawTutorDashboard();
+      }
+    },
     onToggleTestMode: () => {
       if (testMode.active) {
         exitTestMode();
@@ -684,11 +971,21 @@ function drawTutorDashboard() {
       }
     },
     onRefresh: async () => {
+      tutorSession.statusMessage = '';
+      tutorSession.statusError = '';
       try {
-        tutorSession.attempts = await fetchTutorHistory(tutorSession.password);
+        const [attempts, learners] = await Promise.all([
+          fetchTutorHistory(tutorSession.password),
+          fetchTutorLearners(tutorSession.password)
+        ]);
+        tutorSession.attempts = attempts;
+        tutorSession.learners = learners;
+        ensureSelectedLearner();
+        tutorSession.statusMessage = 'Données actualisées.';
         drawTutorDashboard();
       } catch (err) {
-        alert(err.message);
+        tutorSession.statusError = err.message;
+        drawTutorDashboard();
       }
     },
     onExportCsv: exportTutorCsv,
@@ -697,7 +994,17 @@ function drawTutorDashboard() {
       drawTutorDashboard();
     },
     onLogout: () => {
-      tutorSession = { password: null, attempts: [], filters: { learnerName: 'all', topicId: 'all', levelKey: 'all' } };
+      tutorSession = {
+        password: null,
+        activeTab: 'stats',
+        attempts: [],
+        learners: [],
+        selectedLearnerId: null,
+        statusMessage: '',
+        statusError: '',
+        saving: false,
+        filters: { learnerName: 'all', topicId: 'all', levelKey: 'all' }
+      };
       if (testMode.active || (authSession && authSession.user)) {
         showDashboard();
       } else {
@@ -724,9 +1031,16 @@ authForm.addEventListener('submit', async (e) => {
   const pwd = authPasswordInput.value;
   authErrorMsg.classList.add('hidden');
   try {
-    const attempts = await fetchTutorHistory(pwd);
+    const [attempts, learners] = await Promise.all([
+      fetchTutorHistory(pwd),
+      fetchTutorLearners(pwd)
+    ]);
     tutorSession.password = pwd;
     tutorSession.attempts = attempts;
+    tutorSession.learners = learners;
+    tutorSession.statusMessage = '';
+    tutorSession.statusError = '';
+    ensureSelectedLearner();
     closeAuthModal();
     drawTutorDashboard();
   } catch (err) {
